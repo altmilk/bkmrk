@@ -1,0 +1,66 @@
+:root {
+  --sl-color-accent-low: #143330;
+  --sl-color-accent: #5fd4c4;
+  --sl-color-accent-high: #c5f0ea;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e2f3f0;
+  --sl-color-accent: #0d6f66;
+  --sl-color-accent-high: #0a4a44;
+}
+
+@media (max-width: 50rem) {
+  .sl-markdown-content table {
+    display: block;
+    overflow: visible;
+  }
+
+  .sl-markdown-content thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sl-markdown-content :is(tbody, tr) {
+    display: block;
+  }
+
+  .sl-markdown-content tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    background: none;
+  }
+
+  .sl-markdown-content tr :is(td, th) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sl-markdown-content tr :is(td, th):not(:first-child, :last-child) {
+    margin-inline-start: 0.5rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sl-markdown-content tr :is(td, th):last-child {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .sl-markdown-content td[data-label]:not(:last-child)::before {
+    content: attr(data-label) ": ";
+  }
+}
+
+/*
+ * The search button's accessible name is "Search", so its visible text must
+ * be too (WCAG 2.5.3); the shortcut hint would add "Ctrl K" to it.
+ */
+site-search button[data-open-modal] kbd {
+  display: none !important;
+}

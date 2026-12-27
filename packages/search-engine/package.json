@@ -1,0 +1,25 @@
+{
+  "name": "@bkmrk/search-engine",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts",
+    "test": "node scripts/build.ts --test",
+    "verify": "node scripts/build.ts --check"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts",
+    "./pkg": "./pkg/bkmrk_search.js"
+  },
+  "dependencies": {
+    "@bkmrk/core": "workspace:*",
+    "@bkmrk/storage": "workspace:*"
+  },
+  "devDependencies": {
+    "dexie": "^4.4.7"
+  }
+}

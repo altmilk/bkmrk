@@ -1,0 +1,26 @@
+{
+  "name": "@bkmrk/site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "screenshots": "pnpm --filter @bkmrk/extension exec wxt build && playwright test -c scripts/screenshots.config.ts",
+    "icons": "node scripts/icons.ts"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@bkmrk/rules": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24.0.0",
+    "sharp": "0.35.5",
+    "typescript": "~6.0.3"
+  }
+}

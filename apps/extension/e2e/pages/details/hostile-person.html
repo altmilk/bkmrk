@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Order Confirmation</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jane Customer",
+  "email": "jane@example.com",
+  "address": "1 Main St"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Order",
+  "orderNumber": "A-1001",
+  "customer": {
+    "@type": "Person",
+    "name": "Jane Customer"
+  },
+  "orderedItem": {
+    "@type": "Product",
+    "name": "Secret purchase",
+    "offers": {
+      "@type": "Offer",
+      "price": "999.00",
+      "priceCurrency": "USD"
+    }
+  },
+  "acceptedOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Product",
+      "name": "Secret purchase"
+    }
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Invoice",
+  "totalPaymentDue": {
+    "@type": "PriceSpecification",
+    "price": "999.00"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Product",
+        "name": "Listed product"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <h1>Order Confirmation</h1>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>

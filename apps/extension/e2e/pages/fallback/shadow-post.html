@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadow</title>
+  </head>
+  <body>
+<nav><a href="/">Home</a> <a href="/a">About</a> <a href="/b">Blog</a> <a href="/c">Contact</a></nav>
+<x-post></x-post>
+<script>
+  const host = document.querySelector("x-post");
+  const root = host.attachShadow({ mode: "open" });
+  const title = document.createElement("h1");
+  title.textContent = "Shadow title";
+  const paragraph = document.createElement("p");
+  paragraph.textContent = "Shadow paragraph text that a person would want stored here.";
+  root.append(title, paragraph);
+</script>
+  </body>
+</html>

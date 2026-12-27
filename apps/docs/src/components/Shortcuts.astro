@@ -1,0 +1,82 @@
+---
+// The shortcuts from the data the manager's Keys sheet uses. Keys of one action
+// read as alternatives ("or"); keys of two actions on one line, such as J and K, as a pair.
+import { COMMANDS } from "../../../extension/lib/commands.ts";
+import { groupRows, MANAGER_GROUPS, type KeyGroup } from "../../../../packages/ui/src/keys.ts";
+import { shortcutText } from "../../../../packages/ui/src/shortcut.ts";
+
+interface Props {
+  list: "browser" | "page" | "popup";
+}
+
+const { list } = Astro.props;
+
+interface Row {
+  keys: string[][] | undefined;
+  mac: string[][] | undefined;
+  or: boolean[];
+  does: string;
+}
+
+function rowsOf(group: KeyGroup): Row[] {
+  const mac = groupRows(group, true);
+  return groupRows(group, false).map((row, i) => ({ keys: row.keys, mac: mac[i]?.keys, or: row.of.map((action, k) => k > 0 && row.of[k - 1] === action), does: row.label }));
+}
+
+const tables: { group?: string; rows: Row[] }[] =
+  list === "browser"
+    ? [
+        {
+          rows: COMMANDS.map((command) => ({
+            keys: command.keys === undefined ? undefined : [[command.keys.default]],
+            mac: command.keys === undefined ? undefined : [[shortcutText(command.keys.mac, true)]],
+            or: [],
+            does: command.label,
+          })),
+        },
+      ]
+    : list === "popup"
+      ? [{ rows: rowsOf("Popup") }]
+      : MANAGER_GROUPS.map((group) => ({ group, rows: rowsOf(group) }));
+---
+
+{
+  tables.map(({ group, rows }) => (
+    <>
+      {group !== undefined && <h3 id={`keys-${group.toLowerCase().replaceAll(" ", "-")}`}>{group}</h3>}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Windows and Linux</th>
+            <th scope="col">macOS</th>
+            <th scope="col">{list === "browser" ? "Command" : "Does"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              {[row.keys, row.mac].map((keys, column) => (
+                <td data-label={column === 1 ? "macOS" : undefined}>
+                  {keys === undefined
+                    ? "Not set"
+                    : keys.map((strokes, k) => (
+                        <>
+                          {k > 0 && (row.or[k] ? " or " : ", ")}
+                          {strokes.map((stroke, s) => (
+                            <>
+                              {s > 0 && " then "}
+                              <kbd>{stroke}</kbd>
+                            </>
+                          ))}
+                        </>
+                      ))}
+                </td>
+              ))}
+              <td>{row.does}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))
+}

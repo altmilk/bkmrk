@@ -1,0 +1,20 @@
+{
+  "social": { "address": "https://chatter.example/home", "posts": [
+      {"handle": "ana", "name": "Ana Ruiz", "permalink": "https://chatter.example/notes/8f3k2a91", "published": 1795770900000, "text": "Moved the garden beds this weekend. The tomatoes finally get afternoon sun.\n\nNext: a rain barrel.", "counts": {"replies": 3, "reposts": 1, "likes": 24}},
+      {"handle": "ben", "name": "Ben Okafor", "permalink": "https://chatter.example/notes/8f3k2b07", "published": 1795773720000, "text": "Afternoon sun is the whole trick. Mine doubled last year.", "replyTo": {"handle": "ana"}, "counts": {"replies": 0, "reposts": 0, "likes": 5}},
+      {"handle": "chen", "name": "Chen Wei", "permalink": "https://chatter.example/notes/8f3k1z55", "published": 1795718400000, "text": "First frost on the river path this morning.", "counts": {"replies": 1, "reposts": 8, "likes": 61}, "media": {"images": 1, "alt": ["Frost on reeds beside a river"]}}
+    ]
+  },
+  "nav-menu": {"address": "https://notes.example/archive", "posts": []},
+  "product-grid": {"address": "https://brightly.example/lamps", "posts": []},
+  "search-results": {"address": "https://seek.example/search?q=bread+starter", "posts": []},
+  "comment-form": {"address": "https://kitchen.example/starter#comments", "posts": []},
+  "table-of-contents": {"address": "https://orchard.example/pruning", "posts": []},
+  "cookie-banner": {"address": "https://weather.example/today", "posts": []},
+  "murmur": { "address": "https://murmur.example/home", "posts": [
+      {"handle": "kit", "name": "Kit Moss", "permalink": "https://murmur.example/m/7Hq2xZ9a", "published": 1795737600000, "text": "Rebuilt the bike shed roof with salvaged boards.\nIt leaks less than before, which is a low bar.", "counts": {"replies": 12, "likes": 30}, "media": {"images": 1, "alt": ["A shed roof patched with mismatched boards"]}},
+      {"handle": "orrin", "name": "Orrin Vale", "permalink": "https://murmur.example/m/7Hq2yB41", "published": 1795784700000, "text": "Low bar, but a bar.", "quoted": {"handle": "kit", "text": "Starting on the shed tomorrow.", "permalink": "https://murmur.example/m/7Hq1aa20"}, "counts": {"replies": 1, "likes": 2}},
+      {"handle": "ivy", "name": "Ivy Shore", "permalink": "https://murmur.example/m/7Hq2zC88", "published": 1795723800000, "text": "The library moved the zine shelf next to the window. Good call.", "counts": {"replies": 0, "likes": 9}}
+    ]
+  }
+}

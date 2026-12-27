@@ -1,0 +1,9 @@
+# Written by scripts/sync.ts from the repository's Markdown (scripts/pages.ts).
+/src/content/docs/search.md
+/src/content/docs/saved-searches.md
+/src/content/docs/rules/reference.md
+/src/content/docs/rules/triggers.md
+/src/content/docs/rules/limits.md
+/src/content/docs/rules/recipes.md
+/src/content/docs/rules/examples.md
+/src/content/docs/building.md

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page with broken text</title>
+  </head>
+  <body>
+    <p id="broken">Before</p>
+    <script>
+      // HTML can't hold an unpaired surrogate; a script can put one in the document.
+      document.getElementById("broken").append(" lone \uD83D surrogate");
+    </script>
+  </body>
+</html>

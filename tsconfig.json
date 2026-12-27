@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "*.ts",
+    "*.js",
+    "scripts",
+    "packages/search-engine/scripts"
+  ],
+  "exclude": [
+    "scripts/sites"
+  ]
+}

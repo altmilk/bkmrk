@@ -1,0 +1,798 @@
+:root {
+  color-scheme: light;
+
+  --font: "Inter", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 20px;
+  --fs-2xl: 22px;
+  --fs-read: 16px;
+  --lh: 1.4;
+  --lh-read: 1.65;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --side-w: 216px;
+  --insp-w: 432px;
+  --top-h: 52px;
+  --head-h: 36px;
+  --row-h: 36px;
+  --ctl-h: 30px;
+  --ctl-h-sm: 26px;
+  --foot-h: 28px;
+  /* The room a scrolling view keeps under its end, so the toast floats over no content. */
+  --toast-room: 64px;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  --t-fast: 80ms;
+  --t-base: 120ms;
+  --t-slow: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --bg: #ffffff;
+  --side: #f5f6f7;
+  --raise: #ffffff;
+  --sunk: #f5f6f7;
+  /* Hairlines are decorative; control borders use `--ctl`, which reaches 3:1. */
+  --line: #e3e5e9;
+  --ctl: #868d98;
+  --text: #181b1f;
+  --text2: #434a54;
+  --muted: #5f6772;
+  --chip: #eceef1;
+  --chip-text: #3b424c;
+  /* `--tint` marks the open row and the active item, `--sel` ticked rows. */
+  --hover: #f0f1f3;
+  --tint: #e2f3f0;
+  --sel: #eaf5f3;
+  --accent: #0d6f66;
+  --accent-strong: #0d6f66;
+  --accent-hover: #0a5a52;
+  --on-accent: #ffffff;
+  --star: #a16207;
+  --add-bg: #dcf3e4;
+  --add-text: #135c33;
+  --warn: #9a3412;
+  --danger: #b42318;
+  --scrim: rgb(16 24 40 / 0.32);
+  --kbd-bg: #ffffff;
+  --thumb-a: #d9dee4;
+  --thumb-b: #c3cad3;
+  --syn-key: #7c3aed;
+  --syn-str: #0d6f66;
+  --syn-com: #5f6772;
+  --syn-fn: #9a3412;
+  /* The letter tiles of sites without an icon; each color holds contrast with `--bg`. */
+  --site-1: #2b59c3;
+  --site-2: #8a2e9e;
+  --site-3: #0f6b36;
+  --site-4: #9a5200;
+  --site-5: #1f4f9a;
+  --site-6: #6c3a00;
+
+  /* Elevation: a card on hover; menus, bars, and toasts; dialogs and the palette. */
+  --e1: 0 1px 2px rgb(16 24 40 / 0.06);
+  --e2: 0 1px 2px rgb(16 24 40 / 0.06), 0 8px 24px rgb(16 24 40 / 0.14);
+  --e3: 0 2px 4px rgb(16 24 40 / 0.08), 0 24px 48px rgb(16 24 40 / 0.22);
+
+  --focus: 2px solid var(--accent);
+
+  --mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --mark-mixed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  --mark-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6772' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  --mark-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* Components size their boxes in rem, so the root's size stays 14px; the body sets the text's size. */
+  font-size: 14px;
+}
+
+/* `entrypoints/theme.ts` sets `data-theme` before the first paint, from the Theme setting or the system's. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17191d;
+  --side: #121417;
+  --raise: #22252b;
+  --sunk: #121417;
+  --line: #2a2d34;
+  --ctl: #727a87;
+  --text: #e9ebee;
+  --text2: #bcc2cb;
+  --muted: #979eaa;
+  --chip: #282c33;
+  --chip-text: #c9ced6;
+  --hover: #1f2227;
+  --tint: #143330;
+  --sel: #132826;
+  --accent: #5fd4c4;
+  --accent-strong: #2fb8a7;
+  --accent-hover: #5fd4c4;
+  --on-accent: #04201d;
+  --star: #f1c453;
+  --add-bg: #163a26;
+  --add-text: #8ee3ae;
+  --warn: #f6ad7b;
+  --danger: #ff9b8f;
+  --scrim: rgb(0 0 0 / 0.55);
+  --kbd-bg: #1b1e23;
+  --thumb-a: #2c3138;
+  --thumb-b: #3a4049;
+  --syn-key: #c4a7ff;
+  --syn-str: #5fd4c4;
+  --syn-com: #979eaa;
+  --syn-fn: #f6ad7b;
+  --site-1: #7aa2f7;
+  --site-2: #d7a6f2;
+  --site-3: #9fd8a4;
+  --site-4: #f2b880;
+  --site-5: #8ab6f9;
+  --site-6: #f2d18c;
+  --e1: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --e2: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
+  --e3: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 64px rgb(0 0 0 / 0.65);
+  --mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304201d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --mark-mixed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304201d' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  --mark-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23979eaa' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+    --t-slow: 0ms;
+  }
+}
+
+/*
+ * Chrome gives extension pages a body font of its own at 75%, so the body names its font in every browser.
+ * Inter's contextual alternates draw stored text as other characters ("3x9" as "3×9", "->" as an arrow), so they stay off.
+ */
+body {
+  margin: 0;
+  font: 400 var(--fs-md) / var(--lh) var(--font);
+  font-feature-settings: "tnum", "cv11", "ss03", "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: var(--ctl-h);
+  padding: 0 9px;
+  border: 1px solid var(--ctl);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.btn svg {
+  color: var(--text2);
+}
+
+.btn.sm {
+  min-height: var(--ctl-h-sm);
+  padding: 0 7px;
+  border-radius: var(--r-sm);
+}
+
+.btn:hover,
+.btn[aria-expanded="true"] {
+  background: var(--hover);
+}
+
+.btn:focus-visible {
+  outline: var(--focus);
+  outline-offset: 1px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn:disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  background: var(--bg);
+}
+
+.btn.quiet:disabled:hover,
+.btn.quiet[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--text2);
+}
+
+.btn.primary:disabled:hover,
+.btn.primary[aria-disabled="true"]:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.btn.primary {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.btn.primary svg {
+  color: inherit;
+}
+
+.btn.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.btn.primary kbd {
+  border-color: color-mix(in srgb, var(--on-accent) 45%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.btn.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text2);
+}
+
+.btn.quiet:hover,
+.btn.quiet[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.btn.danger {
+  color: var(--danger);
+}
+
+.btn.danger:not(.quiet) {
+  border-color: var(--danger);
+}
+
+.btn.danger svg {
+  color: inherit;
+}
+
+.btn.icon {
+  width: var(--ctl-h);
+  padding: 0;
+}
+
+.btn.sm.icon {
+  width: var(--ctl-h-sm);
+}
+
+/* The chevron is drawn in CSS to stay out of the button's text and accessible name. */
+.btn[aria-haspopup="menu"]:not(.icon)::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-right: -2px;
+  background: var(--muted);
+  mask: var(--mark-chevron) center / 12px no-repeat;
+}
+
+.btn.primary[aria-haspopup="menu"]::after {
+  background: currentColor;
+}
+
+:where(kbd),
+.kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 18px;
+  padding: 2px 4px 1px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--kbd-bg);
+  color: var(--muted);
+  font: 500 10.5px / 1 var(--font);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: var(--chip);
+  color: var(--chip-text);
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chip.lg {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+
+.chip.ghost {
+  border: 1px dashed var(--ctl);
+  background: transparent;
+  color: var(--text2);
+}
+
+.chip.add {
+  background: var(--add-bg);
+  color: var(--add-text);
+  font-weight: 500;
+}
+
+.chip .count {
+  color: var(--muted);
+}
+
+.chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: -4px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip-remove:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  color: var(--text);
+}
+
+.chip-remove:focus-visible {
+  outline: var(--focus);
+  outline-offset: 0;
+}
+
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--r-xs);
+  background: var(--chip);
+  color: var(--chip-text);
+  font-size: var(--fs-xs);
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge.accent {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.badge.warn {
+  background: color-mix(in srgb, var(--warn) 12%, var(--bg));
+  color: var(--warn);
+}
+
+:where(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--ctl);
+  border-radius: var(--r-xs);
+  background: var(--bg) center / 12px no-repeat;
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+:where(input[type="radio"]) {
+  border-radius: 50%;
+}
+
+:where(input[type="checkbox"]:not([role="switch"]):checked) {
+  border-color: var(--accent-strong);
+  background-color: var(--accent-strong);
+  background-image: var(--mark-check);
+}
+
+:where(input[type="checkbox"]:not([role="switch"]):indeterminate) {
+  border-color: var(--accent-strong);
+  background-color: var(--accent-strong);
+  background-image: var(--mark-mixed);
+}
+
+:where(input[type="radio"]:checked) {
+  border-color: var(--accent-strong);
+  background-image: radial-gradient(circle, var(--accent-strong) 3.5px, transparent 4px);
+  background-size: auto;
+}
+
+:where(input[type="checkbox"][role="switch"]) {
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--ctl);
+  vertical-align: -3px;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+:where(input[type="checkbox"][role="switch"])::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+:where(input[type="checkbox"][role="switch"]:checked) {
+  background: var(--accent-strong);
+}
+
+:where(input[type="checkbox"][role="switch"]:checked)::before {
+  transform: translateX(12px);
+  background: var(--on-accent);
+}
+
+:where(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: var(--focus);
+  outline-offset: 1px;
+}
+
+:where(input[type="checkbox"], input[type="radio"]):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Targets are at least 24px tall below 480px; a switch's track keeps its size inside a transparent border. */
+@media (width < 480px) {
+  #manager :where(input[type="checkbox"][role="switch"]) {
+    height: 24px;
+    border-block: 4px solid transparent;
+    border-radius: 8px / 12px;
+    background-clip: padding-box;
+    vertical-align: -7px;
+  }
+
+  #manager .seg > button {
+    height: 24px;
+  }
+
+  #manager button.link {
+    min-height: 24px;
+  }
+}
+
+/* Forced colors drop the custom backgrounds that show state, so the native controls return and the rest take system colors. */
+@media (forced-colors: active) {
+  :where(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) {
+    appearance: auto;
+    border: revert;
+    background: revert;
+  }
+
+  :where(input[type="checkbox"][role="switch"]) {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+
+  :where(input[type="checkbox"][role="switch"])::before {
+    background: CanvasText;
+  }
+
+  :where(input[type="checkbox"][role="switch"]:checked) {
+    background-color: Highlight;
+    box-shadow: none;
+  }
+
+  :where(input[type="checkbox"][role="switch"]:checked)::before {
+    background: HighlightText;
+  }
+
+  :where(input[type="checkbox"][role="switch"]:disabled) {
+    box-shadow: inset 0 0 0 1px GrayText;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]):focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .seg > button[aria-pressed="true"],
+  .seg > button[aria-checked="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.input {
+  box-sizing: border-box;
+  min-height: var(--ctl-h);
+  padding: 0 8px;
+  border: 1px solid var(--ctl);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.input.sm {
+  min-height: var(--ctl-h-sm);
+  border-radius: var(--r-sm);
+}
+
+textarea.input {
+  padding: 6px 8px;
+  line-height: var(--lh);
+}
+
+select.input {
+  appearance: none;
+  padding-right: 28px;
+  background: var(--bg) var(--mark-select) right 8px center / 14px no-repeat;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.input:focus-visible,
+.input:focus {
+  border-color: var(--accent);
+  outline: var(--focus);
+  outline-offset: 1px;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.input:disabled {
+  opacity: 0.45;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--ctl);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.pill .key {
+  color: var(--muted);
+}
+
+.pill b {
+  font-weight: 550;
+}
+
+.seg {
+  display: inline-flex;
+  flex: none;
+  gap: 1px;
+  padding: 1px;
+  border: 1px solid var(--ctl);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+
+.seg > button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.seg > button.icon {
+  padding: 0;
+}
+
+.seg > button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.seg > button[aria-pressed="true"],
+.seg > button[aria-checked="true"] {
+  background: var(--chip);
+  color: var(--text);
+  font-weight: 550;
+}
+
+.seg > button:focus-visible {
+  outline: var(--focus);
+  outline-offset: 1px;
+}
+
+.seg > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.seg > button:disabled:hover {
+  background: transparent;
+  color: var(--muted);
+}
+
+.state-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--s8) var(--s6);
+  text-align: center;
+}
+
+.state-block h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.state-block p {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--text2);
+  font-size: var(--fs-lg);
+}
+
+.state-block .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  margin: 0;
+  padding: 6px var(--s4) 6px var(--s5);
+  border-bottom: 1px solid var(--line);
+  color: var(--text2);
+  font-size: var(--fs-sm);
+}
+
+.strip.warn {
+  color: var(--warn);
+}
+
+.strip.has-progress {
+  position: relative;
+  padding-top: 8px;
+}
+
+.strip .progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--line);
+}
+
+.strip .progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+:where(progress) {
+  accent-color: var(--accent-strong);
+}
+
+.field-label {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.section-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

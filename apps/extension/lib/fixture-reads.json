@@ -1,0 +1,2219 @@
+{
+ "about": "What the capture script built from commit ff73246 read from each end-to-end page, served at https://example.com/fx/ followed by the page's path with each slash and dot a hyphen (`pages`), and served at its real address where one is known (`real`, keyed by page, since several pages share an address): the text's length in UTF-16 code units and the SHA-256 of its UTF-8, and the details' type. The entries of the pages that the snapshot test's `typed` list names, and in `real` the pages its `typedReal` list names, hold what the capture script read before those pages' types, and the test compares only their types. It holds no entry for a page whose replaced document methods stopped the capture script (five hostile.html pages). A page edited after that commit has the entry of the capture script at the edit.",
+ "pages": {
+  "article.html": {
+   "length": 19,
+   "sha256": "e739379ffe071d2a2c9b348f89152367eb6c780c6e5d92a47baa5496449d9836",
+   "type": null
+  },
+  "capture-article.html": {
+   "length": 916,
+   "sha256": "f304fa72d26352a7a83113151cb47a3371d13ac684216659b283bbfe806c1e19",
+   "type": null
+  },
+  "capture-busy.html": {
+   "length": 79,
+   "sha256": "c36766fd3d3960424c3f1281ddc97007cf805b6131fed6bf6e8ba1791c7614ae",
+   "type": null
+  },
+  "capture-frames.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "capture-huge.html": {
+   "length": 58989,
+   "sha256": "e606ebb55c2d72bb78f1a1709d4a12df736b9659f5b79ea6887379eb871a64ff",
+   "type": null
+  },
+  "capture-nested.html": {
+   "length": 685,
+   "sha256": "8584c4355fd9ac5e4273e06165c85fdef9df9b685a33a4a823e0becb5754b319",
+   "type": null
+  },
+  "capture-over.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "capture-plain.html": {
+   "length": 43,
+   "sha256": "d1269460df7aafe24b1f4cdaf5980e25be1409780b20ae21efae658162bc236c",
+   "type": null
+  },
+  "capture-retry.html": {
+   "length": 487,
+   "sha256": "df0e94e438166dc594b25649379d9173c84dbde4ba3ce49226461774b5d99236",
+   "type": null
+  },
+  "capture-surrogate.html": {
+   "length": 23,
+   "sha256": "c94cf04f36318cc1b787274d16e01a415a297332ca8c8d2afc3fc932a609cc21",
+   "type": null
+  },
+  "details/app-chart.html": {
+   "length": 85,
+   "sha256": "e9d3a2d8c2ed4bb988f6f4fa8b90858c456bafc5c64788ed800aa49f8d3c7700",
+   "type": null
+  },
+  "details/app-docs.html": {
+   "length": 360,
+   "sha256": "4104507d82129ec09563b67d988fc55bdefeea84dbe2747e2d03a872de1f31bc",
+   "type": "article"
+  },
+  "details/app-googleplay.html": {
+   "length": 110,
+   "sha256": "e34f8db31fd0f3ed7b836609fef4f94711f7c45212d5795cb0a0fa4102efaa00",
+   "type": null
+  },
+  "details/app-home.html": {
+   "length": 304,
+   "sha256": "e4519bbc1e88f32e316580de92ee60eabb176ea512c0c4b0617c3f0c058b1d33",
+   "type": null
+  },
+  "details/app-itch.html": {
+   "length": 145,
+   "sha256": "3a0aae2e091a88a15134bf328e778532172f86cfb8778866ba3d25b3656bbc0f",
+   "type": "product"
+  },
+  "details/app-msstore.html": {
+   "length": 44,
+   "sha256": "c201c4d0e211254c04c051db06d5e9d0b1a7ec7297d71e1dede16973a4ea50f5",
+   "type": null
+  },
+  "details/article-graph.html": {
+   "length": 406,
+   "sha256": "a761392c971b80238253171e2a05e4eacf2806d80d0eee08576cd4e3fb05ce66",
+   "type": "article"
+  },
+  "details/article-jsonld.html": {
+   "length": 414,
+   "sha256": "f8a5ceb62a4a23ec6e8139d3b19ac83b1f88e548014f5c257bbeec395182d2df",
+   "type": "article"
+  },
+  "details/article-meta-author.html": {
+   "length": 176,
+   "sha256": "7b75b4a028b2fdc5371271aad74bfac8bb8974bbc499eec1212170050f097dfb",
+   "type": "article"
+  },
+  "details/article-microdata.html": {
+   "length": 271,
+   "sha256": "0774ed62ada9177cb3600fd7e7426c78c4040afd5563cebffa6cfbee43d341ea",
+   "type": "article"
+  },
+  "details/article-og.html": {
+   "length": 585,
+   "sha256": "cbcfdd8be92cccfa5a3c74017c30b638e4e3ae237615946cd1db9cd29e704677",
+   "type": "article"
+  },
+  "details/article-type-array.html": {
+   "length": 406,
+   "sha256": "4907e6a7cf061cfa5a850f477c3a5de83ddcb2c145a19fb34654b2fc82dc26d4",
+   "type": "article"
+  },
+  "details/book-author.html": {
+   "length": 313,
+   "sha256": "09e7d721de58f78e37db4e27c29c780df36c08389abbb62f5c9180b5e4a23b60",
+   "type": null
+  },
+  "details/book-goodreads.html": {
+   "length": 540,
+   "sha256": "823d863f1314bef8989f96f743a99eec70ce34b607f5ad7bf4402fab932d728e",
+   "type": null
+  },
+  "details/book-publisher.html": {
+   "length": 473,
+   "sha256": "7e0b86b50a6fe804443c8626fb1fa6dbbbb540f8d89925678ac814c38e7bbb4e",
+   "type": "product"
+  },
+  "details/book-retailer.html": {
+   "length": 229,
+   "sha256": "7ccf06ac51c62eb9a66db0c7ea85ce223e1fc236e831830bc16fae62b1fe35c1",
+   "type": "product"
+  },
+  "details/book-review.html": {
+   "length": 615,
+   "sha256": "457331f5ec42809398473e20843745263e9dd784e562a055f4977c0b1b37d3d6",
+   "type": "article"
+  },
+  "details/discussion-discourse-listing.html": {
+   "length": 116,
+   "sha256": "5331f24efc711d6ddda79b44b06e5400436d71482d3dc1ecb8cd4c19c65159c0",
+   "type": null
+  },
+  "details/discussion-discourse.html": {
+   "length": 555,
+   "sha256": "fa02b84db66c16b93dc7fb4add9289be5ecad65047c7db642215e866907bf091",
+   "type": null
+  },
+  "details/discussion-flarum-moved.html": {
+   "length": 147,
+   "sha256": "a4021aa04dac86daa2faa7f9cef48cd1702f11b5d89148c88c89a0c7a2a5fbe7",
+   "type": null
+  },
+  "details/discussion-flarum.html": {
+   "length": 344,
+   "sha256": "45ecc4d7a36dd9ac6d888d383ebca55278d9f75f481ce650bed44a71b8941f7b",
+   "type": null
+  },
+  "details/discussion-forum.html": {
+   "length": 230,
+   "sha256": "1fbde0fdac52a84b1c91b269ae28dc65ad0f92333c92f7e43e8ae509ddcfae4b",
+   "type": null
+  },
+  "details/discussion-lobsters-ask.html": {
+   "length": 360,
+   "sha256": "ae4ac86af078662dfdc4f2204078dff6693e0aa8f86ba62d08763a331d59db1f",
+   "type": null
+  },
+  "details/discussion-lobsters-front.html": {
+   "length": 310,
+   "sha256": "7ef596a424f7fcce1d4eb14b71ffc45640d2d22e61f80f999da3321c40f0dfe1",
+   "type": null
+  },
+  "details/discussion-lobsters-story.html": {
+   "length": 303,
+   "sha256": "d75c8dc359514c41b94e09c90b4e839b623cbaf84ac626956dac8e556dd938fc",
+   "type": null
+  },
+  "details/discussion-table.html": {
+   "length": 530,
+   "sha256": "b444cffe9091c1cf69f9893ff396f4ee23d9efd50b5e3f9b4a77c5823f7dd253",
+   "type": null
+  },
+  "details/event-conference.html": {
+   "length": 566,
+   "sha256": "d8fe7d1ee43a47e5d5c285ec5567be8bbb9c2f95ad7e2386dcf42d91952a0494",
+   "type": null
+  },
+  "details/event-eventbrite.html": {
+   "length": 202,
+   "sha256": "f3f7f323ab807320dc90baa5d7b0c74f1ae799eacc10459f534e4a1c6c263f48",
+   "type": null
+  },
+  "details/event-listing.html": {
+   "length": 152,
+   "sha256": "1e9a2f05ca09cc38ea82dd3454589763337a9d66381d8fa5da483e0478c93647",
+   "type": null
+  },
+  "details/event-luma.html": {
+   "length": 238,
+   "sha256": "e9465970ea36b8464ae4bdcefd78123f8511e3841035156848295ee70de03d15",
+   "type": null
+  },
+  "details/event-meetup.html": {
+   "length": 221,
+   "sha256": "66997c47d35217ed334add0183a82e5e7babb471fbcab03d4cb3b0792e90d6ac",
+   "type": null
+  },
+  "details/event-venue.html": {
+   "length": 205,
+   "sha256": "99542bf657072284d2b81bdbf90b56bd5cd4bbeed3421036c6fde8c738d00b1e",
+   "type": null
+  },
+  "details/forgejo-repo.html": {
+   "length": 993,
+   "sha256": "e9575861b5c39d4cb95d9a9a8b474c4f0987f36b5263003f07d731f0a924a649",
+   "type": null
+  },
+  "details/github-issue.html": {
+   "length": 246,
+   "sha256": "ec4a085eb218e7d5327fc1a773ad8ca63d8fb382e723add53d57a9bc20ee37d0",
+   "type": null
+  },
+  "details/github-profile.html": {
+   "length": 159,
+   "sha256": "0c4d50ee48ae8f142f9adba3f3edfc4053df21c7c4c778d3b49ee06d54a1e559",
+   "type": null
+  },
+  "details/github-repo.html": {
+   "length": 889,
+   "sha256": "671e00c72ebf925a04cd6d460a38cf832666bb78717c01b9040120e149233c0d",
+   "type": null
+  },
+  "details/gitlab-issue.html": {
+   "length": 153,
+   "sha256": "f6e5643371587ca82a6a3e1eb74d7f8b88a706f09a5a8003395057c038c5a27e",
+   "type": null
+  },
+  "details/gitlab-project.html": {
+   "length": 537,
+   "sha256": "19480c1e65ba763ecfa1f51a43ba4a508f435fe2b11f0d661a68f96d50702ff2",
+   "type": null
+  },
+  "details/hostile-comment-form.html": {
+   "length": 1074,
+   "sha256": "6c0d0c50e85383a45c62c1b1726d30dd9d3e0315e912da0bbb972de2330053bd",
+   "type": "article"
+  },
+  "details/hostile-control.html": {
+   "length": 408,
+   "sha256": "0e6ab4ac1bd6be0659f624e980099dae1506fb742219b7373bf4e83603f4feb4",
+   "type": "product"
+  },
+  "details/hostile-deep.html": {
+   "length": 402,
+   "sha256": "9a8a57854ce63ffe55ab8d7094e7feb68a7ac7da32fd18e32de885f68896afbd",
+   "type": "article"
+  },
+  "details/hostile-fan.html": {
+   "length": 1559,
+   "sha256": "659fe048e0cf1400b0b5a7061cf2828cb6d16ea9cb57f7adaea822765f4ae2a1",
+   "type": "product"
+  },
+  "details/hostile-huge.html": {
+   "length": 402,
+   "sha256": "84ccdf2dd2f649b6df32df7d0a89254775ca9038b5ce01081e83635b1d460a0a",
+   "type": null
+  },
+  "details/hostile-ingredients.html": {
+   "length": 414,
+   "sha256": "151782950c6aa4181cc237fcc6fc0c82bd4b71c1d29e519e566b594e86705acb",
+   "type": "recipe"
+  },
+  "details/hostile-markup.html": {
+   "length": 401,
+   "sha256": "916fd7fa70660a09352fdaf56cec43dd15506761e73c1d7f995b22b7bc24e05a",
+   "type": "article"
+  },
+  "details/hostile-order.html": {
+   "length": 1018,
+   "sha256": "ff007c4003355076edebb2886d78538de1a77d52c5d2510fea01c17cc1ada678",
+   "type": null
+  },
+  "details/hostile-person.html": {
+   "length": 408,
+   "sha256": "6d27d2b4f2798f8ee1e2f7385403c70e21ad6b39ce76e0e3034ec7a4a9e7a425",
+   "type": null
+  },
+  "details/hostile-prices.html": {
+   "length": 400,
+   "sha256": "9adeba3e8799e65d59187763e0216e1e3c6146d65b9d735cffaad907bdeb96df",
+   "type": "product"
+  },
+  "details/hostile-proto.html": {
+   "length": 427,
+   "sha256": "7b841ea5663058960a16070bcd4e68d6ace2eb25ed79092994e8884dbb3d63c3",
+   "type": "recipe"
+  },
+  "details/hostile-video-durations.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "details/hostile-video-fan.html": {
+   "length": 19,
+   "sha256": "f82c9a1f5a43be83cc093595b18bf08d05c9794a132450d5bc6a78b493e6e4a8",
+   "type": null
+  },
+  "details/hostile-video-order.html": {
+   "length": 27,
+   "sha256": "3f2a712250eeefac0d2efb7ba08f965a088755cfc91b86d5cc16b3d8eb5ec885",
+   "type": null
+  },
+  "details/hostile-video.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "details/job-ashby.html": {
+   "length": 301,
+   "sha256": "c84e8097c35512cb0aaacf1ac54ce7216a8b254e1e7da8c1fbb67c9c8e548fad",
+   "type": null
+  },
+  "details/job-board.html": {
+   "length": 137,
+   "sha256": "ceee89647066064c8a669bb7fb5ca3be0056ee42cfe56fba42d2abf644b765bf",
+   "type": null
+  },
+  "details/job-company.html": {
+   "length": 265,
+   "sha256": "6cdf9183ab380a3107028e75996db77f8867c41aa94db61747a389f636fb3974",
+   "type": null
+  },
+  "details/job-greenhouse.html": {
+   "length": 310,
+   "sha256": "e586978261fb4c997566079c013fb6f15d623756023093239c53501cc0d56bc0",
+   "type": null
+  },
+  "details/job-lever.html": {
+   "length": 378,
+   "sha256": "ec6771623483bd13a971a9a66c26ca50fd46a649074110935565158c13d17981",
+   "type": null
+  },
+  "details/job-news.html": {
+   "length": 358,
+   "sha256": "95dbc4bba732978d65f538ee7dcd3f4fa6985d79f218a2e4416291cd31375bfe",
+   "type": "article"
+  },
+  "details/job-workable.html": {
+   "length": 311,
+   "sha256": "86065cf6fb3ba4ab708911ea7da35039e5a15f27f251198b2f344a8da2cafe2b",
+   "type": null
+  },
+  "details/movie-letterboxd.html": {
+   "length": 689,
+   "sha256": "ccefd656fb76ed894d809e8d33b2e6a624f78a0cdaf91aed02db2ff60a246db7",
+   "type": null
+  },
+  "details/movie-netflix.html": {
+   "length": 355,
+   "sha256": "02dab8a3a08f88e30ebd129fe9820ffd18d98b3b8d21e61874cb167f30318628",
+   "type": null
+  },
+  "details/movie-rottentomatoes.html": {
+   "length": 505,
+   "sha256": "6d97a4a7a14bdca0795fc3c61fae23623d3d29f5bcc64fcaf004356f8813e613",
+   "type": null
+  },
+  "details/movie-season.html": {
+   "length": 281,
+   "sha256": "5cbcd7eebc80e8dd686dabbb2b5cb3eb0f702b55f9b7668c56b8d45193e12745",
+   "type": null
+  },
+  "details/movie-tmdb-episode.html": {
+   "length": 436,
+   "sha256": "647e73190ee00938aaaa535edb68d84770a8839dc959de962940e30595f2a006",
+   "type": null
+  },
+  "details/movie-tmdb-series.html": {
+   "length": 149,
+   "sha256": "c967d022e195336ec44d111427439a56efcadc4a071e16304451f0bb8169c0d5",
+   "type": null
+  },
+  "details/music-bandcamp-album.html": {
+   "length": 645,
+   "sha256": "ae5f55c3342ff529031689999f8771bcb491dd24fabc3c151442d17e229a7568",
+   "type": null
+  },
+  "details/music-bandcamp-track.html": {
+   "length": 201,
+   "sha256": "6e1b3f9701a0a1f1e852670bd36059203960d3d2f9f77bcd7c6c36ef417ff268",
+   "type": null
+  },
+  "details/music-chart.html": {
+   "length": 108,
+   "sha256": "1bdfd9d545c60851049d959db42ecd7725f7db51aba7cb7925121c9f977cc79b",
+   "type": null
+  },
+  "details/music-discogs.html": {
+   "length": 305,
+   "sha256": "9865613d5f6ec94b9fd99e57b558fed3104fea1667ef479486ebac9963f7daa0",
+   "type": "product"
+  },
+  "details/music-musicbrainz.html": {
+   "length": 124,
+   "sha256": "6d9ca45f16a24d96bbd2cc3a6b8c5a09ca1f61fbee6b4f64003389d844a1b6db",
+   "type": null
+  },
+  "details/paper-acl.html": {
+   "length": 652,
+   "sha256": "195cb72c4e7b65090e61099686eb19a5b84b32333fcdd9dd20f6f74c6a303a9a",
+   "type": "paper"
+  },
+  "details/paper-arxiv-list.html": {
+   "length": 585,
+   "sha256": "bd808894a266298e828f12b899950a8034c51acdaf93306e1e4b469056322540",
+   "type": null
+  },
+  "details/paper-arxiv-mathjax.html": {
+   "length": 1172,
+   "sha256": "3280734d96c5ecde59fd156954cbc6c7d3cf94c3778b4e75b4609364fb27bc1f",
+   "type": "paper"
+  },
+  "details/paper-arxiv.html": {
+   "length": 549,
+   "sha256": "d4ace1d21dfe8ec14880b7a126de8cb576f12ae41d7da6beedb1f19b972a76a0",
+   "type": "paper"
+  },
+  "details/paper-blog.html": {
+   "length": 1467,
+   "sha256": "1440348f72a755753a1957ec150f169d4a1a06b890daafd46d24346956faaecf",
+   "type": "article"
+  },
+  "details/paper-nature.html": {
+   "length": 3857,
+   "sha256": "a653cc5d6e918583ed000302da23c22476dfaab3f4c309a1305bebb36eb3a671",
+   "type": "paper"
+  },
+  "details/paper-pdf-frame.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": "paper"
+  },
+  "details/paper-plos.html": {
+   "length": 4181,
+   "sha256": "e9ea12fd76c504d9d59fbe971276bfeabd50a5cc857d0b4faa3a2814928f5dc6",
+   "type": "paper"
+  },
+  "details/paper-pmc.html": {
+   "length": 4510,
+   "sha256": "0092492bc8626f1ced0489bf9d464b60d62b1a00a196721da470f9809ecec28a",
+   "type": "paper"
+  },
+  "details/paper-profile.html": {
+   "length": 77,
+   "sha256": "6a9e005ee108d79bfb23452fc93724f4e69178b06833df267a50b70a50c44f6a",
+   "type": null
+  },
+  "details/paper-search.html": {
+   "length": 151,
+   "sha256": "be0e001cae2fb329e542b4756f80431bd934de70b91e610ba75014f7b4159ce9",
+   "type": null
+  },
+  "details/paper-spa.html": {
+   "length": 155,
+   "sha256": "97b423b9d4ff8e10e5455edc10e97a6e8c494cb80364184331148f1b3161bb89",
+   "type": null
+  },
+  "details/paper-toc.html": {
+   "length": 211,
+   "sha256": "2e6a639d346881fca6f9d5e122950da5df06b5b5dae131c65f06f99eefeee6ce",
+   "type": null
+  },
+  "details/place-hotel.html": {
+   "length": 111,
+   "sha256": "974f8bbcffa3be5aa115549192c76fb7b46b2cd1362fe0620ac0cc0c002082cc",
+   "type": null
+  },
+  "details/place-listing.html": {
+   "length": 125,
+   "sha256": "0f3b345eec279abba31e829492f817e860da298e09f919e08ba59672bb109b1d",
+   "type": null
+  },
+  "details/place-og.html": {
+   "length": 86,
+   "sha256": "5e6822dd74bc77c6c6f4072b409735562f165bda88588836d69e77d3f0a417d9",
+   "type": null
+  },
+  "details/place-restaurant-branch.html": {
+   "length": 111,
+   "sha256": "020ee5eee60a18f933ca2e653038bef5a744be72739fb1ff405735e3e7d41788",
+   "type": null
+  },
+  "details/place-restaurant-post.html": {
+   "length": 300,
+   "sha256": "b3f9d62dcb3a624b1c89cad2b4f7085efb166b28eb313d5141768f85c753e11c",
+   "type": "article"
+  },
+  "details/place-restaurant.html": {
+   "length": 72,
+   "sha256": "4e71fe03e1b76e7116e940895994f1fe7d676de495acfcf6a6d6e2df8640bf9a",
+   "type": null
+  },
+  "details/place-review.html": {
+   "length": 316,
+   "sha256": "66acc50f100bb4d16d239c8cd0c4f1e23d1801679e0742c7821fef97e801d583",
+   "type": "article"
+  },
+  "details/podcast-rsscom.html": {
+   "length": 346,
+   "sha256": "7e143dff40909526cea88250558a51e717c4cdf66a90fcd740ccbd64053cf1bb",
+   "type": null
+  },
+  "details/podcast-show.html": {
+   "length": 332,
+   "sha256": "248d5f0fa65a22d1401565b3667beba7df7403b22aef0680e21943fa967d866c",
+   "type": null
+  },
+  "details/podcast-wordpress.html": {
+   "length": 688,
+   "sha256": "9653653424f1fa7841861a47a77f62a66e16b0d683ca8889603ab03f3aa46e1a",
+   "type": "article"
+  },
+  "details/product-addresses.html": {
+   "length": 403,
+   "sha256": "e7c9872a2c92437bc0e8bfa21df419fca5c42cbaa58bffecc6d0f523bc602247",
+   "type": "product"
+  },
+  "details/product-aggregate.html": {
+   "length": 401,
+   "sha256": "9f743b6d6600414e76a7d170a1dca640ccbd63120da328e52bee94182a3d5e12",
+   "type": "product"
+  },
+  "details/product-jsonld.html": {
+   "length": 401,
+   "sha256": "1e8c07e02dd9bb72db6df02193e940cecdfd21fa44ca72c199c129f97fbcaedb",
+   "type": "product"
+  },
+  "details/product-microdata.html": {
+   "length": 475,
+   "sha256": "3ea456ad44da56a50299c7b848ee449d90b854fa663b907349ddb190181d6766",
+   "type": "product"
+  },
+  "details/product-offers.html": {
+   "length": 399,
+   "sha256": "d72d454f5d66567ac775fdd8a6a99cd8f6bb3853401ffd2b640e1a625b3d95f6",
+   "type": "product"
+  },
+  "details/product-og.html": {
+   "length": 401,
+   "sha256": "acf9152ee5e78277234f0284875b40f7d38016dbbccf1d39b483c9db62e847bf",
+   "type": "product"
+  },
+  "details/product-price-spec.html": {
+   "length": 406,
+   "sha256": "daef2ff21653271233a824be342ff5fce8e0ff8e577d946149b970ab8d43c6df",
+   "type": "product"
+  },
+  "details/question-discourse-moved.html": {
+   "length": 803,
+   "sha256": "ad8e79c883edfd0f9198f85feda98562ebc6ce7a67d9534e1e43a04f9e73f1c1",
+   "type": null
+  },
+  "details/question-discourse.html": {
+   "length": 726,
+   "sha256": "e4f73c4108607d0462d2620caf4514398c5a7c516e4c3859d1ad3fc1ad2bccd4",
+   "type": null
+  },
+  "details/question-faq.html": {
+   "length": 138,
+   "sha256": "130c0e9b6c9cf616e5f1478ae8d7564af7711226cbd0779adc5d26c63a87d4ea",
+   "type": null
+  },
+  "details/question-math.html": {
+   "length": 495,
+   "sha256": "b474161a283a06c208e7ce29b80a53da65c9ad37e81b22c1b7c3eba63a4449cc",
+   "type": null
+  },
+  "details/question-stackoverflow-listing.html": {
+   "length": 1032,
+   "sha256": "4d49f92dc2d525b249593ce29394318b82761a941440b7d48a46324c0fbeec7c",
+   "type": null
+  },
+  "details/question-stackoverflow-unaccepted.html": {
+   "length": 586,
+   "sha256": "6509b268e13477d05e40ad27a397b9b6a12c9345db0634a2333f40b3db57ed47",
+   "type": null
+  },
+  "details/question-stackoverflow-unanswered.html": {
+   "length": 292,
+   "sha256": "afe0fabe9d50fd4664a86841168499029b9e2cb8eeb2a938fdfb157441ee74c6",
+   "type": null
+  },
+  "details/question-stackoverflow.html": {
+   "length": 1530,
+   "sha256": "06497f06cd115278b462eae40c7b61188dcad2d1ed0d58728c46b3b0d7a56887",
+   "type": null
+  },
+  "details/recipe-graph.html": {
+   "length": 404,
+   "sha256": "4c4bcbdc7793e8e77c832d704891d53ff582e0ae3ec162ed0165e4c8d7d08781",
+   "type": "recipe"
+  },
+  "details/recipe-jsonld.html": {
+   "length": 403,
+   "sha256": "55c1dd004610bf9df2ba7fd33c083dc04df630b8a5df87c277f880ef6f359268",
+   "type": "recipe"
+  },
+  "details/recipe-main-entity.html": {
+   "length": 407,
+   "sha256": "9af888c47543f6b4904e882e6134ab8b9e880a651a275e79291f0d5ac44140e9",
+   "type": "recipe"
+  },
+  "details/recipe-microdata.html": {
+   "length": 654,
+   "sha256": "aa147840477bfe767e5d453bb0e0797305bf7a5a2c1e7e5817b98b077c0e42d3",
+   "type": "recipe"
+  },
+  "details/recipe-rdfa.html": {
+   "length": 562,
+   "sha256": "f9b24918c261c6159b0db3d3d864909a8471bd0fe8e34c202a48f1956a9049be",
+   "type": "recipe"
+  },
+  "details/recipe-text-steps.html": {
+   "length": 404,
+   "sha256": "2c909548616540915afd0400468b2e2d7640dd676db43d71d07cafdcb7e01248",
+   "type": "recipe"
+  },
+  "details/snippet-gist-files.html": {
+   "length": 651,
+   "sha256": "74ef74123479c1a4a6afa3ae7eb26f682620b50b8bcd57f133e3098b8e95aba4",
+   "type": null
+  },
+  "details/snippet-gist-list.html": {
+   "length": 387,
+   "sha256": "3657f7b8ce60810784a87b06785133d0ca3013288fa1f046093951772ca976a8",
+   "type": null
+  },
+  "details/snippet-gist-revisions.html": {
+   "length": 237,
+   "sha256": "3ee6bcbc4d1a88da7235e23a6a71f99c52db5ede60abdcb6389f576341061cee",
+   "type": null
+  },
+  "details/snippet-gist.html": {
+   "length": 838,
+   "sha256": "6c81b6d53b99752ab6e37b6a060b8f73c5f1aa12666f8ad5526c341a4ad8590c",
+   "type": null
+  },
+  "details/snippet-gitlab-project.html": {
+   "length": 383,
+   "sha256": "29c6ae31c30b8febb7e5b7f1875e574144101f5760bd08b09593034690252dbc",
+   "type": null
+  },
+  "details/snippet-gitlab.html": {
+   "length": 417,
+   "sha256": "e909c8e918308b532180b802e9d1c00d4b47e35f5d64608f9a0fed38687d1bf4",
+   "type": null
+  },
+  "details/snippet-pastebin.html": {
+   "length": 382,
+   "sha256": "87f22389eb9846cace6c9e5ceeb28f2c8caa734c0e5758e79a0f165f65f56fec",
+   "type": null
+  },
+  "details/type-category-microdata.html": {
+   "length": 1672,
+   "sha256": "e25145c6bbeb96a34aea7421b2d5fc83871a907516f33441e8e602b89c377e81",
+   "type": null
+  },
+  "details/type-category.html": {
+   "length": 1007,
+   "sha256": "41701da9dc0edc9bbbde8beeb1a0ebac2d1cf385eec0c5b60bc7e12c990dc587",
+   "type": null
+  },
+  "details/type-news-product.html": {
+   "length": 1022,
+   "sha256": "e9dc7fa0d5479f101a253aacbe425d43ef468a9bc26261c50f9552fec0722601",
+   "type": "article"
+  },
+  "details/type-two-recipes.html": {
+   "length": 1007,
+   "sha256": "41701da9dc0edc9bbbde8beeb1a0ebac2d1cf385eec0c5b60bc7e12c990dc587",
+   "type": null
+  },
+  "details/video-channel.html": {
+   "length": 225,
+   "sha256": "3457bf9b72d3ac6ca42eefeaa16b36d35be3bb096e5f8a0634097d49c8c76804",
+   "type": null
+  },
+  "details/video-jsonld.html": {
+   "length": 78,
+   "sha256": "1da00f679d6a32965674c7e3fdb100053280a806f5b60aa815c839ca779128aa",
+   "type": null
+  },
+  "details/video-news.html": {
+   "length": 1183,
+   "sha256": "1209c1c8ceec41fca418999672f8d1019628b26cc9993f5426d198dcf6a8e810",
+   "type": "article"
+  },
+  "details/video-product.html": {
+   "length": 26,
+   "sha256": "2a393cb4b3d28207dfe8dd091662ac75daa571e7666f905ef0557c0a86fe9c28",
+   "type": "product"
+  },
+  "details/video-transcript.html": {
+   "length": 856,
+   "sha256": "e143f2f8ec3c66a286c96b1a28d72f43ca4f6ee1dd0ac551de9bfbca2c10c7e6",
+   "type": null
+  },
+  "details/video-undescribed.html": {
+   "length": 96,
+   "sha256": "a919456a448e08fee7a502a67957debc4ec7e2c148fed7954ef762e7acae5c89",
+   "type": null
+  },
+  "details/video-vimeo.html": {
+   "length": 180,
+   "sha256": "d8012094f2f10198f499960cfc2945b7578e285d4095b0b8e7e6b9ac45516686",
+   "type": null
+  },
+  "details/video-youtube.html": {
+   "length": 415,
+   "sha256": "02d7bd400ba595946c3c24ef5b5629d478a176f1e4661e77ed549bf478ae00bb",
+   "type": null
+  },
+  "details/youtube-mobile.html": {
+   "length": 149,
+   "sha256": "87333af4a80ce0cb612551349bd7d7774c62031e80ae71203a8dd4bbac7dcd2b",
+   "type": null
+  },
+  "details/youtube-navigated.html": {
+   "length": 691,
+   "sha256": "d63790f904c5ddb391d1dc238060202cf907611c149371b650643dc74b12fc79",
+   "type": null
+  },
+  "details/youtube-shorts.html": {
+   "length": 70,
+   "sha256": "70c0fd9cfea64051d60fb6adf4d54eb1799d41b9b1cde48d4a433a2a94428b19",
+   "type": null
+  },
+  "details/youtube-watch.html": {
+   "length": 781,
+   "sha256": "1a4dadbba667ef2ad4f5867029601fc26634345248e8b76547427016d2d4e8b6",
+   "type": null
+  },
+  "fallback/api-docs.html": {
+   "length": 123,
+   "sha256": "6cf7fe3b3ac7729f06dac1a60222f782124bfbd9fddfe4b9305fee43510db65c",
+   "type": null
+  },
+  "fallback/arabic.html": {
+   "length": 51,
+   "sha256": "7d3caaa1e0fcf164a40b5501a51e9884f647e96d6c2731ceb44e09f80170bf61",
+   "type": null
+  },
+  "fallback/aside-facts.html": {
+   "length": 131,
+   "sha256": "b9a9dd18dd04281eb3d1d167bd1a5ae1c017d0b2dbea727cc55b3cf0cb56c981",
+   "type": null
+  },
+  "fallback/aside-heavy.html": {
+   "length": 723,
+   "sha256": "3f190c16b522cdb11686a8c3b5054819b3a1bf2f3ce47c21c1e78272e7260e24",
+   "type": null
+  },
+  "fallback/card-link.html": {
+   "length": 83,
+   "sha256": "968d265509443dc89deeeca8b0accdc777bf3e9c721e8a69456ba6de1c677bd0",
+   "type": null
+  },
+  "fallback/chinese.html": {
+   "length": 27,
+   "sha256": "8404b2b88a42998dec02c9b0d402d85e49fafe794677fa32b4643b2de6f805e4",
+   "type": null
+  },
+  "fallback/contact-form.html": {
+   "length": 75,
+   "sha256": "889e3aa7824e744ed225bd9cb2561f2e853cb9b16f324f2e5aca01adcf513a12",
+   "type": null
+  },
+  "fallback/cookie-dialog.html": {
+   "length": 46,
+   "sha256": "759aab1e30c0f2688a3088059d5817a84d510b1cc3010e132f84080f420acc5c",
+   "type": null
+  },
+  "fallback/dashboard.html": {
+   "length": 300,
+   "sha256": "ca0e46d2b7cb24b964255afb7a2c88ad22276f69db7ae57108812ae10dbfff33",
+   "type": null
+  },
+  "fallback/directory-listing.html": {
+   "length": 120,
+   "sha256": "76c4f38cc0a8b52d13b0bc916e7d5a2ec5e9619e591fa4050ed4db53b993d21e",
+   "type": null
+  },
+  "fallback/div-nav.html": {
+   "length": 92,
+   "sha256": "3dfea9ea27d6d3cda369529a8c45cf426e9bb3392b3b62b5f0ad9c0380df111f",
+   "type": null
+  },
+  "fallback/docs.html": {
+   "length": 911,
+   "sha256": "18c7dd36edbbcbc4b2ae795f36db61ab01071bf12b5d483e492fc87f12a0ec95",
+   "type": null
+  },
+  "fallback/empty-main.html": {
+   "length": 82,
+   "sha256": "77d15c20f6875a6cf941e720a502453bacf217a68be7087fb1411c8cd6c0467f",
+   "type": null
+  },
+  "fallback/feed.html": {
+   "length": 2416,
+   "sha256": "08bba08dc4667b266ccac274a8b7a2be031c36800bbed44c49fadae959b8edc7",
+   "type": null
+  },
+  "fallback/forum.html": {
+   "length": 255,
+   "sha256": "aed21acf3401c379a3990cedadf0b15acc8896020149d96b7951af9076dcdc54",
+   "type": null
+  },
+  "fallback/hero-main.html": {
+   "length": 128,
+   "sha256": "71cf29605a2e783c03cde64295279e07aa8c482d98b200cadf0e9325f6d9c1c2",
+   "type": null
+  },
+  "fallback/hidden-main.html": {
+   "length": 57,
+   "sha256": "7f6c9c5471d19c0fc8ed7f2f468221d2526d61d19025ee4d5ac036f86d1fdace",
+   "type": null
+  },
+  "fallback/japanese.html": {
+   "length": 48,
+   "sha256": "4d91f8626299cfc02833641c20be7f68edd3a8e48236ff55f29f43711643bc33",
+   "type": null
+  },
+  "fallback/link-list.html": {
+   "length": 229,
+   "sha256": "0ed2a436f533c91371ab572104b86f6e36348931d6c1a4101d4863a7c15b5e00",
+   "type": null
+  },
+  "fallback/log-output.html": {
+   "length": 6489,
+   "sha256": "9ff12e95d90ffbb89302f975ca40c1e7b0c46112ab3fcf3babb2f06d621b9a1b",
+   "type": null
+  },
+  "fallback/main-in-dialog.html": {
+   "length": 73,
+   "sha256": "a931b4f047d4440acd1b704351e345fc5c1bba78a996cabe017f8d0ad3944cd6",
+   "type": null
+  },
+  "fallback/paragraph.html": {
+   "length": 100,
+   "sha256": "30a0e6f0e16e25096bad30a918a285ccc0e589623f4512d1f9ae64106bc937c2",
+   "type": null
+  },
+  "fallback/player.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "fallback/post-header.html": {
+   "length": 84,
+   "sha256": "409ebdb285aa521f25f230c8cb5b7c328b74aa7ed984598792c6ff79c4ae2241",
+   "type": null
+  },
+  "fallback/post-modal.html": {
+   "length": 119,
+   "sha256": "86e364900a302d0d799a2efc508eaa1e933f3eda2a201cb22f81d7460db245f1",
+   "type": null
+  },
+  "fallback/post-time.html": {
+   "length": 164,
+   "sha256": "903af225c731dab860808739cff4b2cbf140032250eb73a22c544f75565991a5",
+   "type": null
+  },
+  "fallback/pricing.html": {
+   "length": 127,
+   "sha256": "9d03f81c5949d2cac060ac88993eb91cc5f1a6b3034c0efe63ff192fe669e607",
+   "type": null
+  },
+  "fallback/shadow-post.html": {
+   "length": 72,
+   "sha256": "6d0552c431f12b86c57c8769060d198d6d503cf2941ab2faa2c2237ee3af2f33",
+   "type": null
+  },
+  "fallback/shadow-slots.html": {
+   "length": 144,
+   "sha256": "75e4a7e160e7770687a3f67e5450a131a96fef72f06b725015880fc31a56e1aa",
+   "type": null
+  },
+  "fallback/thai.html": {
+   "length": 63,
+   "sha256": "f63f5e669d3b4dc1e7aab89200f8af19938ec1769c9b0dacbd516a6c66d1fcbb",
+   "type": null
+  },
+  "fallback/thread-replies.html": {
+   "length": 152,
+   "sha256": "95735c426022c1ab9cf7c5d5d623979cb18b49fd7dcea10a9378143aba50930e",
+   "type": null
+  },
+  "fallback/timetable.html": {
+   "length": 111,
+   "sha256": "1a344a6f817feda6004a50d54297afa664637206f2894f24237ccc64ce1b4a3f",
+   "type": null
+  },
+  "fallback/wiki.html": {
+   "length": 430,
+   "sha256": "8067e1c8fa82d1f79d68ae006e9dbb3be2db522dee12ef6c659d9bf337c27055",
+   "type": null
+  },
+  "long.html": {
+   "length": 29,
+   "sha256": "8beaeaf637aca497b65ea71fb39016711433d2ed015c00c06516590cbbb313ee",
+   "type": null
+  },
+  "posts/bluesky/changed-layout.html": {
+   "length": 293,
+   "sha256": "483d8212cc6d5b5d879c80f51e93f707ee46e6a00a22425a08cf385da0c72cf8",
+   "type": null
+  },
+  "posts/bluesky/feed.html": {
+   "length": 1119,
+   "sha256": "51c8356848ea657786c89e995f092a06375d8f97f4aff60cdcfca04afbeca960",
+   "type": null
+  },
+  "posts/bluesky/feeds.html": {
+   "length": 653,
+   "sha256": "1a731507c6a70c7f4c0cf4bc27a51a5b98722bd85e5a703404125a24146931c8",
+   "type": null
+  },
+  "posts/bluesky/post-media.html": {
+   "length": 364,
+   "sha256": "597982ce0965ed8f5304c80dfb49595470895ef2e32c70f4c4e254cd7fc358d9",
+   "type": null
+  },
+  "posts/bluesky/post.html": {
+   "length": 510,
+   "sha256": "36bb4001f4a21754cbf25cb3b2e09d9ae07505240aad0a4d5d03d0379d6cfb35",
+   "type": null
+  },
+  "posts/generic/comment-form.html": {
+   "length": 69,
+   "sha256": "ab78d1078932032a5dfae4d04c21a7c7ffe2ee1ba21090997d5708f292fc41c4",
+   "type": null
+  },
+  "posts/generic/cookie-banner.html": {
+   "length": 332,
+   "sha256": "103949c1566e686d98c99cf05738061c7ac92a36ee07acbca08426ea9f899177",
+   "type": null
+  },
+  "posts/generic/murmur.html": {
+   "length": 306,
+   "sha256": "ece9eba81224a1bd5574beaa16729666c894ddfbfd9fdc31a900752f3ac3dcac",
+   "type": null
+  },
+  "posts/generic/nav-menu.html": {
+   "length": 116,
+   "sha256": "7834e06f9bf98097fb00e655098bb6ff5c43387be5d303d8ffb4fa8aca2cca49",
+   "type": null
+  },
+  "posts/generic/product-grid.html": {
+   "length": 220,
+   "sha256": "c8ec54656fcaf51f4286a1994c174efe42076ed15364b373ddfaff35d9f74ce9",
+   "type": null
+  },
+  "posts/generic/search-results.html": {
+   "length": 397,
+   "sha256": "f61b0774afa6ec17139fb50c9925a1afcde60084c81c7df29c4f8f5b6c420e0a",
+   "type": null
+  },
+  "posts/generic/social.html": {
+   "length": 291,
+   "sha256": "837781a92434a694d2b40cd271ce2fa2295609c068adb28a5f5cfcd88cdc6efe",
+   "type": null
+  },
+  "posts/generic/table-of-contents.html": {
+   "length": 423,
+   "sha256": "8b6e1c32b4e6900239708cc72c6a0018f4fb6db6d0b88255f9fb6477ed7874e0",
+   "type": null
+  },
+  "posts/hackernews/changed-layout.html": {
+   "length": 215,
+   "sha256": "1cf0e91609d6e80e2f522d9a1301b5cce0b4ef4eabe1dd9c80738fc7d51b6477",
+   "type": null
+  },
+  "posts/hackernews/front.html": {
+   "length": 3491,
+   "sha256": "0e4001be6ceffb94fbe3550bc425fe66cc4e7021efb6a5f120d66139631721a6",
+   "type": null
+  },
+  "posts/hackernews/item-ask.html": {
+   "length": 1046,
+   "sha256": "28598a881a1143957ed3d40d2af4563b54969842b4b4dc8ac22f6a4488f9846f",
+   "type": null
+  },
+  "posts/hackernews/item-comment.html": {
+   "length": 701,
+   "sha256": "bbe96071a6d41aa4a870d47a59831582aa15af948094aedd5f6a05b66aebda7d",
+   "type": null
+  },
+  "posts/hackernews/item-long.html": {
+   "length": 28331,
+   "sha256": "19c5545ada62f1a4a1e5a7abed19f4689f840f274ef51359d85e0d7a08d6a355",
+   "type": null
+  },
+  "posts/hackernews/item-story.html": {
+   "length": 2036,
+   "sha256": "f6aa1b8108e83d0e1dad26e17b1ca832c94b2d4ad894c3b0a8ea19ba98182499",
+   "type": null
+  },
+  "posts/hackernews/job.html": {
+   "length": 238,
+   "sha256": "2ccbe2369c30dc59a30876c69a5c80e445e4c6e48bc1ef289f75e61d69346bce",
+   "type": null
+  },
+  "posts/hackernews/newcomments.html": {
+   "length": 1842,
+   "sha256": "83e18c852fff0fbf96dc5e7066206d613ad4c4b247785bdb95993d8eddb68b7c",
+   "type": null
+  },
+  "posts/linkedin/changed-layout.html": {
+   "length": 828,
+   "sha256": "4fc885174ebe2479edb22a3639c0723ed8fa2f02e34a9d01a44ac2c2786729b6",
+   "type": null
+  },
+  "posts/linkedin/comment-link.html": {
+   "length": 2666,
+   "sha256": "44d2985180c22f20bc521122216ad711293dadddff774559eb80810e25a7b148",
+   "type": null
+  },
+  "posts/linkedin/feed.html": {
+   "length": 3129,
+   "sha256": "637ff0f12ed257f185e188b47c06e3aa2885b7e014f26fa1e1f677125e3aa264",
+   "type": null
+  },
+  "posts/linkedin/hostile.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "posts/linkedin/legacy-feed.html": {
+   "length": 1643,
+   "sha256": "97b03afae4de6054e71454f2211739b6717f46c97dd30dc357ff12f2e03c32f2",
+   "type": null
+  },
+  "posts/linkedin/nonpost.html": {
+   "length": 546,
+   "sha256": "a2141e7eb1c5b5057ce907330568131b378d3e42386e2f4513e6483de9cb8e70",
+   "type": null
+  },
+  "posts/linkedin/post.html": {
+   "length": 2666,
+   "sha256": "44d2985180c22f20bc521122216ad711293dadddff774559eb80810e25a7b148",
+   "type": null
+  },
+  "posts/linkedin/public-post-company.html": {
+   "length": 2601,
+   "sha256": "be3b58a05f322a2420c71a55dac1bba4c6b65429d38e99d9914ae45669f6c8aa",
+   "type": "article"
+  },
+  "posts/linkedin/public-post.html": {
+   "length": 714,
+   "sha256": "f3295a88138b5d8dca67a78e011ce0ab90641f84d3af42c0d582e7628621ce36",
+   "type": "article"
+  },
+  "posts/mastodon/changed-layout.html": {
+   "length": 241,
+   "sha256": "1a9fd78a8684befb181d0cfca78a0096ce5f96846afd01bb412e002927183cbc",
+   "type": null
+  },
+  "posts/mastodon/gotosocial-thread.html": {
+   "length": 350,
+   "sha256": "4b55079ac257c48800209ee54dfb8e1abfacfcaddfb18e184ec8124625b348de",
+   "type": "article"
+  },
+  "posts/mastodon/v4-account.html": {
+   "length": 205,
+   "sha256": "1bdf0a336f33205b1b263b0af3b459ee99b5e26e20d4b2364404e0b50e88068d",
+   "type": null
+  },
+  "posts/mastodon/v4-home.html": {
+   "length": 2143,
+   "sha256": "8f3fcb67e700e9511413c67b6c2ad9a1fd2d42facf1b294c5bf5cdc9bce1d8a4",
+   "type": null
+  },
+  "posts/mastodon/v4-status.html": {
+   "length": 365,
+   "sha256": "fb79bee18b916d791faed6b39e41bc8bf49e90bed18d7d319410f04b7b1b080e",
+   "type": null
+  },
+  "posts/mastodon/v5-explore.html": {
+   "length": 617,
+   "sha256": "acbf188210a60763ec7e8304c75e0ed1d6d7dae9987eec401a7d54fee5665c19",
+   "type": null
+  },
+  "posts/mastodon/v5-home.html": {
+   "length": 2143,
+   "sha256": "8f3fcb67e700e9511413c67b6c2ad9a1fd2d42facf1b294c5bf5cdc9bce1d8a4",
+   "type": null
+  },
+  "posts/mastodon/v5-status.html": {
+   "length": 316,
+   "sha256": "6854a7cde8c4494514f317c30b4b7fd68844174b5eaed509e7282f362373334c",
+   "type": null
+  },
+  "posts/reddit/changed-layout.html": {
+   "length": 238,
+   "sha256": "25784a0e18e4bbafbc20485e96b4efcef15a5bdd47051db114eda41253bf7b75",
+   "type": null
+  },
+  "posts/reddit/comment.html": {
+   "length": 956,
+   "sha256": "6450f61ac5995c0cedbfe11fbee2f55fcf9b39e0b0d427f42cb3177f206332d0",
+   "type": null
+  },
+  "posts/reddit/feed.html": {
+   "length": 2560,
+   "sha256": "f1257f0b26a82a277f15168b4ae621cb51e4049af890641754585d092f23f233",
+   "type": null
+  },
+  "posts/reddit/old-feed.html": {
+   "length": 1833,
+   "sha256": "d4e510cd094431b59227ef2fb6a8ec3de083f89346ba05449cf57c902825cfa4",
+   "type": null
+  },
+  "posts/reddit/old-post.html": {
+   "length": 1456,
+   "sha256": "fef880ee2552d621d9d079e012fac68d4bbc11b335d849c1f6f31d9f70cae892",
+   "type": null
+  },
+  "posts/reddit/old-subreddits.html": {
+   "length": 847,
+   "sha256": "0975f2301b9841a703ede4f90f12ab4a2c4a6a4e2fc3de7f3aa6b98f77bc6003",
+   "type": null
+  },
+  "posts/reddit/post-long.html": {
+   "length": 25100,
+   "sha256": "e3d6f4c60c99f0bf25b6d393066247b46f6e927e47f0e269d3af8677c073c0e5",
+   "type": null
+  },
+  "posts/reddit/post-media.html": {
+   "length": 621,
+   "sha256": "8b3e942cf5fe4b7b2538d5ce2b26ad42b3a63fce05e641745fe49bb11717c6c5",
+   "type": null
+  },
+  "posts/reddit/post.html": {
+   "length": 806,
+   "sha256": "f988f5f202e458fcf4c7646c76122e873a012ffe94e6087dee27aef993f8de0d",
+   "type": null
+  },
+  "posts/teach/kept.html": {
+   "length": 783,
+   "sha256": "a21ea24505e2c9cee2cec90f0dc6dcef624a8f7d572b3313903aeb79edb251c1",
+   "type": null
+  },
+  "posts/teach/post.html": {
+   "length": 231,
+   "sha256": "d002a203d8697f3850a2803427acf0fc43d1a2db848bee4d90b0e3f645d33afc",
+   "type": null
+  },
+  "posts/threads/changed-layout.html": {
+   "length": 270,
+   "sha256": "821289d464c7a880dc392ad7c5628d0d6fb78f9fa8a964b0f9a7c5ba5237dd24",
+   "type": null
+  },
+  "posts/threads/feed.html": {
+   "length": 2230,
+   "sha256": "15078d064bd929f3adb33bac1103e62786ddcb4548cce591f7da9a2704b1fca7",
+   "type": null
+  },
+  "posts/threads/hostile.html": {
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "posts/threads/long.html": {
+   "length": 1019,
+   "sha256": "9ba92507d0568637873970b1d30ddc81d2db0306e912cfdf51db8dae8a228b75",
+   "type": null
+  },
+  "posts/threads/nonpost.html": {
+   "length": 384,
+   "sha256": "03154b1a5070f21884fb002db405b2d3d1beba9b47570b31e068b779062185b2",
+   "type": null
+  },
+  "posts/threads/post.html": {
+   "length": 848,
+   "sha256": "2ac72c52d2821b4e485e46121bc7bb0bff6926afdd1eaa8286dee24ee7ea55a0",
+   "type": null
+  },
+  "posts/threads/quote.html": {
+   "length": 225,
+   "sha256": "7cf2c911618dc984b59a0d0291afb3f3dc3f2f3d4388545ca32765b31eb06bd2",
+   "type": null
+  },
+  "posts/threads/reply.html": {
+   "length": 324,
+   "sha256": "b03570df2922f25f4c92b8aba3d35eba4440b03d33223e9a1a0cef84d10405cc",
+   "type": null
+  },
+  "posts/x/bookmarks.html": {
+   "length": 794,
+   "sha256": "0c0b4ef16b593af101f097f773d4235c8fc08ac9fe2c60718a133a0bfbc4981f",
+   "type": null
+  },
+  "posts/x/changed-layout.html": {
+   "length": 199,
+   "sha256": "c860edd1bb95d274a3950d24f5bb325e9b1b60c362189007a05292c186783e48",
+   "type": null
+  },
+  "posts/x/status-long.html": {
+   "length": 43912,
+   "sha256": "fc7bf476fe3b80efc8a3e5a7870b8253c45350f5a32d4fddf87ab05720070a2f",
+   "type": null
+  },
+  "posts/x/status.html": {
+   "length": 396,
+   "sha256": "e1b19ded3f49b2ba13464792713df915ac9d2746696ef38dcee36da6cb48e1ea",
+   "type": null
+  },
+  "posts/x/xweb-bookmarks.html": {
+   "length": 607,
+   "sha256": "bd9509eb9e4f42bf0e928f17579e1e2c9f83eef8a164ba724cde7f0ad3ccca5e",
+   "type": null
+  },
+  "posts/x/xweb-status.html": {
+   "length": 288,
+   "sha256": "6facf79177848a5ce517434fd1c56229e56e3df089c5d58cd4867e8dd79a43f6",
+   "type": null
+  },
+  "second.html": {
+   "length": 24,
+   "sha256": "22513f7a665d5c5387ee9e73e9444114d413b179da5f96a788c79bda7e5d4345",
+   "type": null
+  },
+  "suggest-loaf.html": {
+   "length": 337,
+   "sha256": "dd760f50c166f14ed48aff1b45a68472b99600abffd216749c70af5d305bfe41",
+   "type": null
+  },
+  "tab-article.html": {
+   "length": 278,
+   "sha256": "6a4d0d7d0d38bb795541b8889ea7d7ab2c4ee684cb42633284d1166bc37b8608",
+   "type": "article"
+  }
+ },
+ "real": {
+  "details/app-chart.html": {
+   "address": "https://apps.microsoft.com/collections/top-free-productivity?hl=en-US&gl=US",
+   "length": 85,
+   "sha256": "e9d3a2d8c2ed4bb988f6f4fa8b90858c456bafc5c64788ed800aa49f8d3c7700",
+   "type": null
+  },
+  "details/app-docs.html": {
+   "address": "https://tidewriter.example/docs/getting-started",
+   "length": 360,
+   "sha256": "4104507d82129ec09563b67d988fc55bdefeea84dbe2747e2d03a872de1f31bc",
+   "type": "article"
+  },
+  "details/app-googleplay.html": {
+   "address": "https://play.google.com/store/apps/details?id=example.lanternlabs.tidewriter&hl=en_US",
+   "length": 110,
+   "sha256": "e34f8db31fd0f3ed7b836609fef4f94711f7c45212d5795cb0a0fa4102efaa00",
+   "type": null
+  },
+  "details/app-home.html": {
+   "address": "https://tidewriter.example/",
+   "length": 304,
+   "sha256": "e4519bbc1e88f32e316580de92ee60eabb176ea512c0c4b0617c3f0c058b1d33",
+   "type": null
+  },
+  "details/app-itch.html": {
+   "address": "https://lanternmoth.itch.io/gull-choir",
+   "length": 145,
+   "sha256": "3a0aae2e091a88a15134bf328e778532172f86cfb8778866ba3d25b3656bbc0f",
+   "type": "product"
+  },
+  "details/app-msstore.html": {
+   "address": "https://apps.microsoft.com/detail/9nlant3rn0tw?hl=en-US&gl=US",
+   "length": 44,
+   "sha256": "c201c4d0e211254c04c051db06d5e9d0b1a7ec7297d71e1dede16973a4ea50f5",
+   "type": null
+  },
+  "details/book-author.html": {
+   "address": "https://www.goodreads.com/author/show/5551234.Mara_Quillon",
+   "length": 313,
+   "sha256": "09e7d721de58f78e37db4e27c29c780df36c08389abbb62f5c9180b5e4a23b60",
+   "type": null
+  },
+  "details/book-goodreads.html": {
+   "address": "https://www.goodreads.com/book/show/91234567-the-salt-lantern",
+   "length": 540,
+   "sha256": "823d863f1314bef8989f96f743a99eec70ce34b607f5ad7bf4402fab932d728e",
+   "type": null
+  },
+  "details/book-publisher.html": {
+   "address": "https://www.penguinrandomhouse.com/books/735512/orchard-weather-anniversary-edition-by-tobin-varga/",
+   "length": 473,
+   "sha256": "7e0b86b50a6fe804443c8626fb1fa6dbbbb540f8d89925678ac814c38e7bbb4e",
+   "type": "product"
+  },
+  "details/book-retailer.html": {
+   "address": "https://bookshop.org/p/books/the-salt-lantern-mara-quillon/5a1b2c3d4e5f6071?ean=9781555550127",
+   "length": 229,
+   "sha256": "7ccf06ac51c62eb9a66db0c7ea85ce223e1fc236e831830bc16fae62b1fe35c1",
+   "type": "product"
+  },
+  "details/book-review.html": {
+   "address": "https://ledger.example/books/2025/03/salt-lantern-review",
+   "length": 615,
+   "sha256": "457331f5ec42809398473e20843745263e9dd784e562a055f4977c0b1b37d3d6",
+   "type": "article"
+  },
+  "details/discussion-discourse-listing.html": {
+   "address": "https://forum.example/c/tools/7",
+   "length": 116,
+   "sha256": "5331f24efc711d6ddda79b44b06e5400436d71482d3dc1ecb8cd4c19c65159c0",
+   "type": null
+  },
+  "details/discussion-discourse.html": {
+   "address": "https://forum.example/t/which-bench-vise-for-a-small-shop/2048",
+   "length": 549,
+   "sha256": "281fec996ef5e40f6b20b1b106b47a4f7972defad94635995dc73af2fccc3174",
+   "type": null
+  },
+  "details/discussion-flarum-moved.html": {
+   "address": "https://community.example/d/7150-drawbore-pins-steel-or-oak",
+   "length": 147,
+   "sha256": "a4021aa04dac86daa2faa7f9cef48cd1702f11b5d89148c88c89a0c7a2a5fbe7",
+   "type": null
+  },
+  "details/discussion-flarum.html": {
+   "address": "https://community.example/d/7124-glue-up-order-for-a-frame-and-panel-door",
+   "length": 342,
+   "sha256": "ab752dec03f2e0dea44d9daffe86c049f9c39ef22e6ca5caab5dd1cc3d83efd5",
+   "type": null
+  },
+  "details/discussion-forum.html": {
+   "address": "https://bench.example/threads/restoring-a-rusted-hand-plane.3301/",
+   "length": 230,
+   "sha256": "1fbde0fdac52a84b1c91b269ae28dc65ad0f92333c92f7e43e8ae509ddcfae4b",
+   "type": null
+  },
+  "details/discussion-lobsters-ask.html": {
+   "address": "https://lobste.rs/s/p8wd2m/what_are_you_building_this_weekend",
+   "length": 353,
+   "sha256": "af14289b4157214e42fae5390d2a4516370b1d4d55f7c6216a80865c5343f1cb",
+   "type": null
+  },
+  "details/discussion-lobsters-front.html": {
+   "address": "https://lobste.rs/",
+   "length": 310,
+   "sha256": "7ef596a424f7fcce1d4eb14b71ffc45640d2d22e61f80f999da3321c40f0dfe1",
+   "type": null
+  },
+  "details/discussion-lobsters-story.html": {
+   "address": "https://lobste.rs/s/k3vq9z/where_glass_floats_drift_after_storm",
+   "length": 303,
+   "sha256": "d75c8dc359514c41b94e09c90b4e839b623cbaf84ac626956dac8e556dd938fc",
+   "type": null
+  },
+  "details/discussion-table.html": {
+   "address": "https://oldshop.example/viewtopic.php?t=4410",
+   "length": 530,
+   "sha256": "b444cffe9091c1cf69f9893ff396f4ee23d9efd50b5e3f9b4a77c5823f7dd253",
+   "type": null
+  },
+  "details/event-conference.html": {
+   "address": "https://lanternconf.example/",
+   "length": 566,
+   "sha256": "d8fe7d1ee43a47e5d5c285ec5567be8bbb9c2f95ad7e2386dcf42d91952a0494",
+   "type": null
+  },
+  "details/event-eventbrite.html": {
+   "address": "https://www.eventbrite.com/e/harbor-arts-winter-showcase-tickets-1987654321098",
+   "length": 202,
+   "sha256": "f3f7f323ab807320dc90baa5d7b0c74f1ae799eacc10459f534e4a1c6c263f48",
+   "type": null
+  },
+  "details/event-listing.html": {
+   "address": "https://www.eventbrite.com/d/tx--austin/music/",
+   "length": 152,
+   "sha256": "1e9a2f05ca09cc38ea82dd3454589763337a9d66381d8fa5da483e0478c93647",
+   "type": null
+  },
+  "details/event-luma.html": {
+   "address": "https://luma.com/k3x9q2wd",
+   "length": 238,
+   "sha256": "e9465970ea36b8464ae4bdcefd78123f8511e3841035156848295ee70de03d15",
+   "type": null
+  },
+  "details/event-meetup.html": {
+   "address": "https://www.meetup.com/lantern-js/events/312345678/",
+   "length": 221,
+   "sha256": "66997c47d35217ed334add0183a82e5e7babb471fbcab03d4cb3b0792e90d6ac",
+   "type": null
+  },
+  "details/event-venue.html": {
+   "address": "https://harborshall.example/event/lantern-moth-2/harbors-hall/austin-texas/",
+   "length": 205,
+   "sha256": "99542bf657072284d2b81bdbf90b56bd5cd4bbeed3421036c6fde8c738d00b1e",
+   "type": null
+  },
+  "details/forgejo-repo.html": {
+   "address": "https://codeberg.org/ana-ferro/kiln",
+   "length": 554,
+   "sha256": "1aa5f64587a09f18c989be179073948cb8416c426aeb6efe399809220f97d11f",
+   "type": "repository"
+  },
+  "details/github-issue.html": {
+   "address": "https://github.com/lumen-labs/glowworm/issues/12",
+   "length": 246,
+   "sha256": "ec4a085eb218e7d5327fc1a773ad8ca63d8fb382e723add53d57a9bc20ee37d0",
+   "type": null
+  },
+  "details/github-profile.html": {
+   "address": "https://github.com/lumen-labs",
+   "length": 159,
+   "sha256": "0c4d50ee48ae8f142f9adba3f3edfc4053df21c7c4c778d3b49ee06d54a1e559",
+   "type": null
+  },
+  "details/github-repo.html": {
+   "address": "https://github.com/lumen-labs/glowworm",
+   "length": 889,
+   "sha256": "671e00c72ebf925a04cd6d460a38cf832666bb78717c01b9040120e149233c0d",
+   "type": "repository"
+  },
+  "details/gitlab-issue.html": {
+   "address": "https://gitlab.com/tundra-works/tools/sled/-/issues/41",
+   "length": 153,
+   "sha256": "f6e5643371587ca82a6a3e1eb74d7f8b88a706f09a5a8003395057c038c5a27e",
+   "type": null
+  },
+  "details/gitlab-project.html": {
+   "address": "https://gitlab.com/tundra-works/tools/sled",
+   "length": 537,
+   "sha256": "19480c1e65ba763ecfa1f51a43ba4a508f435fe2b11f0d661a68f96d50702ff2",
+   "type": "repository"
+  },
+  "details/hostile-video-durations.html": {
+   "address": "https://dur.example/v0",
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": "video"
+  },
+  "details/hostile-video-order.html": {
+   "address": "https://store.example/orders/8841",
+   "length": 27,
+   "sha256": "3f2a712250eeefac0d2efb7ba08f965a088755cfc91b86d5cc16b3d8eb5ec885",
+   "type": null
+  },
+  "details/hostile-video.html": {
+   "address": "https://hostile.example/watch?v=1",
+   "length": 4998,
+   "sha256": "2c2de35656b0667f332acf2419022ff073dd73ebbafaceef704ca9b74f6b9468",
+   "type": "video"
+  },
+  "details/job-ashby.html": {
+   "address": "https://jobs.ashbyhq.com/lanternlabs/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+   "length": 301,
+   "sha256": "c84e8097c35512cb0aaacf1ac54ce7216a8b254e1e7da8c1fbb67c9c8e548fad",
+   "type": null
+  },
+  "details/job-board.html": {
+   "address": "https://harborjobs.example/search?q=engineer&l=austin",
+   "length": 137,
+   "sha256": "ceee89647066064c8a669bb7fb5ca3be0056ee42cfe56fba42d2abf644b765bf",
+   "type": null
+  },
+  "details/job-company.html": {
+   "address": "https://careers.lanternlabs.example/us/en/job/R172001/Product-Manager",
+   "length": 265,
+   "sha256": "6cdf9183ab380a3107028e75996db77f8867c41aa94db61747a389f636fb3974",
+   "type": null
+  },
+  "details/job-greenhouse.html": {
+   "address": "https://job-boards.greenhouse.io/lanternlabs/jobs/4567890123",
+   "length": 310,
+   "sha256": "e586978261fb4c997566079c013fb6f15d623756023093239c53501cc0d56bc0",
+   "type": null
+  },
+  "details/job-lever.html": {
+   "address": "https://jobs.lever.co/lanternlabs/5f0c2a1e-1b2c-4d3e-8f90-1234567890ab",
+   "length": 378,
+   "sha256": "ec6771623483bd13a971a9a66c26ca50fd46a649074110935565158c13d17981",
+   "type": null
+  },
+  "details/job-news.html": {
+   "address": "https://harborbusiness.example/2026/12/lantern-labs-hiring/",
+   "length": 358,
+   "sha256": "95dbc4bba732978d65f538ee7dcd3f4fa6985d79f218a2e4416291cd31375bfe",
+   "type": "article"
+  },
+  "details/job-workable.html": {
+   "address": "https://apply.workable.com/lanternlabs/j/1A2B3C4D5E/",
+   "length": 311,
+   "sha256": "86065cf6fb3ba4ab708911ea7da35039e5a15f27f251198b2f344a8da2cafe2b",
+   "type": null
+  },
+  "details/movie-letterboxd.html": {
+   "address": "https://letterboxd.com/film/tidewater-lights/",
+   "length": 689,
+   "sha256": "ccefd656fb76ed894d809e8d33b2e6a624f78a0cdaf91aed02db2ff60a246db7",
+   "type": null
+  },
+  "details/movie-netflix.html": {
+   "address": "https://www.netflix.com/title/81990012",
+   "length": 355,
+   "sha256": "02dab8a3a08f88e30ebd129fe9820ffd18d98b3b8d21e61874cb167f30318628",
+   "type": null
+  },
+  "details/movie-rottentomatoes.html": {
+   "address": "https://www.rottentomatoes.com/m/tidewater_lights",
+   "length": 505,
+   "sha256": "6d97a4a7a14bdca0795fc3c61fae23623d3d29f5bcc64fcaf004356f8813e613",
+   "type": null
+  },
+  "details/movie-season.html": {
+   "address": "https://www.themoviedb.org/tv/240117-harbor-watch/season/2",
+   "length": 281,
+   "sha256": "5cbcd7eebc80e8dd686dabbb2b5cb3eb0f702b55f9b7668c56b8d45193e12745",
+   "type": null
+  },
+  "details/movie-tmdb-episode.html": {
+   "address": "https://www.themoviedb.org/tv/240117-harbor-watch/season/2/episode/5",
+   "length": 436,
+   "sha256": "647e73190ee00938aaaa535edb68d84770a8839dc959de962940e30595f2a006",
+   "type": null
+  },
+  "details/movie-tmdb-series.html": {
+   "address": "https://www.themoviedb.org/tv/240117-harbor-watch",
+   "length": 149,
+   "sha256": "c967d022e195336ec44d111427439a56efcadc4a071e16304451f0bb8169c0d5",
+   "type": null
+  },
+  "details/music-bandcamp-album.html": {
+   "address": "https://lanternmoth.bandcamp.com/album/harbor-lights",
+   "length": 645,
+   "sha256": "ae5f55c3342ff529031689999f8771bcb491dd24fabc3c151442d17e229a7568",
+   "type": null
+  },
+  "details/music-bandcamp-track.html": {
+   "address": "https://lanternmoth.bandcamp.com/track/bellbuoy",
+   "length": 201,
+   "sha256": "6e1b3f9701a0a1f1e852670bd36059203960d3d2f9f77bcd7c6c36ef417ff268",
+   "type": null
+  },
+  "details/music-chart.html": {
+   "address": "https://charts.example/ambient/weekly",
+   "length": 108,
+   "sha256": "1bdfd9d545c60851049d959db42ecd7725f7db51aba7cb7925121c9f977cc79b",
+   "type": null
+  },
+  "details/music-discogs.html": {
+   "address": "https://www.discogs.com/release/30011223-Lantern-Moth-Harbor-Lights",
+   "length": 305,
+   "sha256": "9865613d5f6ec94b9fd99e57b558fed3104fea1667ef479486ebac9963f7daa0",
+   "type": "product"
+  },
+  "details/music-musicbrainz.html": {
+   "address": "https://musicbrainz.org/release/7a1c0f52-3b0e-4d4a-9f8e-2c5d1e6b7a90",
+   "length": 124,
+   "sha256": "6d9ca45f16a24d96bbd2cc3a6b8c5a09ca1f61fbee6b4f64003389d844a1b6db",
+   "type": null
+  },
+  "details/paper-acl.html": {
+   "address": "https://aclanthology.org/2026.lantern-1.7/",
+   "length": 652,
+   "sha256": "195cb72c4e7b65090e61099686eb19a5b84b32333fcdd9dd20f6f74c6a303a9a",
+   "type": "paper"
+  },
+  "details/paper-arxiv-list.html": {
+   "address": "https://arxiv.org/list/cs.CV/recent",
+   "length": 585,
+   "sha256": "bd808894a266298e828f12b899950a8034c51acdaf93306e1e4b469056322540",
+   "type": null
+  },
+  "details/paper-arxiv-mathjax.html": {
+   "address": "https://arxiv.org/abs/4912.01234",
+   "length": 535,
+   "sha256": "432593f5140252632012207fbf33be7194511df0d313a773e9a7e3c5b6373955",
+   "type": "paper"
+  },
+  "details/paper-arxiv.html": {
+   "address": "https://arxiv.org/abs/4912.01234",
+   "length": 549,
+   "sha256": "d4ace1d21dfe8ec14880b7a126de8cb576f12ae41d7da6beedb1f19b972a76a0",
+   "type": "paper"
+  },
+  "details/paper-blog.html": {
+   "address": "https://blog.example/2026/11/lantern-fish",
+   "length": 1467,
+   "sha256": "1440348f72a755753a1957ec150f169d4a1a06b890daafd46d24346956faaecf",
+   "type": "article"
+  },
+  "details/paper-nature.html": {
+   "address": "https://www.nature.com/articles/s41586-026-09876-5",
+   "length": 3857,
+   "sha256": "a653cc5d6e918583ed000302da23c22476dfaab3f4c309a1305bebb36eb3a671",
+   "type": "paper"
+  },
+  "details/paper-pdf-frame.html": {
+   "address": "https://journal.example/articles/jx-2026-0117/pdf",
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": "paper"
+  },
+  "details/paper-plos.html": {
+   "address": "https://journals.plos.org/plosbiology/article?id=10.5555/journal.pbio.9990117",
+   "length": 4181,
+   "sha256": "e9ea12fd76c504d9d59fbe971276bfeabd50a5cc857d0b4faa3a2814928f5dc6",
+   "type": "paper"
+  },
+  "details/paper-pmc.html": {
+   "address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC19990117/",
+   "length": 4510,
+   "sha256": "0092492bc8626f1ced0489bf9d464b60d62b1a00a196721da470f9809ecec28a",
+   "type": "paper"
+  },
+  "details/paper-profile.html": {
+   "address": "https://journal.example/people/ana-ferro",
+   "length": 77,
+   "sha256": "6a9e005ee108d79bfb23452fc93724f4e69178b06833df267a50b70a50c44f6a",
+   "type": null
+  },
+  "details/paper-search.html": {
+   "address": "https://journal.example/search?q=lantern",
+   "length": 151,
+   "sha256": "be0e001cae2fb329e542b4756f80431bd934de70b91e610ba75014f7b4159ce9",
+   "type": null
+  },
+  "details/paper-spa.html": {
+   "address": "https://journal.example/articles/jx-2026-0200",
+   "length": 155,
+   "sha256": "97b423b9d4ff8e10e5455edc10e97a6e8c494cb80364184331148f1b3161bb89",
+   "type": null
+  },
+  "details/paper-toc.html": {
+   "address": "https://journal.example/toc/night-fish/12/3",
+   "length": 211,
+   "sha256": "2e6a639d346881fca6f9d5e122950da5df06b5b5dae131c65f06f99eefeee6ce",
+   "type": null
+  },
+  "details/place-hotel.html": {
+   "address": "https://gullwinghotels.example/gullwing-wharf",
+   "length": 111,
+   "sha256": "974f8bbcffa3be5aa115549192c76fb7b46b2cd1362fe0620ac0cc0c002082cc",
+   "type": null
+  },
+  "details/place-listing.html": {
+   "address": "https://harborguide.example/austin/noodles",
+   "length": 125,
+   "sha256": "0f3b345eec279abba31e829492f817e860da298e09f919e08ba59672bb109b1d",
+   "type": null
+  },
+  "details/place-og.html": {
+   "address": "https://lanternnoodle.example/",
+   "length": 86,
+   "sha256": "5e6822dd74bc77c6c6f4072b409735562f165bda88588836d69e77d3f0a417d9",
+   "type": null
+  },
+  "details/place-restaurant-branch.html": {
+   "address": "https://quillbakery.example/",
+   "length": 111,
+   "sha256": "020ee5eee60a18f933ca2e653038bef5a744be72739fb1ff405735e3e7d41788",
+   "type": null
+  },
+  "details/place-restaurant-post.html": {
+   "address": "https://tidepantry.example/blog/winter-soup-week/",
+   "length": 300,
+   "sha256": "b3f9d62dcb3a624b1c89cad2b4f7085efb166b28eb313d5141768f85c753e11c",
+   "type": "article"
+  },
+  "details/place-restaurant.html": {
+   "address": "https://tidepantry.example/",
+   "length": 72,
+   "sha256": "4e71fe03e1b76e7116e940895994f1fe7d676de495acfcf6a6d6e2df8640bf9a",
+   "type": null
+  },
+  "details/place-review.html": {
+   "address": "https://harboreats.example/2026/11/tide-pantry-review/",
+   "length": 316,
+   "sha256": "66acc50f100bb4d16d239c8cd0c4f1e23d1801679e0742c7821fef97e801d583",
+   "type": "article"
+  },
+  "details/podcast-rsscom.html": {
+   "address": "https://rss.com/podcasts/small-hours/3112408/",
+   "length": 346,
+   "sha256": "7e143dff40909526cea88250558a51e717c4cdf66a90fcd740ccbd64053cf1bb",
+   "type": null
+  },
+  "details/podcast-show.html": {
+   "address": "https://nightshift.example/",
+   "length": 332,
+   "sha256": "248d5f0fa65a22d1401565b3667beba7df7403b22aef0680e21943fa967d866c",
+   "type": null
+  },
+  "details/podcast-wordpress.html": {
+   "address": "https://nightshift.example/podcast/the-lighthouse-keepers-two-nights-on-the-last-manned-light/",
+   "length": 688,
+   "sha256": "9653653424f1fa7841861a47a77f62a66e16b0d683ca8889603ab03f3aa46e1a",
+   "type": "article"
+  },
+  "details/question-discourse-moved.html": {
+   "address": "https://meta.discourse.org/t/kettle-element-turned-brown/398001",
+   "length": 803,
+   "sha256": "ad8e79c883edfd0f9198f85feda98562ebc6ce7a67d9534e1e43a04f9e73f1c1",
+   "type": null
+  },
+  "details/question-discourse.html": {
+   "address": "https://meta.discourse.org/t/descale-a-kettle-without-vinegar/412345",
+   "length": 730,
+   "sha256": "34c6d00bd6312341674b77d765eac499959eeb5f6e30af9dd0771fea716942d0",
+   "type": "question"
+  },
+  "details/question-faq.html": {
+   "address": "https://kettle.example/help/descale",
+   "length": 138,
+   "sha256": "130c0e9b6c9cf616e5f1478ae8d7564af7711226cbd0779adc5d26c63a87d4ea",
+   "type": null
+  },
+  "details/question-math.html": {
+   "address": "https://math.stackexchange.com/questions/4801234/why-has-e-x2-no-elementary-antiderivative",
+   "length": 767,
+   "sha256": "e18eada0f82daf7bcb850216b4b1cee6e63ee6782fd5ca9884d82c9200395fe2",
+   "type": "question"
+  },
+  "details/question-stackoverflow-listing.html": {
+   "address": "https://stackoverflow.com/questions",
+   "length": 1032,
+   "sha256": "4d49f92dc2d525b249593ce29394318b82761a941440b7d48a46324c0fbeec7c",
+   "type": null
+  },
+  "details/question-stackoverflow-unaccepted.html": {
+   "address": "https://stackoverflow.com/questions/79140021/how-do-i-keep-toast-warm-without-drying-it",
+   "length": 590,
+   "sha256": "4f97166d5ce3b615ce1397fe02de9c038dcec81344b0d07f8a07ca0a3f6023d9",
+   "type": "question"
+  },
+  "details/question-stackoverflow-unanswered.html": {
+   "address": "https://stackoverflow.com/questions/79155501/why-does-my-teapot-lid-rattle-at-exactly-85-c",
+   "length": 292,
+   "sha256": "afe0fabe9d50fd4664a86841168499029b9e2cb8eeb2a938fdfb157441ee74c6",
+   "type": "question"
+  },
+  "details/question-stackoverflow.html": {
+   "address": "https://stackoverflow.com/questions/79123456/why-does-my-kettle-timer-ring-twice",
+   "length": 1578,
+   "sha256": "8d14255dc710321dfa899eb79e62dc66f995c5d569ed0fd756748a96fd31efe2",
+   "type": "question"
+  },
+  "details/snippet-gist-files.html": {
+   "address": "https://gist.github.com/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d",
+   "length": 651,
+   "sha256": "74ef74123479c1a4a6afa3ae7eb26f682620b50b8bcd57f133e3098b8e95aba4",
+   "type": null
+  },
+  "details/snippet-gist-list.html": {
+   "address": "https://gist.github.com/ana-ferro",
+   "length": 387,
+   "sha256": "3657f7b8ce60810784a87b06785133d0ca3013288fa1f046093951772ca976a8",
+   "type": null
+  },
+  "details/snippet-gist-revisions.html": {
+   "address": "https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f/revisions",
+   "length": 237,
+   "sha256": "3ee6bcbc4d1a88da7235e23a6a71f99c52db5ede60abdcb6389f576341061cee",
+   "type": null
+  },
+  "details/snippet-gist.html": {
+   "address": "https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f",
+   "length": 838,
+   "sha256": "6c81b6d53b99752ab6e37b6a060b8f73c5f1aa12666f8ad5526c341a4ad8590c",
+   "type": null
+  },
+  "details/snippet-gitlab-project.html": {
+   "address": "https://gitlab.com/tundra-works/tools/-/snippets/4410022",
+   "length": 383,
+   "sha256": "29c6ae31c30b8febb7e5b7f1875e574144101f5760bd08b09593034690252dbc",
+   "type": null
+  },
+  "details/snippet-gitlab.html": {
+   "address": "https://gitlab.com/-/snippets/4410021",
+   "length": 417,
+   "sha256": "e909c8e918308b532180b802e9d1c00d4b47e35f5d64608f9a0fed38687d1bf4",
+   "type": null
+  },
+  "details/snippet-pastebin.html": {
+   "address": "https://pastebin.com/Qm4tX8aZ",
+   "length": 382,
+   "sha256": "87f22389eb9846cace6c9e5ceeb28f2c8caa734c0e5758e79a0f165f65f56fec",
+   "type": null
+  },
+  "details/video-channel.html": {
+   "address": "https://www.youtube.com/@envenom/videos",
+   "length": 225,
+   "sha256": "3457bf9b72d3ac6ca42eefeaa16b36d35be3bb096e5f8a0634097d49c8c76804",
+   "type": null
+  },
+  "details/video-jsonld.html": {
+   "address": "https://media.example/talks/quiet-servers",
+   "length": 91,
+   "sha256": "6ee52de8e06b9715ad558e5d5c206f077a75d0b71645b3a26d534c50f9819ce9",
+   "type": "video"
+  },
+  "details/video-news.html": {
+   "address": "https://news.example/river-plan",
+   "length": 1183,
+   "sha256": "1209c1c8ceec41fca418999672f8d1019628b26cc9993f5426d198dcf6a8e810",
+   "type": "article"
+  },
+  "details/video-product.html": {
+   "address": "https://shop.example/annex-30",
+   "length": 26,
+   "sha256": "2a393cb4b3d28207dfe8dd091662ac75daa571e7666f905ef0557c0a86fe9c28",
+   "type": "product"
+  },
+  "details/video-vimeo.html": {
+   "address": "https://vimeo.com/90512367",
+   "length": 193,
+   "sha256": "fd30d4c9429dbd6e84d7af99ea7a70d60e95af9b16211b07d79f2f23b14224a2",
+   "type": "video"
+  },
+  "details/video-youtube.html": {
+   "address": "https://www.youtube.com/watch?v=Xb7Rk2Lm9Qp",
+   "length": 178,
+   "sha256": "cbc41d686cfa485085caa9f8cd0f46693f14899ab2835dce042438dd945465b9",
+   "type": "video"
+  },
+  "details/youtube-mobile.html": {
+   "address": "https://m.youtube.com/watch?v=Xb7Rk2Lm9Qp",
+   "length": 299,
+   "sha256": "4dc8a27d60f13e028d9b9c9a17084050a2d350aa622e3f2b549241ae9233cd68",
+   "type": "video"
+  },
+  "details/youtube-navigated.html": {
+   "address": "https://www.youtube.com/watch?v=Qm4Tz8Wn2Ke",
+   "length": 691,
+   "sha256": "d63790f904c5ddb391d1dc238060202cf907611c149371b650643dc74b12fc79",
+   "type": "video"
+  },
+  "details/youtube-shorts.html": {
+   "address": "https://www.youtube.com/shorts/Hs7Kd2Wq9Lm",
+   "length": 70,
+   "sha256": "70c0fd9cfea64051d60fb6adf4d54eb1799d41b9b1cde48d4a433a2a94428b19",
+   "type": "video"
+  },
+  "details/youtube-watch.html": {
+   "address": "https://www.youtube.com/watch?v=Xb7Rk2Lm9Qp",
+   "length": 781,
+   "sha256": "1a4dadbba667ef2ad4f5867029601fc26634345248e8b76547427016d2d4e8b6",
+   "type": "video"
+  },
+  "posts/bluesky/changed-layout.html": {
+   "address": "https://bsky.app/",
+   "length": 293,
+   "sha256": "483d8212cc6d5b5d879c80f51e93f707ee46e6a00a22425a08cf385da0c72cf8",
+   "type": null
+  },
+  "posts/bluesky/feed.html": {
+   "address": "https://bsky.app/",
+   "length": 1119,
+   "sha256": "51c8356848ea657786c89e995f092a06375d8f97f4aff60cdcfca04afbeca960",
+   "type": null
+  },
+  "posts/bluesky/feeds.html": {
+   "address": "https://bsky.app/feeds",
+   "length": 653,
+   "sha256": "1a731507c6a70c7f4c0cf4bc27a51a5b98722bd85e5a703404125a24146931c8",
+   "type": null
+  },
+  "posts/bluesky/post-media.html": {
+   "address": "https://bsky.app/profile/bob.bsky.social/post/3n3cre4b4225q",
+   "length": 364,
+   "sha256": "597982ce0965ed8f5304c80dfb49595470895ef2e32c70f4c4e254cd7fc358d9",
+   "type": "post"
+  },
+  "posts/bluesky/post.html": {
+   "address": "https://bsky.app/profile/alice.bsky.social/post/3n3f34hbc225n",
+   "length": 510,
+   "sha256": "36bb4001f4a21754cbf25cb3b2e09d9ae07505240aad0a4d5d03d0379d6cfb35",
+   "type": "post"
+  },
+  "posts/generic/comment-form.html": {
+   "address": "https://kitchen.example/starter#comments",
+   "length": 69,
+   "sha256": "ab78d1078932032a5dfae4d04c21a7c7ffe2ee1ba21090997d5708f292fc41c4",
+   "type": null
+  },
+  "posts/generic/cookie-banner.html": {
+   "address": "https://weather.example/today",
+   "length": 332,
+   "sha256": "103949c1566e686d98c99cf05738061c7ac92a36ee07acbca08426ea9f899177",
+   "type": null
+  },
+  "posts/generic/murmur.html": {
+   "address": "https://murmur.example/home",
+   "length": 306,
+   "sha256": "ece9eba81224a1bd5574beaa16729666c894ddfbfd9fdc31a900752f3ac3dcac",
+   "type": null
+  },
+  "posts/generic/nav-menu.html": {
+   "address": "https://notes.example/archive",
+   "length": 116,
+   "sha256": "7834e06f9bf98097fb00e655098bb6ff5c43387be5d303d8ffb4fa8aca2cca49",
+   "type": null
+  },
+  "posts/generic/product-grid.html": {
+   "address": "https://brightly.example/lamps",
+   "length": 220,
+   "sha256": "c8ec54656fcaf51f4286a1994c174efe42076ed15364b373ddfaff35d9f74ce9",
+   "type": null
+  },
+  "posts/generic/search-results.html": {
+   "address": "https://seek.example/search?q=bread+starter",
+   "length": 397,
+   "sha256": "f61b0774afa6ec17139fb50c9925a1afcde60084c81c7df29c4f8f5b6c420e0a",
+   "type": null
+  },
+  "posts/generic/social.html": {
+   "address": "https://chatter.example/home",
+   "length": 291,
+   "sha256": "837781a92434a694d2b40cd271ce2fa2295609c068adb28a5f5cfcd88cdc6efe",
+   "type": null
+  },
+  "posts/generic/table-of-contents.html": {
+   "address": "https://orchard.example/pruning",
+   "length": 423,
+   "sha256": "8b6e1c32b4e6900239708cc72c6a0018f4fb6db6d0b88255f9fb6477ed7874e0",
+   "type": null
+  },
+  "posts/hackernews/changed-layout.html": {
+   "address": "https://news.ycombinator.com/item?id=50682659",
+   "length": 215,
+   "sha256": "1cf0e91609d6e80e2f522d9a1301b5cce0b4ef4eabe1dd9c80738fc7d51b6477",
+   "type": "post"
+  },
+  "posts/hackernews/front.html": {
+   "address": "https://news.ycombinator.com/",
+   "length": 3491,
+   "sha256": "0e4001be6ceffb94fbe3550bc425fe66cc4e7021efb6a5f120d66139631721a6",
+   "type": null
+  },
+  "posts/hackernews/item-ask.html": {
+   "address": "https://news.ycombinator.com/item?id=50630809",
+   "length": 1046,
+   "sha256": "28598a881a1143957ed3d40d2af4563b54969842b4b4dc8ac22f6a4488f9846f",
+   "type": "post"
+  },
+  "posts/hackernews/item-comment.html": {
+   "address": "https://news.ycombinator.com/item?id=50683778",
+   "length": 701,
+   "sha256": "bbe96071a6d41aa4a870d47a59831582aa15af948094aedd5f6a05b66aebda7d",
+   "type": "post"
+  },
+  "posts/hackernews/item-long.html": {
+   "address": "https://news.ycombinator.com/item?id=50640001",
+   "length": 28331,
+   "sha256": "19c5545ada62f1a4a1e5a7abed19f4689f840f274ef51359d85e0d7a08d6a355",
+   "type": "post"
+  },
+  "posts/hackernews/item-story.html": {
+   "address": "https://news.ycombinator.com/item?id=50682659",
+   "length": 2036,
+   "sha256": "f6aa1b8108e83d0e1dad26e17b1ca832c94b2d4ad894c3b0a8ea19ba98182499",
+   "type": "post"
+  },
+  "posts/hackernews/job.html": {
+   "address": "https://news.ycombinator.com/item?id=50654353",
+   "length": 238,
+   "sha256": "2ccbe2369c30dc59a30876c69a5c80e445e4c6e48bc1ef289f75e61d69346bce",
+   "type": null
+  },
+  "posts/hackernews/newcomments.html": {
+   "address": "https://news.ycombinator.com/newcomments",
+   "length": 1842,
+   "sha256": "83e18c852fff0fbf96dc5e7066206d613ad4c4b247785bdb95993d8eddb68b7c",
+   "type": null
+  },
+  "posts/linkedin/changed-layout.html": {
+   "address": "https://www.linkedin.com/feed/",
+   "length": 828,
+   "sha256": "4fc885174ebe2479edb22a3639c0723ed8fa2f02e34a9d01a44ac2c2786729b6",
+   "type": null
+  },
+  "posts/linkedin/comment-link.html": {
+   "address": "https://www.linkedin.com/feed/update/urn:li:activity:7532261985487560453/?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7532261985487560453%2C7400000000000000202%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287400000000000000202%2Curn%3Ali%3Aactivity%3A7532261985487560453%29",
+   "length": 2666,
+   "sha256": "44d2985180c22f20bc521122216ad711293dadddff774559eb80810e25a7b148",
+   "type": "post"
+  },
+  "posts/linkedin/feed.html": {
+   "address": "https://www.linkedin.com/feed/",
+   "length": 3129,
+   "sha256": "637ff0f12ed257f185e188b47c06e3aa2885b7e014f26fa1e1f677125e3aa264",
+   "type": null
+  },
+  "posts/linkedin/hostile.html": {
+   "address": "https://www.linkedin.com/feed/",
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "posts/linkedin/legacy-feed.html": {
+   "address": "https://www.linkedin.com/feed/",
+   "length": 1643,
+   "sha256": "97b03afae4de6054e71454f2211739b6717f46c97dd30dc357ff12f2e03c32f2",
+   "type": null
+  },
+  "posts/linkedin/nonpost.html": {
+   "address": "https://www.linkedin.com/mynetwork/grow/",
+   "length": 546,
+   "sha256": "a2141e7eb1c5b5057ce907330568131b378d3e42386e2f4513e6483de9cb8e70",
+   "type": null
+  },
+  "posts/linkedin/post.html": {
+   "address": "https://www.linkedin.com/feed/update/urn:li:activity:7532261985487560453/",
+   "length": 2666,
+   "sha256": "44d2985180c22f20bc521122216ad711293dadddff774559eb80810e25a7b148",
+   "type": "post"
+  },
+  "posts/linkedin/public-post-company.html": {
+   "address": "https://www.linkedin.com/posts/friends-of-nasa_nasa-space-astronomy-activity-7497764718095323136-NRvr",
+   "length": 2601,
+   "sha256": "be3b58a05f322a2420c71a55dac1bba4c6b65429d38e99d9914ae45669f6c8aa",
+   "type": "post"
+  },
+  "posts/linkedin/public-post.html": {
+   "address": "https://www.linkedin.com/posts/tobiaswren_a-long-view-of-how-one-tool-leads-to-next-activity-7038946221370275463-Xk4T",
+   "length": 714,
+   "sha256": "f3295a88138b5d8dca67a78e011ce0ab90641f84d3af42c0d582e7628621ce36",
+   "type": "post"
+  },
+  "posts/mastodon/changed-layout.html": {
+   "address": "https://masto.example/home",
+   "length": 241,
+   "sha256": "1a9fd78a8684befb181d0cfca78a0096ce5f96846afd01bb412e002927183cbc",
+   "type": null
+  },
+  "posts/mastodon/gotosocial-thread.html": {
+   "address": "https://gts.example/@carol/statuses/01M8HAQ5C0AAAAAAAAAAAAAAA2",
+   "length": 350,
+   "sha256": "4b55079ac257c48800209ee54dfb8e1abfacfcaddfb18e184ec8124625b348de",
+   "type": "post"
+  },
+  "posts/mastodon/v4-account.html": {
+   "address": "https://masto.example/@alice",
+   "length": 205,
+   "sha256": "1bdf0a336f33205b1b263b0af3b459ee99b5e26e20d4b2364404e0b50e88068d",
+   "type": null
+  },
+  "posts/mastodon/v4-home.html": {
+   "address": "https://masto.example/home",
+   "length": 2143,
+   "sha256": "8f3fcb67e700e9511413c67b6c2ad9a1fd2d42facf1b294c5bf5cdc9bce1d8a4",
+   "type": null
+  },
+  "posts/mastodon/v4-status.html": {
+   "address": "https://masto.example/@alice/117694660608000018",
+   "length": 365,
+   "sha256": "fb79bee18b916d791faed6b39e41bc8bf49e90bed18d7d319410f04b7b1b080e",
+   "type": "post"
+  },
+  "posts/mastodon/v5-explore.html": {
+   "address": "https://mastodon.social/explore/links",
+   "length": 617,
+   "sha256": "acbf188210a60763ec7e8304c75e0ed1d6d7dae9987eec401a7d54fee5665c19",
+   "type": null
+  },
+  "posts/mastodon/v5-home.html": {
+   "address": "https://mastodon.social/home",
+   "length": 2143,
+   "sha256": "8f3fcb67e700e9511413c67b6c2ad9a1fd2d42facf1b294c5bf5cdc9bce1d8a4",
+   "type": null
+  },
+  "posts/mastodon/v5-status.html": {
+   "address": "https://mastodon.social/@alice/117694660608000042",
+   "length": 316,
+   "sha256": "6854a7cde8c4494514f317c30b4b7fd68844174b5eaed509e7282f362373334c",
+   "type": "post"
+  },
+  "posts/reddit/changed-layout.html": {
+   "address": "https://www.reddit.com/r/technology/",
+   "length": 238,
+   "sha256": "25784a0e18e4bbafbc20485e96b4efcef15a5bdd47051db114eda41253bf7b75",
+   "type": null
+  },
+  "posts/reddit/comment.html": {
+   "address": "https://www.reddit.com/r/Design/comments/1u2lejb/comment/o4k1b02/",
+   "length": 956,
+   "sha256": "6450f61ac5995c0cedbfe11fbee2f55fcf9b39e0b0d427f42cb3177f206332d0",
+   "type": "post"
+  },
+  "posts/reddit/feed.html": {
+   "address": "https://www.reddit.com/r/technology/",
+   "length": 2560,
+   "sha256": "f1257f0b26a82a277f15168b4ae621cb51e4049af890641754585d092f23f233",
+   "type": null
+  },
+  "posts/reddit/old-feed.html": {
+   "address": "https://old.reddit.com/r/programming/",
+   "length": 1833,
+   "sha256": "d4e510cd094431b59227ef2fb6a8ec3de083f89346ba05449cf57c902825cfa4",
+   "type": null
+  },
+  "posts/reddit/old-post.html": {
+   "address": "https://old.reddit.com/r/programming/comments/1u2lejb/html_is_a_native_image_format_hear_me_out/",
+   "length": 1456,
+   "sha256": "fef880ee2552d621d9d079e012fac68d4bbc11b335d849c1f6f31d9f70cae892",
+   "type": "post"
+  },
+  "posts/reddit/old-subreddits.html": {
+   "address": "https://old.reddit.com/subreddits/",
+   "length": 847,
+   "sha256": "0975f2301b9841a703ede4f90f12ab4a2c4a6a4e2fc3de7f3aa6b98f77bc6003",
+   "type": null
+  },
+  "posts/reddit/post-long.html": {
+   "address": "https://www.reddit.com/r/datahoarder/comments/1u4long/a_year_of_checking_old_bookmarks_full_log/",
+   "length": 25100,
+   "sha256": "e3d6f4c60c99f0bf25b6d393066247b46f6e927e47f0e269d3af8677c073c0e5",
+   "type": "post"
+  },
+  "posts/reddit/post-media.html": {
+   "address": "https://www.reddit.com/r/pics/comments/1u5gal1/three_herons_on_the_same_canal_same_week/",
+   "length": 621,
+   "sha256": "8b3e942cf5fe4b7b2538d5ce2b26ad42b3a63fce05e641745fe49bb11717c6c5",
+   "type": "post"
+  },
+  "posts/reddit/post.html": {
+   "address": "https://www.reddit.com/r/Design/comments/1u2lejb/html_is_a_native_image_format_hear_me_out/",
+   "length": 806,
+   "sha256": "f988f5f202e458fcf4c7646c76122e873a012ffe94e6087dee27aef993f8de0d",
+   "type": "post"
+  },
+  "posts/threads/changed-layout.html": {
+   "address": "https://www.threads.com/",
+   "length": 270,
+   "sha256": "821289d464c7a880dc392ad7c5628d0d6fb78f9fa8a964b0f9a7c5ba5237dd24",
+   "type": null
+  },
+  "posts/threads/feed.html": {
+   "address": "https://www.threads.com/",
+   "length": 2230,
+   "sha256": "15078d064bd929f3adb33bac1103e62786ddcb4548cce591f7da9a2704b1fca7",
+   "type": null
+  },
+  "posts/threads/hostile.html": {
+   "address": "https://www.threads.com/",
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "type": null
+  },
+  "posts/threads/long.html": {
+   "address": "https://www.threads.com/@buildsmith/post/DaE1lo2NgAa",
+   "length": 1019,
+   "sha256": "9ba92507d0568637873970b1d30ddc81d2db0306e912cfdf51db8dae8a228b75",
+   "type": "post"
+  },
+  "posts/threads/nonpost.html": {
+   "address": "https://www.threads.com/search?q=nasa&serp_type=default",
+   "length": 384,
+   "sha256": "03154b1a5070f21884fb002db405b2d3d1beba9b47570b31e068b779062185b2",
+   "type": null
+  },
+  "posts/threads/post.html": {
+   "address": "https://www.threads.com/@nasa/post/DZceA72Drjf",
+   "length": 848,
+   "sha256": "2ac72c52d2821b4e485e46121bc7bb0bff6926afdd1eaa8286dee24ee7ea55a0",
+   "type": "post"
+  },
+  "posts/threads/quote.html": {
+   "address": "https://www.threads.net/@sea.notes/post/DaD1ab2CdEf",
+   "length": 225,
+   "sha256": "7cf2c911618dc984b59a0d0291afb3f3dc3f2f3d4388545ca32765b31eb06bd2",
+   "type": "post"
+  },
+  "posts/threads/reply.html": {
+   "address": "https://www.threads.com/@pixel_pete/post/DaB2ef3GhIj",
+   "length": 324,
+   "sha256": "b03570df2922f25f4c92b8aba3d35eba4440b03d33223e9a1a0cef84d10405cc",
+   "type": "post"
+  },
+  "posts/x/bookmarks.html": {
+   "address": "https://x.com/i/bookmarks",
+   "length": 794,
+   "sha256": "0c0b4ef16b593af101f097f773d4235c8fc08ac9fe2c60718a133a0bfbc4981f",
+   "type": null
+  },
+  "posts/x/changed-layout.html": {
+   "address": "https://x.com/home",
+   "length": 199,
+   "sha256": "c860edd1bb95d274a3950d24f5bb325e9b1b60c362189007a05292c186783e48",
+   "type": null
+  },
+  "posts/x/status-long.html": {
+   "address": "https://x.com/longform/status/1985369123189686272",
+   "length": 43912,
+   "sha256": "fc7bf476fe3b80efc8a3e5a7870b8253c45350f5a32d4fddf87ab05720070a2f",
+   "type": "post"
+  },
+  "posts/x/status.html": {
+   "address": "https://x.com/wren/status/1985369123189686272",
+   "length": 396,
+   "sha256": "e1b19ded3f49b2ba13464792713df915ac9d2746696ef38dcee36da6cb48e1ea",
+   "type": "post"
+  },
+  "posts/x/xweb-bookmarks.html": {
+   "address": "https://x.com/i/bookmarks",
+   "length": 607,
+   "sha256": "bd9509eb9e4f42bf0e928f17579e1e2c9f83eef8a164ba724cde7f0ad3ccca5e",
+   "type": null
+  },
+  "posts/x/xweb-status.html": {
+   "address": "https://x.com/NASA/status/1985369123189686272",
+   "length": 288,
+   "sha256": "6facf79177848a5ce517434fd1c56229e56e3df089c5d58cd4867e8dd79a43f6",
+   "type": "post"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Huge JSON-LD</title>
+    <script>
+      // Builds the page's JSON-LD at load, the way a page's own script can.
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify((() => {
+        // About 600 KB, over the reader's limit for one script.
+        return { "@context": "https://schema.org", "@type": "Recipe", name: "Huge", description: "x".repeat(600 * 1024) };
+      })());
+      document.head.append(script);
+    </script>
+  </head>
+  <body>
+    <h1>Huge JSON-LD</h1>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>

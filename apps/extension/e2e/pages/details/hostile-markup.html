@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Script Text</title>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"<script>alert(1)<\/script>Headline <img src=x onerror=alert(2)>",
+ "description":"&lt;b&gt;bold&lt;/b&gt; and <a href=\"javascript:alert(3)\">a link</a>",
+ "author":[{"@type":"Person","name":"javascript:alert(4)"},{"@type":"Person","name":"data:text/html,hi"},{"@type":"Person","name":"Real Name"}],
+ "publisher":"https://evil.example/","url":"javascript:alert(5)","image":"javascript:alert(6)","articleSection":"<\/script><script>alert(7)<\/script>"}
+    </script>
+  </head>
+  <body>
+    <h1>Script Text</h1>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>

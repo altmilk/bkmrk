@@ -1,0 +1,27 @@
+{
+  "name": "@bkmrk/docs",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.ts",
+    "dev": "node scripts/sync.ts && astro dev",
+    "build": "node scripts/sync.ts && astro build",
+    "check": "node scripts/sync.ts && astro check",
+    "preview": "astro preview",
+    "pin": "node scripts/pin.ts",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.1",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@bkmrk/rules": "workspace:*",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page over the reader's limits</title>
+  </head>
+  <body>
+    <main id="main"></main>
+    <script>
+      // 25,000 elements, more than the capture reader reads.
+      const main = document.getElementById("main");
+      for (let i = 0; i < 25000; i++) {
+        const item = document.createElement("span");
+        item.textContent = `cell${i} `;
+        main.append(item);
+      }
+    </script>
+  </body>
+</html>

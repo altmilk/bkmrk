@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A deeply nested page</title>
+  </head>
+  <body>
+    <script>
+      // Builds a paragraph long enough for Firefox's reader-view check, then
+      // `levels` nested sections and divs, in turn, each holding `per` paragraphs of `size` characters.
+      const query = new URLSearchParams(location.search);
+      const [levels, per, size] = ["levels", "per", "size"].map((name) => Number(query.get(name)));
+      const filler = "lorem ipsum dolor sit amet ".repeat(Math.ceil(size / 27)).slice(0, size);
+      const intro = document.createElement("p");
+      intro.textContent = `nestedword ${"lorem ipsum dolor sit amet ".repeat(25)}`;
+      document.body.append(intro);
+      let parent = document.body;
+      for (let level = 0; level < levels; level++) {
+        const div = document.createElement(level % 2 === 0 ? "section" : "div");
+        for (let i = 0; i < per; i++) {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = filler;
+          div.append(paragraph);
+        }
+        parent.append(div);
+        parent = div;
+      }
+      // The longest time, in milliseconds, between two runs of a 10-millisecond timer:
+      // how long something else, such as a script the extension runs, held the page's thread.
+      window.longestBlock = 0;
+      let last = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        window.longestBlock = Math.max(window.longestBlock, now - last);
+        last = now;
+      }, 10);
+    </script>
+  </body>
+</html>

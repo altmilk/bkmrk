@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Overview · Ledgerly</title>
+    <style>
+      body { margin: 0; font: 14px system-ui, sans-serif; display: grid; grid-template-columns: 220px 1fr; }
+      .tiles { display: flex; gap: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <a href="/">Ledgerly</a>
+      <nav aria-label="Workspace">
+        <ul>
+          <li><a href="/overview">Overview</a></li>
+          <li><a href="/invoices">Invoices</a></li>
+          <li><a href="/customers">Customers</a></li>
+          <li><a href="/reports">Reports</a></li>
+          <li><a href="/settings">Settings</a></li>
+        </ul>
+      </nav>
+      <div class="plan">Free plan · <a href="/upgrade">Upgrade</a></div>
+    </div>
+    <div class="app">
+      <header class="topbar">
+        <input type="search" placeholder="Search invoices" aria-label="Search invoices" />
+        <button type="button" aria-haspopup="menu">Signed in as Kit Moss</button>
+        <ul role="menu" hidden>
+          <li role="menuitem">Profile</li>
+          <li role="menuitem">Sign out</li>
+        </ul>
+      </header>
+      <main>
+        <h1>Overview</h1>
+        <div role="toolbar" aria-label="Range">
+          <button type="button">Last 7 days</button>
+          <button type="button">Last 30 days</button>
+          <select aria-label="Currency"><option>USD</option><option>EUR</option></select>
+          <button type="button">Export</button>
+        </div>
+        <div class="tiles">
+          <section><h2>Revenue</h2><p>$48,210, up 12% from last month.</p></section>
+          <section><h2>Open invoices</h2><p>14 invoices wait for payment, 3 of them overdue.</p></section>
+          <section><h2>New customers</h2><p>9 customers signed up this month.</p></section>
+        </div>
+        <h2>Recent invoices</h2>
+        <table>
+          <tr><th>Invoice</th><th>Customer</th><th>Status</th><th>Amount</th></tr>
+          <tr><td><a href="/invoices/1042">#1042</a></td><td>Ada Ruiz</td><td>Paid</td><td>$640.00</td></tr>
+          <tr><td><a href="/invoices/1041">#1041</a></td><td>Omar Haddad</td><td>Overdue</td><td>$1,120.00</td></tr>
+          <tr><td><a href="/invoices/1040">#1040</a></td><td>Priya Rao</td><td>Sent</td><td>$385.50</td></tr>
+        </table>
+      </main>
+    </div>
+    <div role="dialog" aria-label="Tips">Press Ctrl+K to search everything.</div>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "@bkmrk/rules",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./reference": "./src/reference.ts",
+    "./recipes": "./src/recipes.ts",
+    "./rule-file": "./src/rule-file.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "tlds": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/tlds.ts",
+    "throughput": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/throughput.ts"
+  },
+  "dependencies": {
+    "@bkmrk/core": "workspace:*",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "valibot": "1.5.0"
+  }
+}

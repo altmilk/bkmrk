@@ -1,0 +1,10 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": true,
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", ".output", "playwright-report", "test-results"]
+}

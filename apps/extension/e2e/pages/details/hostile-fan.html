@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Fan Lamp</title>
+    <!-- Each offer lists 60 references to itself. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Fan Lamp","offers":[{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"}]},{"@id":"#o","@type":"Offer","price":"12.00","priceCurrency":"USD","offers":[{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"},{"@id":"#o"}]}]}</script>
+    <script>
+      // `?refs=N` lists N references in each offer in place of 60.
+      const refs = new URLSearchParams(location.search).get("refs");
+      if (refs !== null) {
+        const data = document.querySelector('script[type="application/ld+json"]');
+        const graph = JSON.parse(data.textContent);
+        for (const node of graph["@graph"]) node.offers = Array.from({ length: Number(refs) }, () => ({ "@id": "#o" }));
+        data.textContent = JSON.stringify(graph);
+      }
+    </script>
+    <script>
+      // The longest time, in milliseconds, between two ticks of a 10 ms timer: how long the page's thread was busy.
+      window.longestGap = 0;
+      let last = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        window.longestGap = Math.max(window.longestGap, now - last);
+        last = now;
+      }, 10);
+    </script>
+  </head>
+  <body>
+    <article>
+      <h1>Fan Lamp</h1>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+      <p>The lamp folds flat for travel and lights a desk for a whole evening on one charge, which the review measured over a week of use.</p>
+    </article>
+  </body>
+</html>

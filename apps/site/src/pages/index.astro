@@ -1,0 +1,575 @@
+---
+import { RECIPES } from "@bkmrk/rules/recipes";
+import { Code } from "astro:components";
+import ruleApi from "../../../../docs/RULE-API.md?raw";
+import historyDark from "../assets/screens/history-dark.png";
+import historyLight from "../assets/screens/history-light.png";
+import popupDark from "../assets/screens/popup-dark.png";
+import popupLight from "../assets/screens/popup-light.png";
+import ruleDark from "../assets/screens/rule-dark.png";
+import ruleLight from "../assets/screens/rule-light.png";
+import searchDark from "../assets/screens/search-dark.png";
+import searchLight from "../assets/screens/search-light.png";
+import Install from "../components/Install.astro";
+import Screenshot from "../components/Screenshot.astro";
+import { BRANCH, DOCS_URL, LICENSE, REPOSITORY, SITE_URL, SYNC_ISSUE } from "../config.ts";
+import { permissions, privateWindowsBlocked } from "../permissions.ts";
+import "../styles/site.css";
+
+// The rule the screenshots ran: the first example on docs/RULE-API.md.
+const rule = /```js\n([\s\S]*?)```/.exec(ruleApi)?.[1]?.trimEnd();
+if (rule === undefined) throw new Error("docs/RULE-API.md has no JavaScript block");
+
+const named = ["tag-by-site", "strip-tracking", "dead-links"].map((id) => {
+  const recipe = RECIPES.find((candidate) => candidate.id === id);
+  if (recipe === undefined) throw new Error(`@bkmrk/rules/recipes has no recipe ${id}`);
+  return recipe.name;
+});
+
+const title = "bkmrk: a bookmark manager that runs your rules";
+const description =
+  "bkmrk saves pages with their text, so you can find them by any word, and runs JavaScript rules you write to keep them organized. Your library stays in your browser.";
+const canonical = `${SITE_URL}/`;
+const rows = permissions();
+const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOSITORY}/blob/${BRANCH}/LICENSE` : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1b22" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bkmrk" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE_URL}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The bkmrk icon, the name bkmrk, and the line: A bookmark manager that runs your rules." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="bkmrk home">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <span>bkmrk</span>
+      </a>
+      <nav aria-label="Site">
+        <a href={DOCS_URL}>Docs</a>
+        <a href="#privacy">Privacy</a>
+        {REPOSITORY !== undefined && <a href={REPOSITORY}>Source</a>}
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">A bookmark manager that runs your rules</h1>
+        <p class="lead">
+          bkmrk saves pages with their text, so you can find one by any word you remember. Rules you write in JavaScript keep your bookmarks tagged and filed. It
+          all stays in your browser, with no account and no server.
+        </p>
+        <Install />
+        <figure class="shot wide">
+          <Screenshot
+            light={searchLight}
+            dark={searchDark}
+            loading="eager"
+            sizes="(min-width: 72rem) 70rem, calc(100vw - 2rem)"
+            alt="The bkmrk manager searching for “server”. The list holds four bookmarks with their icons, tags, and dates. The first, “How our editor keeps everyone in sync”, is open beside the list with its tags, collection, and saved text."
+          />
+          <figcaption>A search for “server” finds pages that use the word anywhere in their text.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature split" aria-labelledby="local">
+        <div>
+          <h2 id="local">Stays on your device</h2>
+          <p>Your library lives in this browser's storage. We have no server to send it to, and there's no account to make.</p>
+          <table class="where">
+            <caption class="visually-hidden">Where bkmrk keeps each part of your library</caption>
+            <tbody>
+              <tr><th scope="row">Bookmarks, notes, and tags</th><td>This browser's IndexedDB</td></tr>
+              <tr><th scope="row">Page text, icons, and thumbnails</th><td>IndexedDB</td></tr>
+              <tr><th scope="row">Rules, saved searches, and History</th><td>IndexedDB</td></tr>
+              <tr><th scope="row">Search index</th><td>bkmrk's private files in this browser</td></tr>
+              <tr><th scope="row">Sent to bkmrk</th><td>Nothing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="shot popup">
+          <Screenshot
+            light={popupLight}
+            dark={popupDark}
+            sizes="22rem"
+            alt="The bkmrk toolbar popup right after saving “Software for four people”. It shows the page's title and thumbnail, its tags with two suggested tags, its collection, an empty note, and Undo save."
+          />
+          <figcaption>The toolbar popup after a save.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature" aria-labelledby="rules">
+        <h2 id="rules">Rules you write</h2>
+        <div class="split rules">
+          <div>
+            <p>
+              A rule is a JavaScript function. bkmrk passes it a bookmark, and it returns the changes to make. Rules run when you save a page, on a schedule, or
+              when you say so.
+            </p>
+            <p>
+              Rules run in a sandbox. They can't reach your tabs, and they can't reach the network unless you turn that on for a rule.
+            </p>
+            <p><a href={`${DOCS_URL}/rules/introduction/`}>Write your first rule</a></p>
+          </div>
+          <div class="code" role="group" aria-label="A rule">
+            <Code code={rule} lang="js" theme="css-variables" />
+          </div>
+        </div>
+        <figure class="shot results">
+          <Screenshot
+            light={ruleLight}
+            dark={ruleDark}
+            sizes="(min-width: 54rem) 50rem, calc(100vw - 2rem)"
+            alt="The rule's test over 33 bookmarks: 5 would change, 28 unchanged, 0 errors. Four GitHub repositories get the tag “code” and go into the collection Repos. One long essay gets the tag “longread”. A button reads Apply to 5."
+          />
+          <figcaption>Test lists what the rule would change. Nothing changes until you apply it.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature" aria-labelledby="undo">
+        <h2 id="undo">Undo for everything</h2>
+        <p class="measure">
+          History lists the last 90 days of changes, by you and by your rules. A rule's whole run is one entry, and one Undo reverts all of it. Anything you
+          edited after the run stays as you left it.
+        </p>
+        <figure class="shot wide">
+          <Screenshot
+            light={historyLight}
+            dark={historyDark}
+            sizes="(min-width: 72rem) 70rem, calc(100vw - 2rem)"
+            alt="The History view. The newest entry, by the rule “Code and long reads”, is open and lists the collection it created and the tags it added. Older entries sit below it, each with its own Undo button."
+          />
+          <figcaption>History after the rule above ran.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature" aria-labelledby="more">
+        <h2 id="more">What else it does</h2>
+        <ul class="more">
+          <li>Import from your browser, a bookmark file, Pinboard, Raindrop, or Pocket, and export everything again</li>
+          <li>Search from the address bar: type <kbd>bk</kbd>, a space, and what you're looking for</li>
+          <li>Tags, notes, and stars, and collections that can hold other collections</li>
+          <li>A reader for the saved text of a page</li>
+          <li>Copy a bookmark or a whole list as Markdown</li>
+          <li>{RECIPES.length} recipes to start a rule from: {named.join(", ")}, and more</li>
+          <li>Daily or weekly backups to your downloads folder</li>
+        </ul>
+        <p class="sync">
+          bkmrk doesn't sync between browsers.{SYNC_ISSUE !== undefined && <> <a href={SYNC_ISSUE}>Follow the issue</a>.</>}
+        </p>
+      </section>
+
+      <section class="feature privacy" aria-labelledby="privacy">
+        <h2 id="privacy">Privacy</h2>
+        <dl>
+          <div>
+            <dt>What bkmrk stores</dt>
+            <dd>
+              Your bookmarks, with the text, icon, thumbnail, and details of the pages you save; your saved searches, rules, and settings; the last 90 days of
+              changes; and a search index. All of it stays in this browser profile. If you turn on automatic backups, bkmrk also saves a copy to your downloads
+              folder. The change that set a bookmark's current page text is kept longer than 90 days.
+            </dd>
+          </div>
+          <div>
+            <dt>What bkmrk sends</dt>
+            <dd>
+              Nothing to us. There are no analytics and no crash reports. When you save a page, bkmrk can load the page's icon and preview image from the servers
+              the page names, as the page does. If you turn on Check links, bkmrk visits your bookmarked pages about once a month to find the ones that are gone.
+              A rule you give network access can send anything it reads, so give it only to rules you trust. <a href={`${DOCS_URL}/privacy/`}>The privacy page</a> has the details.
+            </dd>
+          </div>
+          {
+            privateWindowsBlocked && (
+              <div>
+                <dt>Private windows</dt>
+                <dd>bkmrk never runs in them.</dd>
+              </div>
+            )
+          }
+        </dl>
+        <h3>Permissions</h3>
+        <table class="permissions">
+            <thead>
+              <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">Asked</th><th scope="col">What it allows</th></tr>
+            </thead>
+            <tbody>
+              {
+                rows.map((row) => (
+                  <tr>
+                    <th scope="row"><code>{row.name}</code></th>
+                    <td data-label="Browser">{row.browsers}</td>
+                    <td data-label="Asked">{row.when}</td>
+                    <td data-label="What it allows">{row.why}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+        </table>
+        <p>This site and the docs at bkmrk.dev load nothing from other servers, set no cookies, and have no analytics.</p>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>© 2026 Altmilk Labs LLC</span>
+      <a href={DOCS_URL}>Docs</a>
+      <a href="/privacy/">Privacy policy</a>
+      {REPOSITORY !== undefined && <a href={REPOSITORY}>Source</a>}
+      {LICENSE !== undefined && (licenseHref !== undefined ? <a href={licenseHref}>{LICENSE} license</a> : <span>{LICENSE} license</span>)}
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top,
+  main,
+  .bottom {
+    width: min(100% - 2 * var(--gutter), var(--width));
+    margin-inline: auto;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .top nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .top nav a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .top nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .hero {
+    padding-block: clamp(2rem, 6vw, 4.5rem) 1rem;
+  }
+
+  h1 {
+    max-width: 22ch;
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    max-width: 38rem;
+    margin: 0 0 1.75rem;
+    font-size: clamp(1.125rem, 2vw, 1.3125rem);
+    color: var(--muted);
+  }
+
+  .feature {
+    padding-block: clamp(3rem, 8vw, 5.5rem) 0;
+  }
+
+  h2 {
+    position: relative;
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+  }
+
+  h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    width: 0.75rem;
+    height: 1em;
+    background: var(--ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+  }
+
+  h3 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .measure,
+  .feature > p {
+    max-width: 42rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .feature.split {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+
+    .split.rules {
+      align-items: center;
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .shot {
+    margin-top: 2rem;
+  }
+
+  .split .shot {
+    margin-top: 0;
+  }
+
+  .shot :global(img) {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    background: var(--bg);
+  }
+
+  .results {
+    max-width: 50rem;
+  }
+
+  .popup {
+    justify-self: center;
+    max-width: 22rem;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .where {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .where th,
+  .where td {
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .where th {
+    width: 42%;
+    padding-right: 1rem;
+    font-weight: 600;
+  }
+
+  .where tr:last-child th,
+  .where tr:last-child td {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .code {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .code :global(pre) {
+    margin: 0;
+    padding: 1rem 1.125rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .more {
+    display: grid;
+    gap: 0.75rem 3rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .more {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .more li {
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .more li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.2rem;
+    width: 0.5rem;
+    height: 0.65rem;
+    background: var(--ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+  }
+
+  .sync {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+
+  .privacy dl {
+    display: grid;
+    gap: 1.25rem 3rem;
+    margin: 1.5rem 0 0;
+  }
+
+  @media (min-width: 48rem) {
+    .privacy dl {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+
+  .permissions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .permissions th,
+  .permissions td {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .permissions thead th {
+    border-bottom-color: var(--border);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .permissions tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .permissions td:nth-child(2),
+  .permissions td:nth-child(3) {
+    min-width: 8rem;
+  }
+
+  @media (max-width: 40rem) {
+    .permissions thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .permissions tr {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .permissions th,
+    .permissions td {
+      display: block;
+      padding: 0.125rem 0;
+      border: 0;
+    }
+
+    .permissions td::before {
+      content: attr(data-label) ": ";
+      color: var(--muted);
+    }
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: clamp(3rem, 8vw, 5.5rem);
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .bottom span:first-child {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

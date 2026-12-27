@@ -1,0 +1,38 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_engine_free: (a: number, b: number) => void;
+export const engine_add: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number, p: number, q: number, r: number, s: number, t: number, u: number, v: number, w: number, x: number, y: number, z: number, a1: number, b1: number, c1: number, d1: number, e1: number, f1: number, g1: number, h1: number) => [number, number];
+export const engine_commit: (a: number) => [number, number, number, number];
+export const engine_compactPending: (a: number) => [number, number];
+export const engine_count: (a: number, b: number, c: number) => [number, number, number];
+export const engine_counts: (a: number, b: number, c: number) => [number, number, number, number];
+export const engine_docs: (a: number) => number;
+export const engine_format: () => [number, number];
+export const engine_generation: (a: number) => number;
+export const engine_inDictionary: (a: number, b: number, c: number) => [number, number, number];
+export const engine_memoryBytes: () => number;
+export const engine_mergeAll: (a: number) => [number, number, number];
+export const engine_mergeStep: (a: number) => [number, number, number, number];
+export const engine_mergesLeft: (a: number) => number;
+export const engine_new: (a: any) => [number, number, number];
+export const engine_pendingBytes: (a: number) => number;
+export const engine_rank: (a: number, b: number, c: number) => [number, number, number];
+export const engine_remove: (a: number, b: number, c: number) => [number, number];
+export const engine_search: (a: number, b: number, c: number) => [number, number, number, number];
+export const engine_setBudget: (a: number, b: number) => void;
+export const engine_setCompactPending: (a: number, b: number, c: number) => void;
+export const engine_setFresh: (a: number, b: number) => void;
+export const engine_setMergeLimits: (a: number, b: number, c: number) => void;
+export const engine_similar: (a: number, b: number, c: number) => [number, number, number, number];
+export const engine_stats: (a: number) => [number, number, number, number];
+export const engine_validate: (a: number) => [number, number, number, number];
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __wbindgen_exn_store: (a: number) => void;
+export const __externref_table_alloc: () => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __externref_drop_slice: (a: number, b: number) => void;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;

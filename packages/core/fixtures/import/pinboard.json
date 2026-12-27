@@ -1,0 +1,5 @@
+[{"href":"https:\/\/libraries.example.org\/funding","description":"Library Funding | Example","extended":"","meta":"1acd4385b7892f4cbcc67f84da178151","hash":"31d4b9e46d1d5e8f8dcb784c554b1a97","time":"2017-08-16T15:53:08Z","shared":"yes","toread":"no","tags":"libraries"},
+{"href":"https:\/\/tools.example.com\/scraper","description":"Scraper notes","extended":"Selenium & requests,\nstep by step","meta":"12b9b9067ca05fd76b91f4affba04ce6","hash":"9d4a7904f76b9ee448f5afc0a185331b","time":"2017-03-23T00:48:01Z","shared":"no","toread":"yes","tags":"python scraping"},
+{"href":"https:\/\/untitled.example.net\/","description":"","extended":"","meta":"52b9b9067ca05fd76b91f4affba04ce6","hash":"7d4a7904f76b9ee448f5afc0a185331b","time":"2017-03-10T22:38:46Z","shared":"yes","toread":"no","tags":""},
+{"href":"javascript:void(0)","description":"Bookmarklet","extended":"","meta":"","hash":"","time":"2017-03-10T22:38:46Z","shared":"no","toread":"no","tags":""}
+]

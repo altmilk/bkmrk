@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The runner runs JavaScript actions only up to node20 and doesn't run
+# `container:` jobs, so toolchains install through plain `run:` steps.
+# `pnpm lint` fails unless NODE_VERSION and PNPM_VERSION match mise.toml.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NODE_VERSION: "24.12.0"
+      PNPM_VERSION: "12.21.0"
+      FIREFOX_VERSION: "150.0"
+      RUST_VERSION: "1.99.1"
+      WASM_BINDGEN_VERSION: "0.2.130"
+      # `pnpm check` fails without Rust instead of skipping the search engine's tests and its build check.
+      ENGINE_CHECK_REQUIRED: "1"
+      # The runner reports more CPUs than a job gets. With one Vitest worker and
+      # two Playwright workers, `pnpm check` stays within 3 GB.
+      VITEST_MAX_WORKERS: "1"
+      E2E_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node and pnpm
+        run: |
+          set -euxo pipefail
+          mkdir -p "$HOME/node"
+          curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+            | tar -xJ -C "$HOME/node" --strip-components=1
+          export PATH="$HOME/node/bin:$PATH"
+          echo "$HOME/node/bin" >> "$GITHUB_PATH"
+          npm install --global "pnpm@${PNPM_VERSION}"
+          node --version
+          pnpm --version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium and browser system libraries
+        run: pnpm exec playwright install --with-deps chromium && pnpm exec playwright install-deps firefox
+
+      - name: Install Firefox
+        run: |
+          set -euxo pipefail
+          mkdir -p "$HOME/firefox"
+          curl -fsSL "https://archive.mozilla.org/pub/firefox/releases/${FIREFOX_VERSION}/linux-x86_64/en-US/firefox-${FIREFOX_VERSION}.tar.xz" \
+            | tar -xJ -C "$HOME/firefox" --strip-components=1
+          echo "FIREFOX=$HOME/firefox/firefox" >> "$GITHUB_ENV"
+          "$HOME/firefox/firefox" --version
+
+      - name: Install Rust
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "${RUST_VERSION}" --target wasm32-unknown-unknown
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Restore the cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: cargo-registry-${{ hashFiles('packages/search-engine/crate/Cargo.lock') }}
+
+      - name: Restore wasm-bindgen-cli
+        uses: actions/cache@v4
+        with:
+          path: ~/wasm-bindgen
+          key: wasm-bindgen-cli-${{ env.WASM_BINDGEN_VERSION }}-rust-${{ env.RUST_VERSION }}
+
+      # The release binaries of wasm-bindgen record their commit in the module, so they don't build pkg/.
+      - name: Install wasm-bindgen-cli
+        run: |
+          set -euxo pipefail
+          if [ ! -x "$HOME/wasm-bindgen/bin/wasm-bindgen" ]; then
+            cargo install wasm-bindgen-cli --version "${WASM_BINDGEN_VERSION}" --locked --root "$HOME/wasm-bindgen"
+          fi
+          echo "$HOME/wasm-bindgen/bin" >> "$GITHUB_PATH"
+          "$HOME/wasm-bindgen/bin/wasm-bindgen" --version
+
+      - name: pnpm check
+        run: pnpm check
+
+      # A step of this job, not a workflow of its own, so it never runs beside
+      # `pnpm check` on the runner; it reuses the install and Chromium.
+      - name: pnpm check:sites
+        run: pnpm check:sites

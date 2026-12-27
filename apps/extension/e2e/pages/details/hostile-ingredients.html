@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Ten Thousand Ingredients</title>
+    <script>
+      // Builds the page's JSON-LD at load, the way a page's own script can.
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify((() => {
+        return {
+          "@context": "https://schema.org",
+          "@type": "Recipe",
+          name: "Everything Stew",
+          recipeIngredient: Array.from({ length: 10000 }, (_, i) => `${i + 1} g ingredient number ${i + 1}`),
+          recipeInstructions: Array.from({ length: 1000 }, (_, i) => ({ "@type": "HowToStep", text: `Step ${i + 1}: ${"stir and wait ".repeat(5)}` })),
+        };
+      })());
+      document.head.append(script);
+    </script>
+  </head>
+  <body>
+    <h1>Ten Thousand Ingredients</h1>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>

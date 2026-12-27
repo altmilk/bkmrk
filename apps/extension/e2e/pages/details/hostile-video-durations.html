@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- One video whose duration is out of range, and other videos with durations that aren't durations. Made up. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Durations</title>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://dur.example/v0", "name": "V0", "duration": "PT99999999H", "author": {"@type": "Person", "name": "Clock"}}</script>
+  </head>
+  <body>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v0"><meta itemprop="duration" content="PT-3M"><meta itemprop="name" content="V0"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v1"><meta itemprop="duration" content="garbage"><meta itemprop="name" content="V1"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v2"><meta itemprop="duration" content="P1Y"><meta itemprop="name" content="V2"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v3"><meta itemprop="duration" content="PT1e9S"><meta itemprop="name" content="V3"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v4"><meta itemprop="duration" content="-237"><meta itemprop="name" content="V4"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v5"><meta itemprop="duration" content="PT0S"><meta itemprop="name" content="V5"></div>
+    <div itemscope itemtype="https://schema.org/VideoObject" itemid="https://dur.example/v6"><meta itemprop="duration" content="P31D"><meta itemprop="name" content="V6"></div>
+  </body>
+</html>

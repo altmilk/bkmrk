@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page that keeps its thread busy</title>
+    <script>
+      /** Keeps the page's main thread busy for `ms` milliseconds, then moves the page to `moveTo` with `history.pushState`, if given. */
+      window.busy = (ms, moveTo) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end);
+        if (moveTo !== undefined) history.pushState(null, "", moveTo);
+      };
+    </script>
+  </head>
+  <body>
+    <p>A page whose text the capture reads only once its thread is free: busybodyword.</p>
+  </body>
+</html>

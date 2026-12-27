@@ -1,0 +1,23 @@
+---
+import { permissions } from "../../../site/src/permissions.ts";
+
+const rows = permissions();
+---
+
+<table>
+  <thead>
+    <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">Asked</th><th scope="col">What it allows</th></tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <th scope="row"><code>{row.name}</code></th>
+          <td data-label="Browser">{row.browsers}</td>
+          <td data-label="Asked">{row.when}</td>
+          <td>{row.why}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

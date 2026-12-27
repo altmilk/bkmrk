@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- A conference site's talk page: a WebPage whose one video is the talk, in a JSON-LD @graph. Made up. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Quiet servers: running a homelab that sleeps</title>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://media.example/talks/quiet-servers#page", "url": "https://media.example/talks/quiet-servers", "name": "Quiet servers", "video": {"@id": "https://media.example/talks/quiet-servers#video"}}, {"@type": "VideoObject", "@id": "https://media.example/talks/quiet-servers#video", "name": "Quiet servers: running a homelab that sleeps", "description": "A talk on homelabs that power down when nobody uses them.\nSlides and notes follow the talk.", "duration": "PT1H2M5S", "uploadDate": "2026-06-20", "creator": {"@id": "https://media.example/#org"}, "thumbnailUrl": "https://media.example/thumbs/quiet.jpg", "contentUrl": "https://media.example/media/quiet.mp4"}, {"@type": "Organization", "@id": "https://media.example/#org", "name": "Homelab Conf", "url": "https://media.example/"}]}</script>
+  </head>
+  <body>
+    <nav><a href="/">Homelab Conf</a> <a href="/talks">Talks</a> <a href="/speakers">Speakers</a></nav>
+    <h1>Quiet servers: running a homelab that sleeps</h1>
+    <video src="/media/quiet.mp4" controls></video>
+    <div>Slides and notes follow the talk.</div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Field notes on the quokka</title>
+    <script>
+      // Counts every change to the document, so a test can check that capturing its text changed nothing.
+      window.mutations = 0;
+      new MutationObserver((records) => {
+        window.mutations += records.length;
+      }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    </script>
+    <style>
+      .print-only { display: none; }
+      .ghost { visibility: hidden; }
+      .ghost .back { visibility: visible; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="menu">
+        <a href="#">Home</a> <a href="#">Navigationlinks</a> <a href="#">Subscribe</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <h1>Field notes on the quokka</h1>
+        <p>
+          The quokka is a small macropod about the size of a domestic cat. It lives on Rottnest Island and a few
+          scattered patches of the mainland, where it shelters in dense scrub during the heat of the day and comes
+          out to feed at dusk. Observers describe its expression as a smile, which has made it famous online.
+        </p>
+        <p>
+          Like other marsupials it raises a single joey in a pouch. The study of marsupialism on the island has a long
+          history: early settlers mistook the animals for giant rats and named the island after them. Researchers now
+          count the population every few years and track how fires and drought change it.
+        </p>
+        <p class="print-only">Sheethiddenword: this paragraph shows only when the page is printed.</p>
+        <p class="ghost">Ghostword takes up room on the page without showing, <span class="back">Returnedword</span> shows.</p>
+        <p aria-hidden="true">Ariahiddenword repeats the heading for decoration.</p>
+        <h2>Diet</h2><p>Quokkas browse on grasses, leaves, and stems, and they can go a long time without drinking, getting most of their water from the plants they eat. In dry summers they climb into shrubs to reach fresh growth.</p><p>Visitors are asked not to feed them, because bread and other human food make them ill.</p>
+      </article>
+      <aside class="sidebar related">
+        <h3>Related stories</h3>
+        <ul>
+          <li><a href="#">Sidebarpromo one</a></li>
+          <li><a href="#">Sidebarpromo two</a></li>
+        </ul>
+      </aside>
+    </main>
+    <footer class="site-footer">Copyright Footerboilerplate Media. All rights reserved.</footer>
+  </body>
+</html>

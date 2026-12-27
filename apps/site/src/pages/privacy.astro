@@ -1,0 +1,86 @@
+---
+import { Content } from "../../../../docs/store/privacy-policy.md";
+import { DOCS_URL, SITE_URL } from "../config.ts";
+import "../styles/site.css";
+
+const title = "Privacy policy · bkmrk";
+const description = "What the bkmrk extension stores, where it stores it, and what leaves your device.";
+const canonical = `${SITE_URL}/privacy/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <header>
+      <a href="/">bkmrk home</a>
+      <a href={DOCS_URL}>Docs</a>
+    </header>
+    <main>
+      <Content />
+    </main>
+  </body>
+</html>
+
+<style>
+  header,
+  main {
+    width: min(100% - 2 * var(--gutter), 46rem);
+    margin-inline: auto;
+  }
+
+  header {
+    display: flex;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+  }
+
+  main {
+    padding-block: 2rem 5rem;
+  }
+
+  main :global(h1) {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  main :global(h2) {
+    margin: 3rem 0 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  main :global(h3) {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  main :global(li) {
+    margin-block: 0.375rem;
+  }
+
+  main :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  main :global(:is(th, td)) {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  main :global(td code) {
+    overflow-wrap: anywhere;
+  }
+</style>

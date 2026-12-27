@@ -1,0 +1,43 @@
+---
+import { CHROME_WEB_STORE, FIREFOX_ADD_ONS } from "../config.ts";
+
+const stores = [
+  { name: "Chrome", href: CHROME_WEB_STORE },
+  { name: "Firefox", href: FIREFOX_ADD_ONS },
+];
+const listed = stores.filter((store) => store.href !== undefined);
+const unlisted = stores.filter((store) => store.href === undefined).map((store) => store.name);
+---
+
+<div class="install">
+  {listed.map((store) => <a class="button" href={store.href}>Add to {store.name}</a>)}
+  {unlisted.length > 0 && <p class="unlisted">For {unlisted.join(" and ")}</p>}
+</div>
+
+<style>
+  .install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.375rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--accent-hover);
+  }
+
+  .unlisted {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

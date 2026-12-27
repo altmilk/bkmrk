@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Configuration · Brook docs</title>
+    <style>
+      body { margin: 0; font: 15px system-ui, sans-serif; }
+      .layout { display: grid; grid-template-columns: 260px 1fr 200px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">Brook 4.2 is out. <a href="/blog/4-2">Read the release notes</a>.</div>
+    <div class="layout">
+      <div class="sidebar">
+        <p class="group">Getting started</p>
+        <ul>
+          <li><a href="/docs/introduction">Introduction</a></li>
+          <li><a href="/docs/installation">Installation</a></li>
+          <li><a href="/docs/quick-start">Quick start</a></li>
+          <li><a href="/docs/project-layout">Project layout</a></li>
+          <li><a href="/docs/configuration">Configuration</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/routing">Routing</a></li>
+          <li><a href="/docs/data">Data</a></li>
+          <li><a href="/docs/forms">Forms</a></li>
+          <li><a href="/docs/images">Images</a></li>
+          <li><a href="/docs/fonts">Fonts</a></li>
+          <li><a href="/docs/deploying">Deploying</a></li>
+          <li><a href="/docs/testing">Testing</a></li>
+          <li><a href="/docs/debugging">Debugging</a></li>
+          <li><a href="/docs/migrating">Migrating</a></li>
+          <li><a href="/docs/command-line">Command line</a></li>
+          <li><a href="/docs/environment-variables">Environment variables</a></li>
+          <li><a href="/docs/caching">Caching</a></li>
+          <li><a href="/docs/logging">Logging</a></li>
+          <li><a href="/docs/security">Security</a></li>
+          <li><a href="/docs/accessibility">Accessibility</a></li>
+          <li><a href="/docs/internationalization">Internationalization</a></li>
+          <li><a href="/docs/performance">Performance</a></li>
+          <li><a href="/docs/analytics">Analytics</a></li>
+          <li><a href="/docs/search">Search</a></li>
+          <li><a href="/docs/feeds">Feeds</a></li>
+          <li><a href="/docs/sitemaps">Sitemaps</a></li>
+          <li><a href="/docs/redirects">Redirects</a></li>
+          <li><a href="/docs/middleware">Middleware</a></li>
+          <li><a href="/docs/api-reference">API reference</a></li>
+          <li><a href="/docs/glossary">Glossary</a></li>
+          <li><a href="/docs/faq">FAQ</a></li>
+          <li><a href="/docs/changelog">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="content">
+        <h1>Configuration</h1>
+        <p>Brook reads its settings from <code>brook.config.js</code> at the root of your project. The file exports one object, and every key in it is optional: Brook fills in a default for each setting you leave out.</p>
+        <h2>Output directory</h2>
+        <p>Set <code>outDir</code> to change where Brook writes the built site. The path is relative to the project root, and Brook empties the directory before each build, so point it at a folder that holds nothing else.</p>
+        <pre><code>export default { outDir: "public" };</code></pre>
+        <h2>Base path</h2>
+        <p>When the site lives under a path such as <code>/docs/</code>, set <code>base</code> to that path. Links that Brook writes, and the addresses of images and scripts, start with it.</p>
+        <h2>Trailing slashes</h2>
+        <p>Brook writes each page as a folder with an index file, so its address ends with a slash. Set <code>trailingSlash</code> to <code>false</code> to write each page as a file named after it instead; servers that add the slash themselves send one redirect less that way.</p>
+        <p>See <a href="/docs/routing">Routing</a> for how pages map to addresses.</p>
+        <div class="pager"><a href="/docs/project-layout">Previous: Project layout</a> <a href="/docs/plugins">Next: Plugins</a></div>
+      </div>
+      <div class="toc">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#output-directory">Output directory</a></li>
+          <li><a href="#base-path">Base path</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

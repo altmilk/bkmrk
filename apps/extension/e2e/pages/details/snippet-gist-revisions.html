@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-color-mode="auto">
+<head>
+<meta charset="utf-8">
+<title>Revisions · Print a day of tide times from a CSV of readings · GitHub</title>
+<meta name="route-pattern" content="/:user_id/:gist_id/revisions(.:format)" data-turbo-transient="">
+<meta name="route-controller" content="gists_gists" data-turbo-transient="">
+<meta name="route-action" content="revisions" data-turbo-transient="">
+<meta name="description" content="Print a day of tide times from a CSV of readings">
+<meta property="og:image" content="https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png">
+<meta property="og:site_name" content="Gist">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Revisions">
+<meta property="og:url" content="https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f/revisions">
+<meta property="og:description" content="Print a day of tide times from a CSV of readings">
+<meta name="selected-link" value="gist_code" data-turbo-transient>
+<style>
+.blob-code-inner{white-space:pre;font-family:monospace} .blob-num{user-select:none;width:1%;min-width:50px;text-align:right} .blob-num::before{content:attr(data-line-number)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)} .d-none{display:none} .Overlay{display:none} tool-tip{display:none}
+.markdown-body pre{white-space:pre} .highlight pre{white-space:pre}
+</style>
+</head>
+<body class="logged-out env-production page-responsive">
+<div class="position-relative header-wrapper js-header-wrapper">
+<header class="Header js-details-container Details flex-wrap flex-md-nowrap p-responsive" role="banner">
+  <div class="Header-item"><a class="Header-link" href="https://gist.github.com/" aria-label="Gist Homepage">GitHub Gist</a></div>
+  <div class="Header-item"><form class="position-relative" role="search" action="https://gist.github.com/search" method="get"><input class="form-control input-sm" type="text" placeholder="Search..." name="q" aria-label="Search"></form></div>
+  <div class="Header-item"><a class="Header-link" href="/discover">All gists</a></div>
+  <div class="Header-item"><a class="Header-link" href="https://github.com">Back to GitHub</a></div>
+  <div class="Header-item"><a class="Header-link" href="https://gist.github.com/auth/github?return_to=https%3A%2F%2Fgist.github.com%2F">Sign in</a> <a class="Header-link" href="/join?return_to=https%3A%2F%2Fgist.github.com%2F&amp;source=header-gist">Sign up</a></div>
+</header>
+</div>
+<div class="application-main" data-commit-hovercards-enabled data-discussion-hovercards-enabled data-issue-and-pr-hovercards-enabled>
+<main id="gist-pjax-container">
+<div class="gist-detail-intro gist-banner pb-3">
+  <div class="text-center container-lg px-3"><p class="lead">Instantly share code, notes, and snippets.</p></div>
+</div>
+<div class="gisthead pagehead pb-0 tmp-pt-3 tmp-mb-4">
+  <div class="px-0">
+<div class="tmp-mb-3 d-flex tmp-px-3 tmp-px-md-3 tmp-px-lg-5">
+  <div class="flex-auto min-width-0 width-fit tmp-mr-3">
+    <div class="d-flex">
+      <div class="d-none d-md-block">
+        <a class="mr-2 flex-shrink-0" data-hovercard-type="user" href="/ana-ferro"><img class="avatar avatar-user" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="32" height="32" alt="@ana-ferro"></a>
+      </div>
+      <div class="d-flex flex-column width-full min-width-0">
+        <div class="d-flex flex-row width-full">
+          <h1 class="wb-break-word f3 text-normal mb-md-0 mb-1">
+            <span class="author"><a data-hovercard-type="user" href="/ana-ferro">ana-ferro</a></span><!--
+                --><span class="mx-1 color-fg-muted">/</span><!--
+                --><strong itemprop="name" class="css-truncate-target mr-1" style="max-width: 410px"><a href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f">tide_table.py</a></strong>
+          </h1>
+        </div>
+        <div class="note m-0">
+          Created
+          <relative-time tense="past" datetime="2026-03-14T09:26:53Z" data-view-component="true">2026-03-14</relative-time>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="d-md-flex d-none flex-shrink-0 pagehead-actions float-none">
+      <li>
+          <a id="gist-star-button" href="/login?return_to=https%3A%2F%2Fgist.github.com%2Fana-ferro%2F3f9c2a7e1b4d5c6a8e0f" rel="nofollow" aria-label="You must be signed in to star a gist" class="btn-with-count Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Star</span>
+      <span class="Button-visual Button-trailingVisual">
+          <span class="d-flex" aria-hidden="true"><span title="42" class="Counter">42</span></span>
+          <span class="sr-only">(<span title="42" class="Counter">42</span>)</span>
+      </span>
+  </span>
+</a>
+      </li>
+        <li>
+            <a id="gist-fork-button" href="/login?return_to=https%3A%2F%2Fgist.github.com%2Fana-ferro%2F3f9c2a7e1b4d5c6a8e0f" rel="nofollow" aria-label="You must be signed in to fork a gist" class="btn-with-count Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Fork</span>
+      <span class="Button-visual Button-trailingVisual">
+          <span class="d-flex" aria-hidden="true"><span title="7" class="Counter">7</span></span>
+          <span class="sr-only">(<span title="7" class="Counter">7</span>)</span>
+      </span>
+  </span>
+</a>
+        </li>
+  </ul>
+</div>
+  <div class="d-block d-md-flex flex-items-center tmp-px-3 tmp-px-md-3 tmp-px-lg-5">
+    <nav class="UnderlineNav flex-auto" aria-label="Gist">
+      <a class="js-selected-navigation-item selected UnderlineNav-item" aria-current="page" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f">Code</a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f/revisions">Revisions <span title="3" class="Counter">3</span></a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f/stargazers">Stars <span title="42" class="Counter">42</span></a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f/forks">Forks <span title="7" class="Counter">7</span></a>
+    </nav>
+    <div class="d-md-flex d-none flex-items-center">
+      <button type="button" class="Button--secondary Button--small Button">Embed</button>
+      <input type="text" readonly class="form-control input-monospace input-sm" aria-label="Clone this repository at &lt;script src=&quot;https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f.js&quot;&gt;&lt;/script&gt;" value="&lt;script src=&quot;https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f.js&quot;&gt;&lt;/script&gt;">
+      <clipboard-copy aria-label="Copy" class="btn btn-sm" value="https://gist.github.com/ana-ferro/3f9c2a7e1b4d5c6a8e0f.js">Copy</clipboard-copy>
+      <a class="Button--secondary Button--small Button" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f/archive/0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6.zip">Download ZIP</a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="container-lg tmp-px-3">
+  <div class="repository-content gist-content">
+    <div id="rev-c0ffee12">
+      <div class="TimelineItem"><div class="TimelineItem-body"><a href="/ana-ferro">ana-ferro</a> revised this gist <relative-time datetime="2026-03-15T08:00:00Z">Mar 15, 2026</relative-time>. <a class="btn btn-sm" href="/ana-ferro/3f9c2a7e1b4d5c6a8e0f/c0ffee12c0ffee12c0ffee12c0ffee12c0ffee12">Go to revision</a></div></div>
+      <div class="file js-file">
+        <div class="file-header d-flex flex-md-row flex-column flex-md-items-center"><div class="file-info flex-auto min-width-0 mb-md-0 mb-2"><span class="Truncate"><a title="tide_table.py" class="Link--primary Truncate-text" href="#diff-tide-table-py">tide_table.py</a></span></div></div>
+        <div class="js-file-content Details-content--hidden-not-important">
+          <table class="diff-table js-diff-table tab-size" data-tab-size="4"><tbody>
+            <tr><td class="blob-num blob-num-deletion" data-line-number="11"></td><td class="blob-num blob-num-addition empty-cell"></td><td class="blob-code blob-code-inner blob-code-deletion"><span class="blob-code-inner blob-code-marker" data-code-marker="-">                rows.append((row["time"], row["height"]))</span></td></tr>
+            <tr><td class="blob-num blob-num-deletion empty-cell"></td><td class="blob-num blob-num-addition" data-line-number="11"></td><td class="blob-code blob-code-inner blob-code-addition"><span class="blob-code-inner blob-code-marker" data-code-marker="+">                rows.append((row["time"], float(row["height"])))</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+<footer class="footer pt-8 pb-6 f6 color-fg-muted p-responsive" role="contentinfo">
+  <h2 class="sr-only">Footer</h2>
+  <ul class="list-style-none d-flex flex-justify-center flex-wrap mb-2 mb-lg-0"><li class="mx-2">&copy; 2026 GitHub,&nbsp;Inc.</li><li class="mx-2"><a href="https://docs.github.com/site-policy/github-terms/github-terms-of-service">Terms</a></li><li class="mx-2"><a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">Privacy</a></li><li class="mx-2"><a href="https://www.githubstatus.com/">Status</a></li></ul>
+</footer>
+</body>
+</html>

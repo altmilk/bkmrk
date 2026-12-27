@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Deep Nesting</title>
+    <script>
+      // Builds the page's JSON-LD at load, the way a page's own script can.
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify((() => {
+        // A recipe 1,000 levels down, under arrays and mainEntity.
+        let node = { "@type": "Recipe", name: "Deep Recipe" };
+        for (let i = 0; i < 1000; i++) node = i % 2 === 0 ? [node] : { "@type": "WebPage", mainEntity: node };
+        return { "@context": "https://schema.org", "@graph": [node, { "@type": "Article", headline: "Shallow article", author: (() => {
+          let author = { "@type": "Person", name: "Deep Author" };
+          for (let i = 0; i < 1000; i++) author = { "@type": "Person", name: { "@value": author } };
+          return author;
+        })() }] };
+      })());
+      document.head.append(script);
+    </script>
+  </head>
+  <body>
+    <h1>Deep Nesting</h1>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>

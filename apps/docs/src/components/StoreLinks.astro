@@ -1,0 +1,46 @@
+---
+import { CHROME_WEB_STORE, FIREFOX_ADD_ONS } from "../../../site/src/config.ts";
+
+const stores = [
+  { name: "Chrome Web Store", browser: "Chrome", href: CHROME_WEB_STORE },
+  { name: "Firefox Add-ons", browser: "Firefox", href: FIREFOX_ADD_ONS },
+];
+const listed = stores.filter((store) => store.href !== undefined);
+const unlisted = stores.filter((store) => store.href === undefined);
+---
+
+{
+  listed.length > 0 && (
+    <ul>
+      {listed.map((store) => (
+        <li>
+          {store.browser}: <a href={store.href}>bkmrk on the {store.name}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+{
+  unlisted.length > 0 && (
+    <>
+      <p>
+        {
+          unlisted.length < stores.length ? (
+            <>In {unlisted.map((store) => store.browser).join(" and ")}, <a href="/building/">build bkmrk from source</a> and load the build:</>
+          ) : (
+            <><a href="/building/">Build bkmrk from source</a> and load the build:</>
+          )
+        }
+      </p>
+      <ul>
+        <li>
+          Chrome: open <code>chrome://extensions</code>, turn on Developer mode, choose Load unpacked, and pick <code>apps/extension/.output/chrome-mv3</code>.
+        </li>
+        <li>
+          Firefox: open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on, and pick <code>manifest.json</code> in{" "}
+          <code>apps/extension/.output/firefox-mv3</code>. Firefox removes it when it restarts.
+        </li>
+      </ul>
+    </>
+  )
+}

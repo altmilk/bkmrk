@@ -1,0 +1,27 @@
+{
+  "name": "@bkmrk/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./address": "./src/address.ts",
+    "./page-text": "./src/page-text.ts",
+    "./paper": "./src/paper.ts",
+    "./details": "./src/details.ts",
+    "./kinds": "./src/kinds.ts",
+    "./media": "./src/media.ts",
+    "./media-schema": "./src/media-schema.ts",
+    "./entity": "./src/entity.ts",
+    "./entity-schema": "./src/entity-schema.ts",
+    "./patterns": "./src/patterns.ts",
+    "./posts": "./src/posts.ts",
+    "./schema-details": "./src/schema-details.ts",
+    "./suggest": "./src/suggest.ts",
+    "./test-helpers": "./src/test-helpers.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

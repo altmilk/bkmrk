@@ -1,0 +1,12 @@
+# Import fixtures keep the line endings of the exports they copy (Chrome writes CRLF).
+packages/core/fixtures/** -text
+
+# Files `git archive` leaves out, which the public copy doesn't have. `pnpm lint:public` reads them.
+/CLAUDE.local.md export-ignore
+/PLAN.md export-ignore
+/docs/BUILD.md export-ignore
+/docs/STATUS.md export-ignore
+/docs/CHROME-POLICY.md export-ignore
+/docs/store/checklist.md export-ignore
+/docs/store/chrome.md export-ignore
+/docs/store/firefox.md export-ignore

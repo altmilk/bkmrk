@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "WebWorker"]
+  },
+  "include": ["src", "scripts"],
+  // Recipes are rule source that QuickJS runs, imported as text.
+  "exclude": ["src/recipes"]
+}

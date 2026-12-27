@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadow</title>
+  </head>
+  <body>
+<x-app><a href="/1" slot="nav">One link</a><a href="/2" slot="nav">Two link</a><a href="/3" slot="nav">Three link</a><p slot="body">Slotted paragraph from the page itself, shown inside the article.</p></x-app>
+<script>
+  const host = document.querySelector("x-app");
+  const root = host.attachShadow({ mode: "open" });
+  const nav = document.createElement("nav");
+  const links = document.createElement("slot");
+  links.name = "nav";
+  nav.append(links);
+  const article = document.createElement("article");
+  const title = document.createElement("h1");
+  title.textContent = "Shadow article";
+  const paragraph = document.createElement("p");
+  paragraph.textContent = "Shadow paragraph text that a person would want stored in bkmrk.";
+  const body = document.createElement("slot");
+  body.name = "body";
+  article.append(title, paragraph, body);
+  root.append(nav, article);
+</script>
+  </body>
+</html>

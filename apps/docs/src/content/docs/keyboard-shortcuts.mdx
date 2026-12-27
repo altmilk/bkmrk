@@ -1,0 +1,51 @@
+---
+title: Keyboard shortcuts
+description: The browser shortcuts that save a tab and open bkmrk, the manager's keys and command palette, and the popup's keys.
+---
+
+import Shortcuts from "../../components/Shortcuts.astro";
+
+In the manager, press <kbd>?</kbd> or click **Keys** in the bar at the bottom to see these. That bar shows the keys that work where you are, and you can click one to press it.
+
+## In the browser
+
+These work on any page.
+
+<Shortcuts list="browser" />
+
+**Save all tabs** has no key until you set one. It opens the manager, which asks before it saves.
+
+To set or change a shortcut, go to `chrome://extensions/shortcuts` in Chrome. In Firefox, open `about:addons` and choose **Manage Extension Shortcuts**.
+
+## In the manager
+
+<Shortcuts list="page" />
+
+A key acts on the selected bookmarks. With none selected, it acts on the bookmark you're reading or the highlighted row.
+
+- If a key does nothing, click the list or the reader first. Keys that act on bookmarks need focus there. Keys without <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> don't work in text fields, and no key works while a dialog or menu is open.
+- For two-key shortcuts such as <kbd>G</kbd> then <kbd>A</kbd>, press the second key within a second.
+- Removing one bookmark happens at once, with **Undo** in the message at the bottom. Removing several asks first.
+- Opening more than 15 bookmarks asks first.
+- In a narrow window, an open bookmark takes the list's place. <kbd>J</kbd> and <kbd>K</kbd> show the next or previous one, and keys for the whole list wait until you go back.
+- If <kbd>Ctrl</kbd>+<kbd>Space</kbd> switches your input language, use <kbd>Alt</kbd>+<kbd>↓</kbd>.
+
+Keys follow your keyboard layout. If it types another alphabet, letter keys work by their place on a US keyboard.
+
+If you use speech input or keep pressing keys by accident, turn off **Single-key shortcuts** in Settings' **General** section or at the foot of **Keys**. That turns off the keys without <kbd>Ctrl</kbd> or <kbd>Cmd</kbd>, except the list's own, such as the arrow keys. The command palette still works.
+
+### Command palette
+
+Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘K</kbd> on macOS), type part of a command's name, and press <kbd>Enter</kbd>. The top of the palette names the bookmarks the command will act on. The last line searches your bookmarks for what you typed.
+
+Commands that change bookmarks, open many tabs, or run a rule aren't highlighted until you've typed at least three letters of their name, so you don't run one by accident.
+
+Commands that end in "…", such as **Tag…** and **Sort…**, open a list to choose from. <kbd>Esc</kbd> goes back, and <kbd>Esc</kbd> again closes the palette.
+
+## In the popup
+
+After a save, the title is selected, so you can type a new one. <kbd>Tab</kbd> moves through the buttons, tags, collections, and note.
+
+<Shortcuts list="popup" />
+
+<kbd>Esc</kbd> keeps the bookmark and what you typed in the title and note. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac) also adds a tag you haven't finished. In a text field, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes your typing, not the save.

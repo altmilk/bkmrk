@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Your order 123-456</title>
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="USB cable">
+    <!-- A signed-in order page: the order, the buyer, the price paid, and the product bought. -->
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Order",
+      "@id": "#order",
+      "orderNumber": "123-456",
+      "customer": {
+        "@id": "#me"
+      },
+      "orderedItem": {
+        "@id": "#prod"
+      },
+      "acceptedOffer": {
+        "@id": "#paid"
+      },
+      "price": "17.42",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Person",
+      "@id": "#me",
+      "name": "Jane Buyer",
+      "email": "jane@example.com",
+      "address": "1 Main St"
+    },
+    {
+      "@type": "Invoice",
+      "totalPaymentDue": {
+        "price": "17.42"
+      },
+      "customer": {
+        "@id": "#me"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "#prod",
+      "name": "USB cable",
+      "offers": {
+        "@id": "#paid"
+      },
+      "brand": {
+        "@id": "#me"
+      },
+      "description": "Bought by jane@example.com"
+    },
+    {
+      "@type": "Offer",
+      "@id": "#paid",
+      "price": "17.42",
+      "priceCurrency": "USD",
+      "seller": {
+        "@id": "#me"
+      }
+    }
+  ]
+}</script>
+  </head>
+  <body>
+    <article>
+      <h1>Your order</h1>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+      <p>The page goes on with ordinary words so that it reads as a page, sentence after sentence, for as long as a short story would.</p>
+    </article>
+  </body>
+</html>

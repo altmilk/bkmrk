@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A very long article</title>
+  </head>
+  <body>
+    <article id="article"></article>
+    <script>
+      // 300 paragraphs of 100 numbered words: w0 to w29999.
+      const article = document.getElementById("article");
+      for (let p = 0; p < 300; p++) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = Array.from({ length: 100 }, (_, i) => `w${p * 100 + i}`).join(" ") + ".";
+        article.append(paragraph);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+export default () => { throw {toJSON(){for(;;);}} }

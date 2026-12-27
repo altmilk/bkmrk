@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-color-mode="auto">
+<head>
+<meta charset="utf-8">
+<title>Lantern map: a small page that draws the harbor's lanterns · GitHub</title>
+<meta name="route-pattern" content="/:user_id/:gist_id(.:format)" data-turbo-transient="">
+<meta name="route-controller" content="gists_gists" data-turbo-transient="">
+<meta name="route-action" content="show" data-turbo-transient="">
+<meta name="description" content="Lantern map: a small page that draws the harbor's lanterns">
+<meta property="og:image" content="https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png">
+<meta property="og:site_name" content="Gist">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lantern map: a small page that draws the harbor's lanterns">
+<meta property="og:url" content="https://gist.github.com/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d">
+<meta property="og:description" content="Lantern map: a small page that draws the harbor's lanterns">
+<meta name="selected-link" value="gist_code" data-turbo-transient>
+<style>
+.blob-code-inner{white-space:pre;font-family:monospace} .blob-num{user-select:none;width:1%;min-width:50px;text-align:right} .blob-num::before{content:attr(data-line-number)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)} .d-none{display:none} .Overlay{display:none} tool-tip{display:none}
+.markdown-body pre{white-space:pre} .highlight pre{white-space:pre}
+</style>
+</head>
+<body class="logged-out env-production page-responsive">
+<div class="position-relative header-wrapper js-header-wrapper">
+<header class="Header js-details-container Details flex-wrap flex-md-nowrap p-responsive" role="banner">
+  <div class="Header-item"><a class="Header-link" href="https://gist.github.com/" aria-label="Gist Homepage">GitHub Gist</a></div>
+  <div class="Header-item"><form class="position-relative" role="search" action="https://gist.github.com/search" method="get"><input class="form-control input-sm" type="text" placeholder="Search..." name="q" aria-label="Search"></form></div>
+  <div class="Header-item"><a class="Header-link" href="/discover">All gists</a></div>
+  <div class="Header-item"><a class="Header-link" href="https://github.com">Back to GitHub</a></div>
+  <div class="Header-item"><a class="Header-link" href="https://gist.github.com/auth/github?return_to=https%3A%2F%2Fgist.github.com%2F">Sign in</a> <a class="Header-link" href="/join?return_to=https%3A%2F%2Fgist.github.com%2F&amp;source=header-gist">Sign up</a></div>
+</header>
+</div>
+<div class="application-main" data-commit-hovercards-enabled data-discussion-hovercards-enabled data-issue-and-pr-hovercards-enabled>
+<main id="gist-pjax-container">
+<div class="gist-detail-intro gist-banner pb-3">
+  <div class="text-center container-lg px-3"><p class="lead">Instantly share code, notes, and snippets.</p></div>
+</div>
+<div class="gisthead pagehead pb-0 tmp-pt-3 tmp-mb-4">
+  <div class="px-0">
+<div class="tmp-mb-3 d-flex tmp-px-3 tmp-px-md-3 tmp-px-lg-5">
+  <div class="flex-auto min-width-0 width-fit tmp-mr-3">
+    <div class="d-flex">
+      <div class="d-none d-md-block">
+        <a class="mr-2 flex-shrink-0" data-hovercard-type="user" href="/ines-moreau"><img class="avatar avatar-user" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="32" height="32" alt="@ines-moreau"></a>
+      </div>
+      <div class="d-flex flex-column width-full min-width-0">
+        <div class="d-flex flex-row width-full">
+          <h1 class="wb-break-word f3 text-normal mb-md-0 mb-1">
+            <span class="author"><a data-hovercard-type="user" href="/ines-moreau">ines-moreau</a></span><!--
+                --><span class="mx-1 color-fg-muted">/</span><!--
+                --><strong itemprop="name" class="css-truncate-target mr-1" style="max-width: 410px"><a href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d">README.md</a></strong>
+          </h1>
+        </div>
+        <div class="note m-0">
+          Last active
+          <relative-time tense="past" datetime="2026-11-20T16:05:12Z" data-view-component="true">2026-11-20</relative-time>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="d-md-flex d-none flex-shrink-0 pagehead-actions float-none">
+      <li>
+          <a id="gist-star-button" href="/login?return_to=https%3A%2F%2Fgist.github.com%2Fines-moreau%2Fb7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d" rel="nofollow" aria-label="You must be signed in to star a gist" class="btn-with-count Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Star</span>
+      <span class="Button-visual Button-trailingVisual">
+          <span class="d-flex" aria-hidden="true"><span title="1,204" class="Counter">1,204</span></span>
+          <span class="sr-only">(<span title="1,204" class="Counter">1,204</span>)</span>
+      </span>
+  </span>
+</a>
+      </li>
+        <li>
+            <a id="gist-fork-button" href="/login?return_to=https%3A%2F%2Fgist.github.com%2Fines-moreau%2Fb7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d" rel="nofollow" aria-label="You must be signed in to fork a gist" class="btn-with-count Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Fork</span>
+      <span class="Button-visual Button-trailingVisual">
+          <span class="d-flex" aria-hidden="true"><span title="88" class="Counter">88</span></span>
+          <span class="sr-only">(<span title="88" class="Counter">88</span>)</span>
+      </span>
+  </span>
+</a>
+        </li>
+  </ul>
+</div>
+  <div class="d-block d-md-flex flex-items-center tmp-px-3 tmp-px-md-3 tmp-px-lg-5">
+    <nav class="UnderlineNav flex-auto" aria-label="Gist">
+      <a class="js-selected-navigation-item selected UnderlineNav-item" aria-current="page" href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d">Code</a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/revisions">Revisions <span title="10" class="Counter">10</span></a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/stargazers">Stars <span title="1,204" class="Counter">1,204</span></a>
+      <a class="js-selected-navigation-item UnderlineNav-item" href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/forks">Forks <span title="88" class="Counter">88</span></a>
+    </nav>
+    <div class="d-md-flex d-none flex-items-center">
+      <button type="button" class="Button--secondary Button--small Button">Embed</button>
+      <input type="text" readonly class="form-control input-monospace input-sm" aria-label="Clone this repository at &lt;script src=&quot;https://gist.github.com/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d.js&quot;&gt;&lt;/script&gt;" value="&lt;script src=&quot;https://gist.github.com/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d.js&quot;&gt;&lt;/script&gt;">
+      <clipboard-copy aria-label="Copy" class="btn btn-sm" value="https://gist.github.com/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d.js">Copy</clipboard-copy>
+      <a class="Button--secondary Button--small Button" href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/archive/0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6.zip">Download ZIP</a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="container-lg tmp-px-3">
+  <div class="repository-content gist-content">
+  <div>
+      <div itemprop="about">
+    Lantern map: a small page that draws the harbor's lanterns
+  </div>
+<div class="js-gist-file-update-container js-task-list-container">
+      <div id="file-readme-md" class="file my-2">
+      <div class="file-header d-flex flex-md-items-center flex-items-start">
+        <div class="file-actions flex-order-2 pt-0">
+          <a href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/raw/9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d/README.md" class="Button--secondary Button--small Button">  <span class="Button-content"><span class="Button-label">Raw</span></span></a>
+        </div>
+        <div class="file-info tmp-pr-4 d-flex flex-md-items-center flex-items-start flex-order-1 flex-auto">
+          <a class="wb-break-all" href="#file-readme-md"><strong class="user-select-contain gist-blob-name css-truncate-target">
+              README.md
+            </strong></a>
+        </div>
+      </div>
+    <div id="file-readme-md-readme" class="Box-body readme blob tmp-p-5 tmp-p-xl-6 gist-border-0">
+    <article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading"><h1 class="heading-element">Lantern map</h1><a id="user-content-lantern-map" class="anchor" aria-label="Permalink: Lantern map" href="#lantern-map"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A small page that draws each lantern on the harbor wall as a dot, brighter the later it was lit.</p>
+<p>Serve the folder and open the page:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>npx serve .
+open http://localhost:3000/
+</code></pre><div class="zeroclipboard-container"><clipboard-copy aria-label="Copy" class="ClipboardButton btn btn-invisible js-clipboard-copy m-2 p-0 d-flex flex-justify-center flex-items-center" data-copy-feedback="Copied!" data-tooltip-direction="w" value="npx serve ." tabindex="0" role="button">Copy</clipboard-copy></div></div>
+<ul>
+<li>Each dot's size is the lantern's height.</li>
+<li>Click a dot to see when it was lit.</li>
+</ul></article>
+    </div>
+  </div>
+
+      <div id="file-index-html" class="file my-2">
+      <div class="file-header d-flex flex-md-items-center flex-items-start">
+        <div class="file-actions flex-order-2 pt-0">
+          <a href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/raw/9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d/index.html" class="Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Raw</span>
+  </span>
+</a>
+        </div>
+        <div class="file-info tmp-pr-4 d-flex flex-md-items-center flex-items-start flex-order-1 flex-auto">
+          <a class="wb-break-all" href="#file-index-html">
+            <strong class="user-select-contain gist-blob-name css-truncate-target">
+              index.html
+            </strong>
+          </a>
+        </div>
+      </div>
+    <div itemprop="text" class="Box-body p-0 blob-wrapper data type-html  gist-border-0" style="overflow: auto" tabindex="0" role="region" aria-label="index.html content, created by ines-moreau on 09:26AM on March 14, 2026.">
+<div class="js-blob-code-container blob-code-content">
+  <template class="js-file-alert-template">
+  <div class="flash flash-warn flash-full d-flex flex-items-center"><span>This file contains bidirectional Unicode text that may be interpreted or compiled differently than what appears below.</span></div>
+  </template>
+  <table data-hpc class="highlight tab-size js-file-line-container" data-tab-size="4" data-paste-markdown-skip data-tagsearch-path="index.html">
+        <tr>
+          <td id="file-index-html-L1" class="blob-num js-line-number js-blob-rnum" data-line-number="1"></td>
+          <td id="file-index-html-LC1" class="blob-code blob-code-inner js-file-line">&lt;!DOCTYPE html&gt;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L2" class="blob-num js-line-number js-blob-rnum" data-line-number="2"></td>
+          <td id="file-index-html-LC2" class="blob-code blob-code-inner js-file-line">&lt;meta charset="utf-8"&gt;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L3" class="blob-num js-line-number js-blob-rnum" data-line-number="3"></td>
+          <td id="file-index-html-LC3" class="blob-code blob-code-inner js-file-line">&lt;style&gt;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L4" class="blob-num js-line-number js-blob-rnum" data-line-number="4"></td>
+          <td id="file-index-html-LC4" class="blob-code blob-code-inner js-file-line">
+</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L5" class="blob-num js-line-number js-blob-rnum" data-line-number="5"></td>
+          <td id="file-index-html-LC5" class="blob-code blob-code-inner js-file-line">.lantern {</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L6" class="blob-num js-line-number js-blob-rnum" data-line-number="6"></td>
+          <td id="file-index-html-LC6" class="blob-code blob-code-inner js-file-line">  fill: #f6c344;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L7" class="blob-num js-line-number js-blob-rnum" data-line-number="7"></td>
+          <td id="file-index-html-LC7" class="blob-code blob-code-inner js-file-line">}</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L8" class="blob-num js-line-number js-blob-rnum" data-line-number="8"></td>
+          <td id="file-index-html-LC8" class="blob-code blob-code-inner js-file-line">
+</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L9" class="blob-num js-line-number js-blob-rnum" data-line-number="9"></td>
+          <td id="file-index-html-LC9" class="blob-code blob-code-inner js-file-line">&lt;/style&gt;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L10" class="blob-num js-line-number js-blob-rnum" data-line-number="10"></td>
+          <td id="file-index-html-LC10" class="blob-code blob-code-inner js-file-line">&lt;svg width="960" height="500"&gt;&lt;/svg&gt;</td>
+        </tr>
+        <tr>
+          <td id="file-index-html-L11" class="blob-num js-line-number js-blob-rnum" data-line-number="11"></td>
+          <td id="file-index-html-LC11" class="blob-code blob-code-inner js-file-line">&lt;script src="lanterns.js"&gt;&lt;/script&gt;</td>
+        </tr>
+  </table>
+</div>
+    </div>
+  </div>
+
+      <div id="file-readings-tsv" class="file my-2">
+      <div class="file-header d-flex flex-md-items-center flex-items-start">
+        <div class="file-actions flex-order-2 pt-0">
+          <a href="/ines-moreau/b7e4c1d09a2f4e6b8c3d5a7f9e1b2c4d/raw/9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d/readings.tsv" class="Button--secondary Button--small Button">  <span class="Button-content">
+    <span class="Button-label">Raw</span>
+  </span>
+</a>
+        </div>
+        <div class="file-info tmp-pr-4 d-flex flex-md-items-center flex-items-start flex-order-1 flex-auto">
+          <a class="wb-break-all" href="#file-readings-tsv">
+            <strong class="user-select-contain gist-blob-name css-truncate-target">
+              readings.tsv
+            </strong>
+          </a>
+        </div>
+      </div>
+    <div itemprop="text" class="Box-body p-0 blob-wrapper data type-text  gist-border-0" style="overflow: auto" tabindex="0" role="region" aria-label="readings.tsv content, created by ines-moreau on 09:26AM on March 14, 2026.">
+<div class="js-blob-code-container blob-code-content">
+  <template class="js-file-alert-template">
+  <div class="flash flash-warn flash-full d-flex flex-items-center"><span>This file contains bidirectional Unicode text that may be interpreted or compiled differently than what appears below.</span></div>
+  </template>
+  <table data-hpc class="highlight tab-size js-file-line-container" data-tab-size="4" data-paste-markdown-skip data-tagsearch-path="readings.tsv">
+        <tr>
+          <td id="file-readings-tsv-L1" class="blob-num js-line-number js-blob-rnum" data-line-number="1"></td>
+          <td id="file-readings-tsv-LC1" class="blob-code blob-code-inner js-file-line">wall	lit	height</td>
+        </tr>
+        <tr>
+          <td id="file-readings-tsv-L2" class="blob-num js-line-number js-blob-rnum" data-line-number="2"></td>
+          <td id="file-readings-tsv-LC2" class="blob-code blob-code-inner js-file-line">north	18:40	2.5</td>
+        </tr>
+        <tr>
+          <td id="file-readings-tsv-L3" class="blob-num js-line-number js-blob-rnum" data-line-number="3"></td>
+          <td id="file-readings-tsv-LC3" class="blob-code blob-code-inner js-file-line">south	18:52	1.75</td>
+        </tr>
+        <tr>
+          <td id="file-readings-tsv-L4" class="blob-num js-line-number js-blob-rnum" data-line-number="4"></td>
+          <td id="file-readings-tsv-LC4" class="blob-code blob-code-inner js-file-line">
+</td>
+        </tr>
+        <tr>
+          <td id="file-readings-tsv-L5" class="blob-num js-line-number js-blob-rnum" data-line-number="5"></td>
+          <td id="file-readings-tsv-LC5" class="blob-code blob-code-inner js-file-line">	last lantern lit by hand</td>
+        </tr>
+  </table>
+</div>
+    </div>
+  </div>
+
+</div>
+  </div>
+  </div>
+</div>
+</main>
+</div>
+<footer class="footer pt-8 pb-6 f6 color-fg-muted p-responsive" role="contentinfo">
+  <h2 class="sr-only">Footer</h2>
+  <ul class="list-style-none d-flex flex-justify-center flex-wrap mb-2 mb-lg-0"><li class="mx-2">&copy; 2026 GitHub,&nbsp;Inc.</li><li class="mx-2"><a href="https://docs.github.com/site-policy/github-terms/github-terms-of-service">Terms</a></li><li class="mx-2"><a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">Privacy</a></li><li class="mx-2"><a href="https://www.githubstatus.com/">Status</a></li></ul>
+</footer>
+</body>
+</html>

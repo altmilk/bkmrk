@@ -1,0 +1,75 @@
+---
+title: Getting started
+description: Install bkmrk, save a page, find it, and organize your library.
+---
+
+import StoreLinks from "../../components/StoreLinks.astro";
+
+## Install
+
+bkmrk runs in Chrome 120 or later and Firefox 140 or later.
+
+<StoreLinks />
+
+After the install, bkmrk opens its manager in a new tab and shows you how to pin its button to the toolbar. To bring in the bookmarks you already have, click **Import from this browser** or **Choose a file instead**. See [Import and export](/import-export/).
+
+## Save a page
+
+Click the bkmrk button in the toolbar, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (<kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> on a Mac). bkmrk saves the page with its text and opens a popup.
+
+In the popup you can change the title, add tags (press <kbd>Enter</kbd> after each), write a note, and pick collections. Your changes save as you make them. **Undo save** removes the bookmark again.
+
+If you saved the page before, the popup says when. **Update from page** reads its text, icon, thumbnail, and details again.
+
+You can also right-click a link and choose **Save link to bkmrk**, or save every tab in the window with **Save all tabs** in the popup's **More** menu. [Saving pages](/saving/) covers what each one stores.
+
+## Find it
+
+Click **Open bkmrk** in the popup, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (<kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> on a Mac), and type in the search field. bkmrk looks for every word in the title, address, notes, tags, and page text. The last word matches as you type it, so `sourd` finds sourdough.
+
+Filters such as `tag:recipe`, `site:example.com`, and `after:2025-01` narrow the list. <kbd>Ctrl</kbd>+<kbd>Space</kbd> in the search field lists them all, and so does [Search syntax](/search/). **Save search** keeps a search in the sidebar as a [saved search](/saved-searches/).
+
+You can search from the address bar too: type `bk`, a space, and your search.
+
+In the manager, <kbd>?</kbd> lists every [keyboard shortcut](/keyboard-shortcuts/), and <kbd>Ctrl</kbd>+<kbd>K</kbd> opens a palette that runs any action by name.
+
+## Organize
+
+- **Tags** are lowercase words or phrases. Rename or remove them under **All tags** in the sidebar.
+- **Collections** work like folders, except that a bookmark can be in several. A collection can hold other collections. Deleting one keeps its bookmarks and moves the collections inside it up a level.
+- **Notes** are free text, and search reads them.
+- **Star** marks a bookmark. `is:starred` finds the starred ones.
+- **Archive** moves a bookmark out of the other views.
+
+To change many bookmarks at once, tick their checkboxes. <kbd>Shift</kbd>+click ticks a range, and <kbd>Ctrl</kbd>+<kbd>A</kbd> ticks the whole list. The bar at the bottom then acts on all of them as one change you can undo. In **File**, a dash marks a tag or collection that only some of them have. Choose it once to add it to all of them, and again to take it off all of them.
+
+You can also drag bookmarks onto a collection, a tag, **Starred**, or **Archive** in the sidebar. Dropping on a collection adds the bookmark there and leaves it in its other collections. Drag a collection onto another to move it inside.
+
+## The manager's views
+
+The sidebar picks what the list shows:
+
+| View | Lists |
+|---|---|
+| **All** | Everything you haven't archived |
+| **Starred** | Starred bookmarks you haven't archived |
+| **Unfiled** | Bookmarks in no collection |
+| **Archive** | Archived bookmarks |
+| **Removed** | Bookmarks you removed, with **Restore** |
+| **Broken links** | Bookmarks whose pages are gone, while [Check links](/link-health/) is on |
+
+Your saved searches, collections, and tags are in the sidebar too, and so are **Rules**, **History**, and **Settings**.
+
+Click a bookmark to open its pane, where you can edit it and see its [details](/details/) and the start of its text. **Read** shows the whole saved text. **Remove** beside the word count erases that text for good, after asking.
+
+**Open all**, in the **More** menu above the list, opens the listed bookmarks as tabs, at most 100 at once.
+
+In a narrow window, the sidebar folds behind the **Library** button at the top left.
+
+## Undo
+
+After each change, a message offers **Undo** for 10 seconds. <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd>) undoes your last change in that tab, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redoes it.
+
+**History** lists the last 90 days of changes, by you and by your rules. **Undo** on an entry reverts all of it, and **Redo** puts it back. If you edited something after that entry, your later edit stays, and bkmrk tells you what it skipped.
+
+If the history grows past 256 MB, bkmrk drops the oldest rule runs first, then your oldest changes.

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Prototype Keys</title>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Recipe","name":"Proto Pie",
+ "__proto__":{"recipeIngredient":["polluted"],"polluted":true},
+ "constructor":{"prototype":{"polluted":true}},
+ "recipeIngredient":["1 crust","__proto__"],
+ "recipeInstructions":[{"__proto__":{"text":"polluted step"}},{"@type":"HowToStep","text":"Bake it."}]}
+    </script>
+  </head>
+  <body>
+    <div itemscope itemtype="https://schema.org/Product"><span itemprop="__proto__">polluted</span><span itemprop="name">Not read, JSON-LD comes first</span></div>
+    <p>The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page. The page goes on with ordinary words so that it reads as a page.</p>
+  </body>
+</html>
