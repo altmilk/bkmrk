@@ -244,11 +244,11 @@ const WRITTEN_ADDRESS = /https?:(?:\/\/([^\s"'`/\\?#]*))?/gi;
 function readHosts(file: Checker, code: string, network: boolean): { requested: string[]; other: string[] } {
   if (/\bremove["'`]?\]?\s*[:=,}]/.test(code)) file.fail("a gallery rule can't remove bookmarks; take out `remove`");
   if (!network) {
-    if (/\bfetch\b/.test(code)) file.fail('the code names fetch, but rule.json doesn\'t ask for the "network" permission');
+    if (/\bfetch\b/.test(code)) file.fail('the code names fetch, so permissions in rule.json must be ["network"]');
     return { requested: [], other: [] };
   }
   const requests = [...code.matchAll(/\bfetch\b(\(\s*["'`]https:\/\/((?:[a-z0-9-]+\.)+[a-z]{2,})\/)?/g)];
-  if (requests.length === 0) file.fail('rule.json asks for the "network" permission, but the code has no fetch');
+  if (requests.length === 0) file.fail("the code has no fetch, so permissions in rule.json must be []");
   if (requests.some((request) => request[2] === undefined)) file.fail('write every fetch as fetch("https://host.name/...") with the host written out, and don\'t use the word fetch elsewhere, so that the gallery can name the host');
   const requested = new Set(requests.map((request) => request[2] as string));
   const other = new Set<string>();
@@ -312,6 +312,7 @@ export function readGalleryRule(folder: string): GalleryRule {
 }
 
 export function readGallery(dir = GALLERY_DIR): GalleryRule[] {
+  if (!lstatSync(dir).isDirectory()) throw new GalleryError("gallery: it must be a folder, not a link or a file");
   const names = readdirSync(dir).sort();
   if (names.includes("README.md") && !lstatSync(path.join(dir, "README.md")).isFile()) throw new GalleryError("gallery/README.md: it must be a regular file, not a link or a folder");
   return names.filter((name) => name !== "README.md").map((name) => readGalleryRule(path.join(dir, name)));

@@ -4,6 +4,19 @@ Each folder here is one rule. <https://bkmrk.dev/rules/gallery/> shows them besi
 
 A folder's name is the rule's address on the site: lowercase letters, digits, and hyphens. It holds three regular files and nothing else; the build refuses links.
 
+## Offer a rule
+
+Anyone can offer a rule, in one of two ways:
+
+- Open a pull request that adds one folder here, with the three files described below. It changes only its own folder: we don't take one that changes anything else.
+- Without Git, fill in the [Offer a rule form](https://github.com/altmilk/bkmrk/issues/new?template=gallery-rule.yml) on GitHub. Paste the rule's code or the contents of its rule file.
+
+Both are public, so leave out keys, passwords, and private bookmarks.
+
+We read the code, run the rule, and look at what it changes and which sites it contacts. We may ask for changes, and we may say no. Each rule needs our approval before it goes on bkmrk.dev.
+
+A rule you offer is under bkmrk's license, the GNU Affero General Public License, version 3 only ([LICENSE](../LICENSE)). Offer only code you have the right to license that way.
+
 ## `rule.js`
 
 The rule's code, written against the [rule API](../docs/RULE-API.md). Its settings are constants at the top, each under a one-line comment that says what it sets. The site lists them.
@@ -80,8 +93,11 @@ A list of bookmarks, each with the changes the rule must return for it. At least
 
 ## Check a rule
 
+With the versions of Node.js and pnpm in [BUILDING.md](../BUILDING.md):
+
 ```sh
+pnpm install --frozen-lockfile
 pnpm --filter @bkmrk/docs test gallery
 ```
 
-This runs each rule's examples in the sandbox bkmrk runs rules in, runs each a second time to see that nothing more changes, and checks the three files.
+This runs each rule's examples in the sandbox bkmrk runs rules in, runs each a second time to see that nothing more changes, and checks the three files. GitHub runs the same check on a pull request that changes this folder.

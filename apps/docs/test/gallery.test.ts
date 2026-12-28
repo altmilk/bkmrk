@@ -1,12 +1,12 @@
 import { createSandbox, type BookmarkView, type HostFetch, type ProposedChanges, type RunOptions, type Sandbox } from "@bkmrk/rules";
 import { RECIPES } from "@bkmrk/rules/recipes";
 import { readRuleFile } from "@bkmrk/rules/rule-file";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { addressFields, type Example, GALLERY_DIR, type GalleryRule, readGallery, readGalleryRule } from "../scripts/gallery.ts";
-import { downloads, galleryEntries, galleryPages, prose, RECIPE_FACTS, settings } from "../scripts/gallery-pages.ts";
+import { downloads, galleryEntries, galleryPages, OFFER_FORM, prose, RECIPE_FACTS, settings } from "../scripts/gallery-pages.ts";
 
 const rules = readGallery();
 const entries = galleryEntries(rules);
@@ -28,15 +28,18 @@ function stubbed(rule: GalleryRule, example: Example, requested: string[] = []):
   const fetch: HostFetch = async (request) => {
     requested.push(request.url);
     const response = example.responses.get(request.url);
-    if (response === undefined) throw new Error(`no response for ${request.url}`);
+    if (response === undefined) throw new Error(`the example has no response for ${request.url}`);
     return { ...response, statusText: "", url: request.url, redirected: false };
   };
   return { permissions: rule.permissions, fetch };
 }
 
-async function run(code: string, view: BookmarkView, options: RunOptions): Promise<ProposedChanges> {
+async function run(code: string, view: BookmarkView, options: RunOptions, on = "the example's bookmark"): Promise<ProposedChanges> {
   const result = await sandbox.run(code, view, options);
-  if (!result.ok) throw new Error(`The rule failed: ${result.error.kind}: ${result.error.message}`);
+  if (!result.ok) {
+    const { kind, message, line } = result.error;
+    throw new Error(`rule.js failed on ${on}: ${kind} error${line === undefined ? "" : ` on line ${line}`}: ${message}`);
+  }
   return result.changes;
 }
 
@@ -53,6 +56,8 @@ function applied(view: BookmarkView, changes: ProposedChanges): BookmarkView {
   };
 }
 
+const SECOND_RUN = "a second run must return no changes, so the rule has to check what the bookmark already has, such as !bookmark.tags.includes(TAG)";
+
 test.each(examples)("%s: %s, and a second run changes nothing", async (_slug, _name, rule, example) => {
   const view = example.view(Date.now());
   const requested: string[] = [];
@@ -61,27 +66,27 @@ test.each(examples)("%s: %s, and a second run changes nothing", async (_slug, _n
   const missing = requested.filter((address) => !example.responses.has(address));
   expect(missing, "addresses the rule requested that the example has no response for").toEqual([]);
   expect([...example.responses.keys()].filter((address) => !requested.includes(address)), "responses the rule didn't request").toEqual([]);
-  expect(changes).toEqual(example.changes);
-  expect(await run(rule.code, applied(view, changes), options), "the second run").toEqual({});
+  expect(changes, "rule.js returned other changes than the example lists").toEqual(example.changes);
+  expect(await run(rule.code, applied(view, changes), options), SECOND_RUN).toEqual({});
 });
 
 const WORDS = "der the och и de ";
 
 test.each(each(rules))("%s compiles, runs within the default limits, and doesn't remove bookmarks", async (_, rule) => {
-  expect(await sandbox.compile(rule.code)).toEqual({ ok: true });
+  expect(await sandbox.compile(rule.code), "rule.js doesn't compile").toEqual({ ok: true });
   const [first] = rule.examples as [Example, ...Example[]];
   const options = stubbed(rule, first);
   const page = first.view(Date.now());
   const large = { title: "t - ".repeat(500), notes: "note ".repeat(10_000), text: WORDS.repeat(6_000), tags: Array.from({ length: 100 }, (_item, i) => `tag-${i}`), savedAt: 0 };
-  for (const view of [{ ...page, title: "", text: "", type: null, kinds: [], details: null }, { ...page, ...large }]) {
-    expect((await run(rule.code, view, options)).remove).toBeUndefined();
-  }
+  const untitled = await run(rule.code, { ...page, title: "", text: "", type: null, kinds: [], details: null }, options, "a bookmark without a title or text");
+  const long = await run(rule.code, { ...page, ...large }, options, "a bookmark with a long title, notes, and text and 100 tags");
+  for (const changes of [untitled, long]) expect(changes.remove, "a gallery rule can't remove bookmarks").toBeUndefined();
 });
 
 test.each(each(rules))("%s keeps its settings in commented constants above the rule", (_, rule) => {
   const head = rule.code.slice(0, rule.code.indexOf("\nexport default"));
   const constants = [...head.matchAll(/^(?:const|let|var) (\w+)/gm)].map((match) => match[1]);
-  expect(settings(rule.code).map((setting) => setting.name)).toEqual(constants);
+  expect(settings(rule.code).map((setting) => setting.name), "each constant above the rule needs a one-line comment over it; constants that have one").toEqual(constants);
 });
 
 const online = rules.filter((rule) => rule.permissions.length > 0);
@@ -97,7 +102,7 @@ test.each(each(online))("%s changes nothing when its request fails, and says so 
     answer(500, "{}"),
     ...["<html>", "null", "[]", "{}"].map((body) => answer(200, body)),
   ];
-  for (const fetch of failing) expect(await run(rule.code, view, { permissions: ["network"], fetch })).toEqual({});
+  for (const fetch of failing) expect(await run(rule.code, view, { permissions: ["network"], fetch }, "a request that fails, where it must return no changes"), "the rule must return no changes when its request fails").toEqual({});
   expect(await sandbox.run(rule.code, view)).toMatchObject({ ok: false, error: { kind: "permission" } });
 });
 
@@ -113,6 +118,11 @@ test("the gallery has a page for every recipe and rule, with its whole code, and
     expect(page.body).toContain(entries[i]?.code.trimEnd());
     expect(index?.body.split(`](/rules/gallery/${entries[i]?.slug}/)`)).toHaveLength(2);
   });
+});
+
+test("the index and gallery/README.md link the form for offering a rule", () => {
+  expect(existsSync(path.join(GALLERY_DIR, "../.github/ISSUE_TEMPLATE", OFFER_FORM))).toBe(true);
+  for (const text of [galleryPages(entries)[0]?.body, readFileSync(path.join(GALLERY_DIR, "README.md"), "utf8")]) expect(text).toContain(`/issues/new?template=${OFFER_FORM})`);
 });
 
 test("the gallery states the changes each recipe's code makes", () => {
@@ -174,8 +184,8 @@ test.each<[string, Record<string, unknown>, string]>([
   ["a direction control in a description", about({ description: "Tags \u202Esegap" }), "rule.json: description holds a control character"],
   ["a direction control in the code", code(CODE.replace("example.com", "\u2066example.com")), "rule.js: the code holds a control character"],
   ["code that can remove a bookmark", code(CODE.replace("addTags: [", '"remove": true, addTags: [')), "rule.js: a gallery rule can't remove bookmarks"],
-  ["fetch without the permission", code(CODE.replace("return", "fetch(bookmark.address); return")), "rule.js: the code names fetch, but rule.json doesn't ask"],
-  ["the permission without a fetch", about({ permissions: ["network"] }), "rule.js: rule.json asks for the \"network\" permission, but the code has no fetch"],
+  ["fetch without the permission", code(CODE.replace("return", "fetch(bookmark.address); return")), 'rule.js: the code names fetch, so permissions in rule.json must be ["network"]'],
+  ["the permission without a fetch", about({ permissions: ["network"] }), "rule.js: the code has no fetch, so permissions in rule.json must be []"],
   ["a fetch of a variable", network('const address = "https://example.net/tags";', "fetch(address)"), "rule.js: write every fetch as fetch("],
   ["fetch under another name", network("const get = fetch;"), "rule.js: write every fetch as fetch("],
   ["a host that continues after the literal", network("", 'fetch("https://example.net" + bookmark.pathname)'), "rule.js: write every fetch as fetch("],
@@ -227,6 +237,8 @@ test("the gallery holds only real folders of real files", () => {
   mkdirSync(gallery);
   symlinkSync(outside, path.join(gallery, "README.md"));
   refuses("gallery/README.md: it must be a regular file, not a link or a folder");
+  symlinkSync(GALLERY_DIR, gallery);
+  refuses("gallery: it must be a folder, not a link or a file");
 });
 
 test("two rules of the gallery can't have one name", () => {

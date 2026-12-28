@@ -39,6 +39,7 @@ wherever `FIREFOX=` points. [Commands](docs/COMMANDS.md) describes each command.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Rule API](docs/RULE-API.md)
 - [Recipes](docs/RECIPES.md)
+- [Rule gallery](gallery/README.md), and how to offer a rule
 - [Search syntax](docs/SEARCH-SYNTAX.md)
 - [Import formats](docs/IMPORT-FORMATS.md)
 

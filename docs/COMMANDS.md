@@ -21,7 +21,7 @@ ESLint, then `lint:versions`, `lint:public`, and `lint:firefox`
 
 ## `pnpm lint:versions`
 
-Fails unless `mise.toml`, `package.json`, `.forgejo/workflows/ci.yml`, and `BUILDING.md` state the same Node and pnpm versions, and `crate/rust-toolchain.toml`, `scripts/build.ts`, and `crate/Cargo.lock` of `packages/search-engine`, `ci.yml`, and `BUILDING.md` the same Rust and wasm-bindgen versions (`scripts/check-versions.ts`)
+Fails unless `mise.toml`, `package.json`, `.forgejo/workflows/ci.yml`, `.github/workflows/gallery.yml`, and `BUILDING.md` state the same Node and pnpm versions, and `crate/rust-toolchain.toml`, `scripts/build.ts`, and `crate/Cargo.lock` of `packages/search-engine`, `ci.yml`, and `BUILDING.md` the same Rust and wasm-bindgen versions (`scripts/check-versions.ts`)
 
 ## `pnpm lint:public`
 

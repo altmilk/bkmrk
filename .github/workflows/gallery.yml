@@ -1,0 +1,46 @@
+name: gallery
+
+on:
+  pull_request:
+    paths:
+      - "gallery/**"
+
+permissions:
+  contents: read
+
+# `pnpm lint:versions` fails unless NODE_VERSION and PNPM_VERSION match mise.toml.
+env:
+  NODE_VERSION: "24.12.0"
+  PNPM_VERSION: "12.21.0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The check and its packages come from the base branch, and only gallery/
+      # from the pull request, so files changed elsewhere don't affect the result.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+
+      - name: Install pnpm
+        run: npm install --global "pnpm@${PNPM_VERSION}"
+
+      - name: Install what the check needs
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter "@bkmrk/docs..."
+
+      - name: Take gallery/ from the pull request
+        run: |
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          rm -r gallery
+          git restore --source FETCH_HEAD -- gallery
+
+      - name: Check the rules
+        run: pnpm --filter @bkmrk/docs test gallery

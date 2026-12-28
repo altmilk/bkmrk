@@ -2,6 +2,7 @@
 // `packages/rules/src/recipes.ts`, and the rules in `gallery/`.
 import { RECIPES } from "@bkmrk/rules/recipes";
 import type { FileTrigger } from "@bkmrk/rules/rule-file";
+import { BRANCH, REPOSITORY } from "../../site/src/config.ts";
 import { CATEGORIES, type Category, type GalleryRule, readGallery, ruleFile } from "./gallery.ts";
 
 type ChangeField = "addTags" | "removeTags" | "title" | "notes" | "address" | "archived" | "starred" | "addCollections" | "removeCollections";
@@ -175,6 +176,18 @@ An added rule arrives switched off and without network access. Read its code, ch
 
 [Rule files](/rules/files/) covers the files, and [Network access](/rules/network/) what a rule can send.`;
 
+/** The file in `.github/ISSUE_TEMPLATE/` the index links to. */
+export const OFFER_FORM = "gallery-rule.yml";
+
+const HOW_TO_OFFER =
+  REPOSITORY === undefined
+    ? []
+    : [
+        "## Offer a rule",
+        `If you wrote a rule other people could use, you can offer it for this page. Fill in the [Offer a rule form](${REPOSITORY}/issues/new?template=${OFFER_FORM}) on GitHub, or [open a pull request](${REPOSITORY}/blob/${BRANCH}/gallery/README.md#offer-a-rule). Both are public.`,
+        `We read and run each rule before we add it, and we may say no. A rule you offer is under [bkmrk's license](${REPOSITORY}/blob/${BRANCH}/LICENSE), AGPL-3.0-only.`,
+      ];
+
 export function indexPage(entries: Entry[]): string {
   const groups = (Object.keys(CATEGORIES) as Category[]).flatMap((category) => {
     const rules = entries.filter((entry) => entry.category === category);
@@ -182,7 +195,7 @@ export function indexPage(entries: Entry[]): string {
     const rows = rules.map((entry) => `| [${prose(entry.name)}](/rules/gallery/${entry.slug}/) | ${prose(entry.description)}${entry.permissions.length > 0 ? " Needs network access." : ""} |`);
     return [`## ${CATEGORIES[category]}`, ["| Rule | What it does |", "|---|---|", ...rows].join("\n")];
   });
-  return ["Each rule's page shows its settings and code, with a file to download. [Add a rule](#add-a-rule) says how to put one in bkmrk.", ...groups, HOW_TO_ADD].join("\n\n");
+  return ["Each rule's page shows its settings and code, with a file to download. [Add a rule](#add-a-rule) says how to put one in bkmrk.", ...groups, HOW_TO_ADD, ...HOW_TO_OFFER].join("\n\n");
 }
 
 export interface GalleryPage {

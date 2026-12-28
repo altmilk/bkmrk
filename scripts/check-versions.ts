@@ -17,6 +17,7 @@ const sources: Record<string, Partial<Record<Tool, RegExp>>> = {
     rust: new RegExp(`RUST_VERSION: "${v}"`, "g"),
     "wasm-bindgen": new RegExp(`WASM_BINDGEN_VERSION: "${v}"`, "g"),
   },
+  ".github/workflows/gallery.yml": { node: new RegExp(`NODE_VERSION: "${v}"`, "g"), pnpm: new RegExp(`PNPM_VERSION: "${v}"`, "g") },
   "BUILDING.md": {
     node: new RegExp(`Node\\.js ${v}`, "g"),
     pnpm: new RegExp(`pnpm[ @]${v}`, "g"),
