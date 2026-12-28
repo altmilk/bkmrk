@@ -77,5 +77,5 @@ If your rule throws, runs too long, or returns something bkmrk can't apply, the 
 
 - **Rule API**, in the editor's **More** menu, shows the reference beside your code. So does <kbd>Ctrl</kbd>+<kbd>Space</kbd> in the code.
 - **Write with AI**, in the same menu, copies a prompt for the assistant you use. It holds the rule API and the field names and value types of a few of your bookmarks, not their contents.
-- [Recipes](/rules/recipes/) are rules to learn from.
+- [Recipes](/rules/recipes/) are rules to learn from, and the [gallery](/rules/gallery/) has more to download or copy.
 - [Network access](/rules/network/) covers `fetch`.

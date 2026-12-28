@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Tags a video",
+    "bookmark": {
+      "address": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+      "details": {
+        "type": "video",
+        "channel": "Lantern Workshop",
+        "duration": 754
+      }
+    },
+    "changes": {
+      "addTags": [
+        "5-to-20-min"
+      ]
+    }
+  },
+  {
+    "name": "Tags a movie",
+    "bookmark": {
+      "address": "https://example.com/film",
+      "details": {
+        "type": "movie",
+        "kind": "movie",
+        "runtime": 117
+      }
+    },
+    "changes": {
+      "addTags": [
+        "over-1-hour"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a video whose page gives no length",
+    "bookmark": {
+      "address": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+      "details": {
+        "type": "video",
+        "channel": "Lantern Workshop"
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a video that has a length tag",
+    "bookmark": {
+      "address": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+      "tags": [
+        "under-5-min"
+      ],
+      "details": {
+        "type": "video",
+        "duration": 754
+      }
+    },
+    "changes": {}
+  }
+]

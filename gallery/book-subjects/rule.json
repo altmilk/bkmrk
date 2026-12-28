@@ -1,0 +1,12 @@
+{
+  "name": "Tag books by subject",
+  "description": "Looks up a book's ISBN on Open Library and tags its genre or subject, such as “mystery” or “history”.",
+  "notes": "The rule sends only the ISBN, which comes from the page's details. Open Library's subjects are uneven, so the rule uses only the ones listed in `FICTION` and `NONFICTION`, and many books get no tag. A book that already has one of these tags stays as it is.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [
+    "network"
+  ],
+  "category": "lookup"
+}

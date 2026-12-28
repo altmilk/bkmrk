@@ -1,0 +1,10 @@
+{
+  "name": "Mobile and AMP addresses to normal ones",
+  "description": "Changes the address of a mobile or AMP page, such as en.m.wikipedia.org, to the normal page's.",
+  "notes": "Only a run you start can move a bookmark to another host name, so use Test and Apply, or Run rule. On save or on a schedule, bkmrk skips these changes. The rule knows Wikipedia and its sister sites, Google's AMP pages, and the sites in `HOSTS`. A page behind Google's AMP viewer can still be the site's own AMP version. When you already saved the normal address, bkmrk leaves this bookmark as it is.",
+  "trigger": {
+    "type": "manual"
+  },
+  "permissions": [],
+  "category": "tidy"
+}

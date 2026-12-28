@@ -1,0 +1,10 @@
+{
+  "name": "Tag by language",
+  "description": "Tags a page with the language its text is written in, such as “german” or “japanese”.",
+  "notes": "The rule reads the page text bkmrk saved and counts common words and letters. It knows 13 languages. A page with little text, with two languages mixed, or in a language it doesn't know gets no tag, except that it takes Asturian for Spanish. English pages get none either, unless you add English to `TAGS`.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [],
+  "category": "tag"
+}

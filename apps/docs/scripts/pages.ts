@@ -81,3 +81,10 @@ export const GENERATED: Generated[] = [
 export function slug(page: Generated): string {
   return page.file.replace(/\.md$/, "");
 }
+
+/** Whether `sync.ts` writes the page `file` of `src/content/docs/`: one of `GENERATED`, or a page of the rule gallery. */
+export function isGenerated(file: string): boolean {
+  return file === "rules/gallery.md" || file.startsWith("rules/gallery/") || GENERATED.some((page) => page.file === file);
+}
+
+export const DOCS_TITLE = "bkmrk docs";

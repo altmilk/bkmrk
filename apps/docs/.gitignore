@@ -1,4 +1,4 @@
-# Written by scripts/sync.ts from the repository's Markdown (scripts/pages.ts).
+# Written by scripts/sync.ts from the repository's Markdown (scripts/pages.ts) and the gallery's rules (scripts/gallery-pages.ts).
 /src/content/docs/search.md
 /src/content/docs/saved-searches.md
 /src/content/docs/rules/reference.md
@@ -7,3 +7,6 @@
 /src/content/docs/rules/recipes.md
 /src/content/docs/rules/examples.md
 /src/content/docs/building.md
+/src/content/docs/rules/gallery.md
+/src/content/docs/rules/gallery/
+/public/rules/

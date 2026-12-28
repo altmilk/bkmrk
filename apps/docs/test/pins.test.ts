@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "vitest";
+import { galleryEntries, galleryPages } from "../scripts/gallery-pages.ts";
 import { CONTENT_DIR, describePin, handWrittenPages, pinHash, readPins } from "../scripts/pins.ts";
 import { REPO_ROOT } from "../scripts/sources.ts";
 
@@ -27,8 +28,13 @@ const INTERFACE = [
 /** Bold text on the hand-written pages that names no label of bkmrk's interface: emphasis, and the browser's own labels. */
 const NOT_LABELS = new Set(["Manage Extension Shortcuts", "Permissions and data", "Without it", "With it", "Addresses.", "Repeats.", "Bookmarks you already have.", "Folders", "Tags", "Saved time.", "Rules and saved searches", "Undo.", "Collections", "Notes", "Archive", "tags"]);
 
-test.each(handWrittenPages())("every label %s names in bold is in the interface", (page) => {
-  const text = readFileSync(path.join(CONTENT_DIR, page), "utf8").replace(/^ *```[\s\S]*?^ *```/gm, "");
+const LABELED: [string, string][] = [
+  ...handWrittenPages().map((page): [string, string] => [page, readFileSync(path.join(CONTENT_DIR, page), "utf8")]),
+  ...galleryPages(galleryEntries()).map((page): [string, string] => [page.file, page.body]),
+];
+
+test.each(LABELED)("every label %s names in bold is in the interface", (_, source) => {
+  const text = source.replace(/^ *```[\s\S]*?^ *```/gm, "");
   const missing = [...text.matchAll(/\*\*([^*]+)\*\*/g)]
     .map((match) => match[1] as string)
     .filter((label) => !NOT_LABELS.has(label))

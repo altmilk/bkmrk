@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Changes a mobile Wikipedia address",
+    "bookmark": {
+      "address": "https://en.m.wikipedia.org/wiki/Bookmark#History"
+    },
+    "changes": {
+      "address": "https://en.wikipedia.org/wiki/Bookmark#History"
+    }
+  },
+  {
+    "name": "Changes a mobile address on a site it lists",
+    "bookmark": {
+      "address": "https://m.youtube.com/watch?v=aaaaaaaaaaa&t=30"
+    },
+    "changes": {
+      "address": "https://www.youtube.com/watch?v=aaaaaaaaaaa&t=30"
+    }
+  },
+  {
+    "name": "Finds the page behind Google's AMP viewer",
+    "bookmark": {
+      "address": "https://www.google.com/amp/s/www.example.com/news/story.html"
+    },
+    "changes": {
+      "address": "https://www.example.com/news/story.html"
+    }
+  },
+  {
+    "name": "Finds the page behind Google's AMP cache",
+    "bookmark": {
+      "address": "https://www-example-com.cdn.ampproject.org/c/s/www.example.com/news/story.html?usqp=mq331AQ"
+    },
+    "changes": {
+      "address": "https://www.example.com/news/story.html"
+    }
+  },
+  {
+    "name": "Leaves a mobile site it doesn't know",
+    "bookmark": {
+      "address": "https://m.example.com/news/7"
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a normal address",
+    "bookmark": {
+      "address": "https://en.wikipedia.org/wiki/Bookmark"
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves an AMP address with a query written into the path",
+    "bookmark": {
+      "address": "https://www.google.com/amp/s/www.example.com/news/story/%3famp=1"
+    },
+    "changes": {}
+  }
+]

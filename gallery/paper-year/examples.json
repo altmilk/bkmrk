@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Uses the date in the page's details",
+    "bookmark": {
+      "address": "https://example.org/articles/7",
+      "details": {
+        "type": "paper",
+        "title": "Lantern fish at depth",
+        "authors": [
+          "Ana Ferro"
+        ],
+        "date": "2021-03"
+      }
+    },
+    "changes": {
+      "addTags": [
+        "2021"
+      ]
+    }
+  },
+  {
+    "name": "Uses an arXiv id",
+    "bookmark": {
+      "address": "https://arxiv.org/pdf/1706.03762v7"
+    },
+    "changes": {
+      "addTags": [
+        "2017"
+      ]
+    }
+  },
+  {
+    "name": "Reads arXiv's older ids",
+    "bookmark": {
+      "address": "https://arxiv.org/abs/hep-th/9711200"
+    },
+    "changes": {
+      "addTags": [
+        "1997"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a paper that has a year",
+    "bookmark": {
+      "address": "https://arxiv.org/abs/1706.03762",
+      "tags": [
+        "2018"
+      ]
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a page that isn't a paper",
+    "bookmark": {
+      "address": "https://example.com/2021/03/notes"
+    },
+    "changes": {}
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "Tag PDFs",
+  "description": "Tags PDF files “pdf”, going by their addresses.",
+  "notes": "A PDF at an address that doesn't say so gets no tag. Add its site to `PDF_PATHS` if its PDF addresses start with the same path.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [],
+  "category": "tag"
+}

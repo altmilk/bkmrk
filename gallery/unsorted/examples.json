@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Tags an old bookmark without tags or collections",
+    "bookmark": {
+      "address": "https://example.com/a",
+      "savedDaysAgo": 20
+    },
+    "changes": {
+      "addTags": [
+        "unsorted"
+      ]
+    }
+  },
+  {
+    "name": "Takes the tag off once the bookmark is in a collection",
+    "bookmark": {
+      "address": "https://example.com/b",
+      "savedDaysAgo": 40,
+      "tags": [
+        "unsorted"
+      ],
+      "collections": [
+        [
+          "Reading"
+        ]
+      ]
+    },
+    "changes": {
+      "removeTags": [
+        "unsorted"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a bookmark saved this week",
+    "bookmark": {
+      "address": "https://example.com/c",
+      "savedDaysAgo": 3
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a bookmark with a tag of yours",
+    "bookmark": {
+      "address": "https://example.com/d",
+      "savedDaysAgo": 20,
+      "tags": [
+        "garden"
+      ]
+    },
+    "changes": {}
+  },
+  {
+    "name": "Takes the tag off a sorted bookmark, whoever added it",
+    "bookmark": {
+      "address": "https://example.com/e",
+      "savedDaysAgo": 1,
+      "tags": [
+        "garden",
+        "unsorted"
+      ]
+    },
+    "changes": {
+      "removeTags": [
+        "unsorted"
+      ]
+    }
+  }
+]

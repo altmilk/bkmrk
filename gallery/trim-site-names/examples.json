@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Takes off a name that matches the address",
+    "bookmark": {
+      "address": "https://en.wikipedia.org/wiki/Dune_(novel)",
+      "title": "Dune (novel) - Wikipedia"
+    },
+    "changes": {
+      "title": "Dune (novel)"
+    }
+  },
+  {
+    "name": "Reads a name written as several words",
+    "bookmark": {
+      "address": "https://stackoverflow.com/questions/231767",
+      "title": "python - What does the \"yield\" keyword do? - Stack Overflow"
+    },
+    "changes": {
+      "title": "python - What does the \"yield\" keyword do?"
+    }
+  },
+  {
+    "name": "Uses the publisher in the page's details",
+    "bookmark": {
+      "address": "https://www.ft.com/content/abc",
+      "title": "Rates hold steady | Financial Times",
+      "details": {
+        "type": "article",
+        "publisher": "Financial Times"
+      }
+    },
+    "changes": {
+      "title": "Rates hold steady"
+    }
+  },
+  {
+    "name": "Uses the names you list",
+    "bookmark": {
+      "address": "https://developer.mozilla.org/en-US/docs/Web/API/URL",
+      "title": "URL - Web APIs | MDN"
+    },
+    "changes": {
+      "title": "URL - Web APIs"
+    }
+  },
+  {
+    "name": "Leaves a last part that isn't the site's name",
+    "bookmark": {
+      "address": "https://example.com/news/42",
+      "title": "Bread at home - a beginner's guide"
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a title that says nothing without the site's name",
+    "bookmark": {
+      "address": "https://acme.example.com/home",
+      "title": "Home | Acme"
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a site's front page",
+    "bookmark": {
+      "address": "https://svelte.dev/",
+      "title": "Web development for the rest of us • Svelte"
+    },
+    "changes": {}
+  }
+]

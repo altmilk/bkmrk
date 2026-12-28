@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Tags a novel's genre",
+    "bookmark": {
+      "address": "https://example.com/books/1",
+      "details": {
+        "type": "book",
+        "isbn": "9780441172719"
+      }
+    },
+    "responses": {
+      "https://openlibrary.org/search.json?fields=subject&limit=1&isbn=9780441172719": {
+        "body": {
+          "docs": [
+            {
+              "subject": [
+                "Fiction",
+                "Fiction, science fiction, general",
+                "Ecology",
+                "Fantasy fiction"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "changes": {
+      "addTags": [
+        "science-fiction"
+      ]
+    }
+  },
+  {
+    "name": "Tags a book that isn't fiction",
+    "bookmark": {
+      "address": "https://example.com/books/2",
+      "details": {
+        "type": "book",
+        "isbn": "9780262033848"
+      }
+    },
+    "responses": {
+      "https://openlibrary.org/search.json?fields=subject&limit=1&isbn=9780262033848": {
+        "body": {
+          "docs": [
+            {
+              "subject": [
+                "Algorithms",
+                "Computer programming",
+                "Tools"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "changes": {
+      "addTags": [
+        "programming"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a book Open Library doesn't have",
+    "bookmark": {
+      "address": "https://example.com/books/3",
+      "details": {
+        "type": "book",
+        "isbn": "9780306406157"
+      }
+    },
+    "responses": {
+      "https://openlibrary.org/search.json?fields=subject&limit=1&isbn=9780306406157": {
+        "body": {
+          "docs": []
+        }
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a book that has a subject tag, and sends nothing",
+    "bookmark": {
+      "address": "https://example.com/books/1",
+      "tags": [
+        "fantasy"
+      ],
+      "details": {
+        "type": "book",
+        "isbn": "9780441172719"
+      }
+    },
+    "changes": {}
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "Tag videos by length",
+  "description": "Tags videos and movies by how long they are, from “under-5-min” to “over-1-hour”.",
+  "notes": "The length comes from the page's details, which bkmrk reads when you save the page from its tab or click Update from page. A live stream gets no tag.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [],
+  "category": "tag"
+}

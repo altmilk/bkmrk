@@ -1,0 +1,10 @@
+{
+  "name": "Tag quick recipes",
+  "description": "Tags recipes that take 30 minutes or less “quick”.",
+  "notes": "The times come from the page's details, which bkmrk reads when you save the page from its tab or click Update from page. A recipe whose page gives no total time counts only when it gives both the preparation and the cooking time. One whose page gives the total in words, such as “overnight”, gets no tag.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [],
+  "category": "tag"
+}

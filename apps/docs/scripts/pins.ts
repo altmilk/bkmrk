@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { GENERATED } from "./pages.ts";
+import { isGenerated } from "./pages.ts";
 import { REPO_ROOT } from "./sources.ts";
 
 export interface Pin {
@@ -25,10 +25,9 @@ export function readPins(): Record<string, Pin[]> {
 }
 
 export function handWrittenPages(): string[] {
-  const generated = new Set(GENERATED.map((page) => page.file));
   return readdirSync(CONTENT_DIR, { recursive: true, encoding: "utf8" })
     .map((file) => file.split(path.sep).join("/"))
-    .filter((file) => /\.mdx?$/.test(file) && !generated.has(file))
+    .filter((file) => /\.mdx?$/.test(file) && !isGenerated(file))
     .sort();
 }
 

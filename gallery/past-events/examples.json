@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Archives an event that's over",
+    "bookmark": {
+      "address": "https://example.com/concert",
+      "details": {
+        "type": "event",
+        "start": "2024-05-04T19:30-05:00",
+        "end": "2024-05-04T22:00-05:00"
+      }
+    },
+    "changes": {
+      "archived": true,
+      "addTags": [
+        "past-event"
+      ]
+    }
+  },
+  {
+    "name": "Leaves an event that's still to come",
+    "bookmark": {
+      "address": "https://example.com/eclipse",
+      "details": {
+        "type": "event",
+        "start": "2090-09-23"
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves an event you took out of the archive",
+    "bookmark": {
+      "address": "https://example.com/concert",
+      "tags": [
+        "past-event"
+      ],
+      "details": {
+        "type": "event",
+        "start": "2024-05-04"
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a postponed event",
+    "bookmark": {
+      "address": "https://example.com/fair",
+      "details": {
+        "type": "event",
+        "start": "2024-06-01",
+        "status": "postponed"
+      }
+    },
+    "changes": {}
+  }
+]

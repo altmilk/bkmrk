@@ -35,6 +35,7 @@ Chrome and Firefox.
 | `packages/ui` | Manager interface, Svelte 5 |
 | `apps/extension` | The WXT extension, its end-to-end tests, and benchmarks |
 | `apps/site`, `apps/docs` | bkmrk.app and bkmrk.dev, static Astro sites |
+| `gallery` | The rules bkmrk.dev's gallery adds to the recipes, one folder each (`gallery/README.md`) |
 | `infra` | The domains and the sites in Cloudflare, set up with Alchemy; its own npm package |
 
 ## Conventions

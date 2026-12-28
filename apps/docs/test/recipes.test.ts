@@ -2,7 +2,7 @@ import { createSandbox, type BookmarkView, type ProposedChanges, type Sandbox } 
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeAll, expect, test } from "vitest";
-import { GENERATED } from "../scripts/pages.ts";
+import { isGenerated } from "../scripts/pages.ts";
 import { RECIPES } from "@bkmrk/rules/recipes";
 import { builtInRecipesPage, examplesPage, limitsPage, readDoc, recipes, referencePage, ruleApi, triggersPage } from "../scripts/sources.ts";
 import { BASE, exampleFetch, exampleView, RECIPE_EXAMPLES } from "../src/recipes.ts";
@@ -30,12 +30,11 @@ test.each(recipes().map((recipe) => [recipe.heading, recipe.code] as const))("th
 });
 
 const contentDir = path.resolve(import.meta.dirname, "../src/content/docs");
-const generated = new Set(GENERATED.map((page) => page.file));
 
 function handWrittenBlocks(): Map<string, string> {
   const blocks = new Map<string, string>();
   for (const file of readdirSync(contentDir, { recursive: true, encoding: "utf8" }).sort()) {
-    if (!/\.mdx?$/.test(file) || generated.has(file)) continue;
+    if (!/\.mdx?$/.test(file) || isGenerated(file)) continue;
     const text = readFileSync(path.join(contentDir, file), "utf8");
     const found = [...text.matchAll(/^( *)```js\n([\s\S]*?)^\1```/gm)];
     found.forEach((match, index) => {

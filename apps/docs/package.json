@@ -5,10 +5,10 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync.ts",
-    "dev": "node scripts/sync.ts && astro dev",
-    "build": "node scripts/sync.ts && astro build",
-    "check": "node scripts/sync.ts && astro check",
+    "sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/sync.ts",
+    "dev": "pnpm sync && astro dev",
+    "build": "pnpm sync && astro build",
+    "check": "pnpm sync && astro check",
     "preview": "astro preview",
     "pin": "node scripts/pin.ts",
     "test": "vitest run --config vitest.config.ts"

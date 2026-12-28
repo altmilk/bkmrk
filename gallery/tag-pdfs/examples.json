@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Tags an address that ends in .pdf",
+    "bookmark": {
+      "address": "https://example.com/files/Report%202024.PDF?download=1"
+    },
+    "changes": {
+      "addTags": [
+        "pdf"
+      ]
+    }
+  },
+  {
+    "name": "Tags arXiv's PDF addresses, which have no ending",
+    "bookmark": {
+      "address": "https://arxiv.org/pdf/1706.03762"
+    },
+    "changes": {
+      "addTags": [
+        "pdf"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a paper's own page",
+    "bookmark": {
+      "address": "https://arxiv.org/abs/1706.03762"
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a wiki's page about a file",
+    "bookmark": {
+      "address": "https://commons.wikimedia.org/wiki/File:Example.pdf"
+    },
+    "changes": {}
+  }
+]

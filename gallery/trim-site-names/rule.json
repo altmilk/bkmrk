@@ -1,0 +1,10 @@
+{
+  "name": "Trim site names from titles",
+  "description": "Takes the site's name off the end of a title, so “Dune - Wikipedia” becomes “Dune”.",
+  "notes": "The rule takes off the last part of a title only when it matches the site's address, the publisher in the page's details, or a name in `SITE_NAMES`. It leaves a site's front page alone. It can't tell a title you typed from the page's own, so a title you wrote that ends in the site's name loses it too when you run the rule yourself.",
+  "trigger": {
+    "type": "save"
+  },
+  "permissions": [],
+  "category": "tidy"
+}

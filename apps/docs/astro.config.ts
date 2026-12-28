@@ -1,7 +1,7 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import { BRANCH, DOCS_URL, REPOSITORY, SITE_URL } from "../site/src/config.ts";
-import { GENERATED, slug } from "./scripts/pages.ts";
+import { DOCS_TITLE, GENERATED, slug } from "./scripts/pages.ts";
 
 const generated = (file: string): string => {
   const page = GENERATED.find((candidate) => candidate.file === file);
@@ -15,7 +15,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     starlight({
-      title: "bkmrk docs",
+      title: DOCS_TITLE,
       description: "Documentation for bkmrk, the local-first bookmark manager with rules you write.",
       logo: { src: "./src/assets/icon.svg", alt: "bkmrk" },
       favicon: "/favicon.svg",
@@ -50,6 +50,7 @@ export default defineConfig({
             { slug: "rules/safeguards" },
             { slug: "rules/files" },
             { slug: generated("rules/limits.md") },
+            { slug: "rules/gallery" },
             { slug: generated("rules/recipes.md") },
             { slug: generated("rules/examples.md") },
           ],

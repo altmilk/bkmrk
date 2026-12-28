@@ -17,7 +17,7 @@ left `undefined` hides what depends on it.
 | `FIREFOX_ADD_ONS` | The Firefox Add-ons listing's address | The Add to Firefox buttons |
 | `REPOSITORY` | The public repository's web address, `https://github.com/altmilk/bkmrk` | Source links and the docs' Edit this page links |
 | `LICENSE` | The license's name (`AGPL-3.0`) | The footer's license line |
-| `SYNC_ISSUE` | The public issue that tracks sync | A link after the landing page's line about sync |
+| `SYNC_ISSUE` | The public issue that tracks sync | The link after the landing page's line about sync |
 | `BRANCH` | The repository's default branch (`main`) | The branch that source and edit links open |
 
 Rebuild and deploy both sites after changing a value.

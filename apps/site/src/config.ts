@@ -13,7 +13,6 @@ export { DOCS_URL, REPOSITORY } from "../../../packages/ui/src/sites.ts";
 
 export { LICENSE } from "../../../packages/ui/src/sites.ts";
 
-// TODO: set to the public issue that tracks sync, once the repository exists.
-export const SYNC_ISSUE: string | undefined = undefined;
+export const SYNC_ISSUE = "https://github.com/altmilk/bkmrk/issues/1";
 
 export const BRANCH = "main";

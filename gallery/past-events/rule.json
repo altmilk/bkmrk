@@ -1,0 +1,14 @@
+{
+  "name": "Archive past events",
+  "description": "Archives events 3 days after they end, and tags them “past-event”.",
+  "notes": "The dates come from the page's details, which bkmrk reads when you save the page from its tab or click Update from page. When a page says its event is postponed or rescheduled, the rule leaves it alone. If you take an event out of the archive, keep its tag, and the rule won't archive it again.",
+  "trigger": {
+    "type": "schedule",
+    "everyMinutes": 1440,
+    "view": {
+      "type": "all"
+    }
+  },
+  "permissions": [],
+  "category": "upkeep"
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Tags a page in German",
+    "bookmark": {
+      "address": "https://example.com/leuchtturm",
+      "text": "Der Leuchtturm steht seit mehr als hundert Jahren auf der kleinen Insel vor der Küste. Er wurde von einem Architekten aus der Stadt gebaut, der auch die alte Brücke über den Fluss entworfen hat. Heute ist das Gebäude ein Museum, und die Besucher können auf einer steilen Treppe bis zu der Laterne steigen. Von dort sieht man den Hafen und die Boote, die am Abend mit dem Wind zurück zu den Häusern der Fischer fahren."
+    },
+    "changes": {
+      "addTags": [
+        "german"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a page in English",
+    "bookmark": {
+      "address": "https://example.com/lighthouse",
+      "text": "The lighthouse has stood on the small island off the coast for more than a hundred years. It was built by an architect from the city, who also designed the old bridge over the river. Today the building is a museum, and visitors can climb a steep staircase to the lantern. From there you can see the harbor and the boats that come back with the wind to the houses of the fishermen in the evening."
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a page in Danish, which it doesn't take for Swedish",
+    "bookmark": {
+      "address": "https://example.com/fyret",
+      "text": "Fyret har stået på den lille ø ud for kysten i mere end hundrede år. Det blev bygget af en arkitekt fra byen, som også tegnede den gamle bro over floden. I dag er bygningen et museum, og de besøgende kan gå op ad en stejl trappe til lanternen. Derfra kan man se havnen og bådene, der om aftenen kommer tilbage med vinden til fiskernes huse, og som ligger ved kajen, til det bliver lyst igen."
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a page with too little text",
+    "bookmark": {
+      "address": "https://example.com/kurz",
+      "text": "Der Leuchtturm ist heute geschlossen."
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a page you gave a language",
+    "bookmark": {
+      "address": "https://example.com/leuchtturm",
+      "tags": [
+        "dutch"
+      ],
+      "text": "Der Leuchtturm steht seit mehr als hundert Jahren auf der kleinen Insel vor der Küste. Er wurde von einem Architekten aus der Stadt gebaut, der auch die alte Brücke über den Fluss entworfen hat. Heute ist das Gebäude ein Museum, und die Besucher können auf einer steilen Treppe bis zu der Laterne steigen. Von dort sieht man den Hafen und die Boote, die am Abend mit dem Wind zurück zu den Häusern der Fischer fahren."
+    },
+    "changes": {}
+  }
+]

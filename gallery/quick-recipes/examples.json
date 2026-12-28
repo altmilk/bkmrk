@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Tags a recipe with a short total time",
+    "bookmark": {
+      "address": "https://example.com/tomato-soup",
+      "details": {
+        "type": "recipe",
+        "name": "Tomato soup",
+        "total": {
+          "minutes": 25
+        }
+      }
+    },
+    "changes": {
+      "addTags": [
+        "quick"
+      ]
+    }
+  },
+  {
+    "name": "Adds up preparation and cooking when there's no total",
+    "bookmark": {
+      "address": "https://example.com/omelet",
+      "details": {
+        "type": "recipe",
+        "name": "Omelet",
+        "prep": {
+          "minutes": 5
+        },
+        "cook": {
+          "minutes": 10
+        }
+      }
+    },
+    "changes": {
+      "addTags": [
+        "quick"
+      ]
+    }
+  },
+  {
+    "name": "Leaves a recipe that takes longer",
+    "bookmark": {
+      "address": "https://example.com/stew",
+      "details": {
+        "type": "recipe",
+        "name": "Stew",
+        "prep": {
+          "minutes": 20
+        },
+        "total": {
+          "minutes": 180
+        }
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a recipe that gives only one part of its time",
+    "bookmark": {
+      "address": "https://example.com/bread",
+      "details": {
+        "type": "recipe",
+        "name": "Bread",
+        "prep": {
+          "minutes": 15
+        }
+      }
+    },
+    "changes": {}
+  },
+  {
+    "name": "Leaves a recipe whose total is in words",
+    "bookmark": {
+      "address": "https://example.com/overnight-oats",
+      "details": {
+        "type": "recipe",
+        "name": "Overnight oats",
+        "prep": {
+          "minutes": 5
+        },
+        "cook": {
+          "minutes": 5
+        },
+        "total": {
+          "text": "Overnight, plus 10 minutes"
+        }
+      }
+    },
+    "changes": {}
+  }
+]
