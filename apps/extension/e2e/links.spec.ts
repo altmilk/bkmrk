@@ -1,6 +1,6 @@
 import type { Page, Worker } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
-import { linkHost } from "./hosts.ts";
+import { linkHost, STORE_HOST } from "./hosts.ts";
 import { seedLibrary, type WithStore } from "./library.ts";
 import { linkServer, type LinkServer } from "./link-server.ts";
 import { recipeCode, send } from "./rule-runs.ts";
@@ -36,6 +36,7 @@ const CASES: { label: string; path: string; title: string; first: { status: stri
   { label: "wall", path: "/page", title: "Walled page", first: { status: "unknown", type: "blocked" }, second: "unknown" },
   { label: "tls", path: "/", title: "TLS error page", first: { status: "unknown", type: "unreachable" }, second: "unknown" },
   { label: "refused", path: "/", title: "Refused page", first: { status: "unknown", type: "unreachable" }, second: "unknown" },
+  { label: "barred", path: "/detail/a/b", title: "Web store page", first: { status: "unknown", type: "unreachable" }, second: "unknown" },
   { label: "slash", path: "/docs", title: "Slash page", first: { status: "ok", type: "ok" }, second: "ok" },
   { label: "www", path: "/", title: "WWW page", first: { status: "ok", type: "ok" }, second: "ok" },
 ];
@@ -53,6 +54,7 @@ const FOLLOWED: { label: string; path: string; title: string; first: { status: s
 ];
 
 function caseAddress(server: LinkServer, label: string, path: string): string {
+  if (label === "barred") return `https://${STORE_HOST}${path}`;
   if (label === "tls") return `https://${linkHost("tls")}:${server.port}${path}`;
   if (label === "refused") return `http://${linkHost("refused")}:${server.closedPort}${path}`;
   return server.url(label, path);
@@ -179,6 +181,7 @@ test.describe("link checks", () => {
       expect(outcome("busy")).toEqual({ type: "blocked", status: 429 });
       expect(outcome("down")).toEqual({ type: "error", status: 503 });
       expect(outcome("wall")).toEqual({ type: "blocked", status: 403 });
+      expect(outcome("barred")).toEqual({ type: "unreachable", barred: true });
       expect(outcome("slash")).toEqual({ type: "ok", variant: server.url("slash", "/docs/") });
       expect(outcome("www")).toEqual({ type: "ok", variant: `http://www.${linkHost("www")}:${server.port}/` });
       await expect(manager.getByText("7 links redirect elsewhere. bkmrk doesn't follow redirects, so it can't tell whether those pages still exist.")).toBeVisible();

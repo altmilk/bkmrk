@@ -41,6 +41,12 @@ const test = base.extend<object, { servers: Map<string, Served> }>({
   ],
 });
 
+for (const site of SITES) {
+  test(`${site.name} tells Cloudflare to add nothing to its pages`, () => {
+    expect(readFileSync(path.join(site.dist, "_headers"), "utf8")).toMatch(/^\/\*\n {2}Cache-Control: .*\bno-transform\n$/m);
+  });
+}
+
 function foreignRequests(page: Page, origin: string): string[] {
   const foreign: string[] = [];
   page.on("request", (request) => {
@@ -180,6 +186,8 @@ test("every link to either site reaches a page, and every fragment an element", 
         const where = `${site.name}${reference.page} → ${reference.url.href}`;
         if (target === undefined) {
           if (reference.loads) foreignLoads.push(where);
+          // Markdown turns text that starts with "www." into an http link.
+          if (reference.url.protocol !== "https:") problems.push(`${where}: not an https link`);
           continue;
         }
         const resolved = await resolveFile(target.dist, reference.url.pathname);

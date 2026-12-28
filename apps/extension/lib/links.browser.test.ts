@@ -146,6 +146,7 @@ describe("offlineChunk", () => {
     expect(offlineChunk(Array.from({ length: 12 }, (_, i) => result(hosts[i % 3] as string, "gone")))).toBe(false);
     expect(offlineChunk(Array.from({ length: 12 }, (_, i) => result(hosts[i % 3] as string, "unreachable", true)))).toBe(false);
     expect(offlineChunk(Array.from({ length: 12 }, (_, i) => result(hosts[i % 3] as string, i < 4 ? "unreachable" : "ok", i < 4)))).toBe(false);
+    expect(offlineChunk(Array.from({ length: 12 }, (_, i) => ({ planned: { site: hosts[i % 3] as string, retry: false }, raw: { type: "unreachable", barred: true } })))).toBe(false);
   });
 });
 

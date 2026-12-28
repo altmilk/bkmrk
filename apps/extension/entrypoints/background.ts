@@ -85,7 +85,9 @@ function maintain(): void {
   savedMark.all();
 }
 const rules = import.meta.env.FIREFOX ? new FrameRunner() : (offscreen as OffscreenRunner);
-const jobs = new RuleJobs();
+const keepAlive = () => void browser.runtime.getPlatformInfo().catch(() => {});
+
+const jobs = new RuleJobs(keepAlive);
 
 const triggers = new Triggers({
   store,
@@ -131,7 +133,7 @@ const links = new LinkChecks({
   },
   nextAlarm: async () => (await browser.alarms.get(LINK_ALARM))?.scheduledTime,
   changed: announceLinks,
-  keepAlive: () => void browser.runtime.getPlatformInfo().catch(() => {}),
+  keepAlive,
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now: () => Date.now(),
   random: () => Math.random(),

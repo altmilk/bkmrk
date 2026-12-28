@@ -96,5 +96,6 @@ What the checks found stays on this device. It isn't in History, exports, backup
 - Your network can make a working page look broken. On a network that filters sites, a blocked site can count as gone, moved, or not answering. Turn **Check links** off there, or don't act on what it finds.
 - Some dead pages go unnoticed. bkmrk recognizes not-found and parked pages from English titles and known parking services. It never counts a site as broken when even its home page shows the not-found page.
 - Some sites block automated visits, so bkmrk can't check their pages.
+- Chrome doesn't let extensions reach the Chrome Web Store. Firefox doesn't let them reach Firefox Add-ons, Mozilla Support, or Firefox account pages. Bookmarks there say "Your browser may not let bkmrk check this site" when a check gets no answer, and that never counts as broken.
 - "No longer answers" has many causes: a missing domain, a refused connection, and a certificate error all look the same.
-- In Firefox, an `http:` address never counts as broken. Firefox checks it over `https:`, so a failure says only "No answer over https".
+- In Firefox, an `http:` address never counts as broken. Firefox checks it over `https:`, so a failure usually says only "No answer over https".

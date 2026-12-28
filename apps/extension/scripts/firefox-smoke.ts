@@ -5,6 +5,7 @@
 // manifest warning from the extension that `EXPECTED_CONSOLE` and
 // `ALLOWED_CONSOLE` don't list. FIREFOX overrides the Firefox binary.
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { createServer as createHttpServer, type RequestListener } from "node:http";
 import { createServer as createHttpsServer } from "node:https";
@@ -538,8 +539,10 @@ async function checkPageText(bidi: Bidi, context: string, pageUrl: string, expec
       })`,
       true,
     );
-  const text = await poll(read, (value) => typeof value === "string");
-  if (typeof expected === "string" ? text === expected : typeof text === "string" && expected.test(text)) console.log(`stored the page text of ${pageUrl} with its bookmark`);
+  // A save stores the bookmark with empty text, and the page's text follows.
+  const matches = (text: unknown) => (typeof expected === "string" ? text === expected : typeof text === "string" && expected.test(text));
+  const text = await poll(read, matches);
+  if (matches(text)) console.log(`stored the page text of ${pageUrl} with its bookmark`);
   else problems.push(`expected the page text ${typeof expected === "string" ? JSON.stringify(expected) : String(expected)} at ${pageUrl}, found ${JSON.stringify(text)}`);
 }
 
@@ -1709,25 +1712,40 @@ async function checkTriggers(bidi: Bidi, window: string, host: string, reader: s
   await ruleEdit({ type: "trigger", id: scheduled, trigger: { type: "schedule", everyMinutes: 60, view: { type: "tag", tag: "triggered-with-text" } }, enabled: true });
   const due = (await poll(async () => (await record(scheduled))?.due ?? null, (value) => typeof value === "number")) as number | null;
   check("the schedule's alarm is set for its first run", (await poll(alarm, (time) => time === due)) === due && due !== null, true);
-  await run(`new Promise((resolve, reject) => {
-    const request = indexedDB.open("bkmrk");
-    request.onsuccess = () => {
-      const store = request.result.transaction("meta", "readwrite").objectStore("meta");
-      const key = ${JSON.stringify(`ruleRun:${scheduled}`)};
-      store.get(key).onsuccess = (event) => {
-        const row = event.target.result;
-        row.value.due = Date.now() - 1000;
-        store.put(row).onsuccess = () => { request.result.close(); resolve(true); };
+  /** Makes a scheduled rule due and fires the alarm. */
+  const fire = async (rule: string) => {
+    await run(`new Promise((resolve, reject) => {
+      const request = indexedDB.open("bkmrk");
+      request.onsuccess = () => {
+        const store = request.result.transaction("meta", "readwrite").objectStore("meta");
+        const key = ${JSON.stringify(`ruleRun:${rule}`)};
+        store.get(key).onsuccess = (event) => {
+          const row = event.target.result;
+          row.value.due = Date.now() - 1000;
+          store.put(row).onsuccess = () => { request.result.close(); resolve(true); };
+        };
       };
-    };
-    request.onerror = () => reject(request.error);
-  })`);
-  await run(`browser.alarms.create("rules", { when: Date.now() }).then(() => true)`);
+      request.onerror = () => reject(request.error);
+    })`);
+    await run(`browser.alarms.create("rules", { when: Date.now() }).then(() => true)`);
+  };
+  await fire(scheduled);
   const scheduledTags = await poll(async () => (await storedBookmarks(bidi, reader)).find((row) => row.address === triggered)?.tags, (tags) => Array.isArray(tags) && tags.includes("scheduled"));
   check("the scheduled rule ran when the alarm fired", scheduledTags, ["scheduled", "triggered-with-text", "updated-from-page"]);
   const after = await poll(() => record(scheduled), (value) => (value as { due?: number } | null)?.due !== undefined && (value as { due: number }).due > Date.now());
   check("the scheduled run is recorded and the next one set", (after as { last?: { outcome: string } } | null)?.last?.outcome, "applied");
   await ruleEdit({ type: "trigger", id: scheduled, trigger: { type: "schedule", everyMinutes: 60, view: { type: "tag", tag: "triggered-with-text" } }, enabled: false });
+  for (let i = 0; i < 100; i++) await send({ type: "save", address: `https://example.org/${i}`, title: `${i}` });
+  // The run takes 120 ms for each of about 300 bookmarks. Firefox stops a background that is idle for 30 seconds. Nothing but the run uses the extension's APIs while it runs: `record` reads the database.
+  const { id: long } = (await send({ type: "ruleCreate", name: "Long in Firefox", code: `export default () => { const end = Date.now() + 120; while (Date.now() < end) {} }`, permissions: [] })) as { id: string };
+  await ruleEdit({ type: "trigger", id: long, trigger: { type: "schedule", everyMinutes: 60, view: { type: "all" } }, enabled: true });
+  const longDue = await poll(async () => (await record(long))?.due ?? null, (value) => typeof value === "number");
+  await poll(alarm, (time) => time === longDue);
+  const fired = performance.now();
+  await fire(long);
+  const longRun = (await pollFor(120_000, () => record(long), (value) => (value as { last?: unknown } | null)?.last !== undefined)) as { last?: { outcome: string } } | null;
+  check("a scheduled run longer than Firefox's idle limit finishes", [performance.now() - fired > 32_000, longRun?.last?.outcome], [true, "applied"]);
+  await ruleEdit({ type: "trigger", id: long, trigger: { type: "schedule", everyMinutes: 60, view: { type: "all" } }, enabled: false });
   check("turning the last scheduled rule off clears the alarm", await poll(async () => (await alarm()) ?? null, (time) => time === null), null);
 
   const statusRule = `export default async () => {
@@ -3015,7 +3033,7 @@ async function checkTransfer(bidi: Bidi, window: string, host: string, reader: s
   if (name === undefined) {
     problems.push(`expected the export to finish, found ${JSON.stringify(exported)}`);
   } else {
-    const saved = await poll(async () => (await readdir(downloads)).includes(name), Boolean);
+    const saved = await poll(async () => downloaded(downloads, name));
     const json = saved === true ? (JSON.parse(await readFile(path.join(downloads, name), "utf8")) as { format: string; version: number; bookmarks: { address: string }[]; searches?: { name: string }[] }) : undefined;
     if (json?.format === "bkmrk" && json.bookmarks.some((bookmark) => bookmark.address === "https://smoke-one.example.com/")) console.log(`downloaded the JSON export as ${name}`);
     else problems.push(`expected a JSON export holding the imported bookmarks in ${downloads}, found ${JSON.stringify(await readdir(downloads))}`);
@@ -3237,6 +3255,12 @@ function bigLibrary(): string {
   return JSON.stringify({ format: "bkmrk", version: 2, exportedAt: "2026-11-27T12:00:00.000Z", pageText: true, collections: [], bookmarks, searches: [], rules: [] });
 }
 
+/** While Firefox downloads a file, an empty one holds its name and its data goes to a `.part` file. */
+function downloaded(folder: string, name: string): boolean {
+  const size = statSync(path.join(folder, name), { throwIfNoEntry: false })?.size ?? 0;
+  return size > 0 && !name.endsWith(".part") && !existsSync(path.join(folder, `${name}.part`));
+}
+
 async function pollFor(ms: number, read: () => Promise<unknown>, done: (value: unknown) => boolean): Promise<unknown> {
   const deadline = Date.now() + ms;
   let value = await read();
@@ -3311,7 +3335,9 @@ async function checkLinkHealth(bidi: Bidi, host: string, reader: string, page: {
   // A working page on another site: a finding counts only when an unrelated site answered in the same check.
   const okId = await save(`https://x.com:${new URL(page.ruleUrl).port}/link-ok`, "Working page");
   const redirectId = await save(redirecting, "Redirecting page");
-  if (id === undefined || okId === undefined || redirectId === undefined) return;
+  const barred = "https://addons.mozilla.org/en-US/firefox/";
+  const barredId = await save(barred, "Add-ons page");
+  if (id === undefined || okId === undefined || redirectId === undefined || barredId === undefined) return;
   const { context: settings } = await bidi.send<{ context: string }>("browsingContext.create", { type: "tab" });
   await bidi.send("browsingContext.navigate", { context: settings, url: `moz-extension://${host}/manager.html?view=settings&section=links`, wait: "complete" });
   await bidi.send("browsingContext.activate", { context: settings });
@@ -3341,12 +3367,15 @@ async function checkLinkHealth(bidi: Bidi, host: string, reader: string, page: {
         const read = open.result.transaction("links").objectStore("links").get(${JSON.stringify(rowId)});
         read.onsuccess = () => { open.result.close(); resolve(read.result ?? null); };
       };
-    })`) as Promise<{ status: string; outcome?: { type: string; status?: number } } | null>;
+    })`) as Promise<{ status: string; outcome?: { type: string; status?: number; barred?: true } } | null>;
   const before = page.hits.filter((hit) => hit === "/link-gone").length;
   const targetBefore = page.hits.filter((hit) => hit === "/link-target").length;
-  await checkNow([id, okId, redirectId]);
+  await checkNow([id, okId, redirectId, barredId]);
   const first = await row();
   const redirected = await row(redirectId);
+  const kept = await row(barredId);
+  if (kept?.status === "unknown" && kept.outcome?.type === "unreachable" && kept.outcome.barred === true) console.log(`Check now found that Firefox keeps bkmrk from ${barred}`);
+  else problems.push(`expected ${barred} unknown and barred, found ${JSON.stringify(kept)}`);
   const targetHits = page.hits.filter((hit) => hit === "/link-target").length - targetBefore;
   if (redirected?.status === "redirects" && redirected.outcome?.type === "redirects" && targetHits === 0) console.log(`Check now found ${redirecting} redirecting without following the redirect`);
   else problems.push(`expected ${redirecting} to read as redirects with no request to its target, found ${JSON.stringify({ row: redirected, targetHits })}`);
@@ -3400,6 +3429,7 @@ async function checkSafety(bidi: Bidi, window: string, host: string, reader: str
     );
   const folder = path.join(downloads, "bkmrk");
   const files = async () => (await readdir(folder).catch(() => [])).sort();
+  const written = (value: unknown) => (value as string[]).length === 1 && downloaded(folder, (value as string[])[0] as string);
 
   const sectionNames = "General, Backups, Link health, Import and export, Taught sites, About";
   const sections = await poll(() => bidi.evaluate(context, `[...document.querySelectorAll("nav[aria-label='Settings sections'] a")].map((link) => link.textContent.trim()).join(", ")`), (value) => value === sectionNames);
@@ -3409,7 +3439,7 @@ async function checkSafety(bidi: Bidi, window: string, host: string, reader: str
   await openSection("Backups");
   await markButton("Daily", "backup-daily");
   await pointerClick(bidi, context, "[data-smoke=backup-daily]");
-  const first = await pollFor(30_000, files, (value) => (value as string[]).length > 0);
+  const first = await pollFor(30_000, files, written);
   const name = (first as string[])[0];
   const expected = `bkmrk-backup-${new Date().toISOString().slice(0, 10)}.json`;
   if (name === undefined || (first as string[]).length !== 1) {
@@ -3451,7 +3481,7 @@ async function checkSafety(bidi: Bidi, window: string, host: string, reader: str
   await pointerClick(bidi, context, "[data-smoke=backup-now]");
   const said = await pollFor(120_000, backupInfo, (value) => /^Today, .+ · .+ · [\d.]+ MB$/.test(String(value)));
   const took = Date.now() - started;
-  const after = (await pollFor(10_000, files, (value) => (value as string[]).length === 1 && (value as string[])[0] !== name)) as string[];
+  const after = (await pollFor(10_000, files, (value) => written(value) && (value as string[])[0] !== name)) as string[];
   const second = after.length === 1 && after[0] !== name ? (after[0] as string) : undefined;
   const size = second === undefined ? 0 : (await stat(path.join(folder, second))).size;
   if (second !== undefined && /^Today, .+ · .+ · [\d.]+ MB$/.test(String(said)) && String(said).includes(second) && size > 50_000_000) {

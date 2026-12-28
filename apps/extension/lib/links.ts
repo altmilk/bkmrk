@@ -1,4 +1,4 @@
-import { firstDue, isLive, LINK_PACING, linkStatus, localDay, nextLinkRow, registrable, titleFinding, type Bookmark, type Id, type LinkOutcome, type LinkRow } from "@bkmrk/core";
+import { firstDue, isLive, LINK_PACING, linkStatus, localDay, nextLinkRow, noAnswer, registrable, titleFinding, type Bookmark, type Id, type LinkOutcome, type LinkRow } from "@bkmrk/core";
 import type { IndexedDbStore } from "@bkmrk/storage";
 import { readSettings } from "@bkmrk/ui/settings";
 import { SETTINGS_KEY } from "./backup.ts";
@@ -58,8 +58,8 @@ export function siteRecheck(bookmarks: number): number {
 
 const HOUR = 60 * 60 * 1000;
 
-/** How often a running pass calls an extension API, which keeps Chrome's service worker running. */
-const KEEP_ALIVE_MS = 20_000;
+/** How often long background work calls an extension API: Chrome and Firefox stop a background that is idle for 30 seconds. */
+export const KEEP_ALIVE_MS = 20_000;
 
 /**
  * Results a run set aside instead of writing: `offline`, this device seems to
@@ -118,7 +118,7 @@ export interface LinkHost {
   alarm(on: boolean): Promise<void>;
   nextAlarm(): Promise<number | undefined>;
   changed(ids: Id[]): void;
-  /** Calls a cheap extension API, which keeps Chrome's service worker running. */
+  /** Calls a cheap extension API, which keeps the background running. */
   keepAlive(): void;
   sleep(ms: number): Promise<void>;
   now(): number;
@@ -220,7 +220,7 @@ function spread<T>(main: T[], extra: T[]): T[] {
 
 /** Findings that confirm a link broken or moved when checks on other days agree. */
 function confirming(outcome: LinkOutcome): boolean {
-  return outcome.type === "gone" || outcome.type === "replaced" || outcome.type === "soft404" || outcome.type === "moved" || (outcome.type === "unreachable" && outcome.timeout !== true && outcome.https !== true);
+  return outcome.type === "gone" || outcome.type === "replaced" || outcome.type === "soft404" || outcome.type === "moved" || noAnswer(outcome);
 }
 
 function jittered(base: number, fraction: number, random: () => number): number {
@@ -575,9 +575,9 @@ export class LinkChecks {
     });
   }
 
-  /** When the browser sent an http address over https, any finding but an answer reads as no answer over https, since the site may simply have no https. */
+  /** When the browser sent an http address over https, any finding but an answer reads as no answer over https, since the site may simply have no https; no answer from a barred site stays as it is. */
   #upgraded(address: string, outcome: LinkOutcome): LinkOutcome {
-    if (this.#host.httpsOnly !== true || !address.startsWith("http:") || outcome.type === "ok" || outcome.type === "skipped") return outcome;
+    if (this.#host.httpsOnly !== true || !address.startsWith("http:") || outcome.type === "ok" || outcome.type === "skipped" || (outcome.type === "unreachable" && outcome.barred === true)) return outcome;
     return { type: "unreachable", https: true };
   }
 
@@ -781,7 +781,8 @@ export class LinkChecks {
 }
 
 export function offlineChunk(results: readonly { planned: { site: string; retry: boolean }; raw: LinkOutcome }[]): boolean {
-  const weighed = results.filter((result) => !result.planned.retry);
+  // A site the browser bars fails online too.
+  const weighed = results.filter((result) => !result.planned.retry && !(result.raw.type === "unreachable" && result.raw.barred === true));
   if (weighed.length < OFFLINE_MIN || new Set(weighed.map((result) => result.planned.site)).size < OFFLINE_SITES) return false;
   const failed = weighed.filter((result) => result.raw.type === "unreachable").length;
   return failed / weighed.length >= OFFLINE_SHARE;

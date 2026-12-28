@@ -1,6 +1,6 @@
 import type { IndexedDbStore } from "@bkmrk/storage";
 import { OPEN_MANAGER_ON_INSTALL } from "../lib/install.ts";
-import { LINK_HOSTS, LOCAL_HOSTS, POST_HOSTS, RULE_HOST } from "./hosts.ts";
+import { LINK_HOSTS, LOCAL_HOSTS, POST_HOSTS, RULE_HOST, STORE_HOST } from "./hosts.ts";
 import type * as StoreBundle from "./store-bundle.ts";
 import { type Browser, type BrowserContext, type Locator, type Page, type Worker, test as base, chromium, expect } from "@playwright/test";
 import { access, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -518,7 +518,7 @@ export async function launchExtension(userDataDir: string, timezone?: string, ex
       // Allows Extensions.triggerAction on Playwright's --remote-debugging-pipe connection.
       "--enable-unsafe-extension-debugging",
       // Rules may not fetch 127.0.0.1, so the tests' servers for rule requests answer at this name, and at the local names rules may not fetch.
-      `--host-resolver-rules=${[RULE_HOST, ...LOCAL_HOSTS, ...POST_HOSTS, ...LINK_HOSTS].map((name) => `MAP ${name} 127.0.0.1`).join(", ")}`,
+      `--host-resolver-rules=${[RULE_HOST, ...LOCAL_HOSTS, ...POST_HOSTS, ...LINK_HOSTS, STORE_HOST].map((name) => `MAP ${name} 127.0.0.1`).join(", ")}`,
     ],
   });
   await expect.poll(() => access(portFile).then(() => true, () => false), { message: `wait for ${portFile}`, timeout: 30_000 }).toBe(true);

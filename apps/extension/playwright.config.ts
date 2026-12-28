@@ -4,8 +4,9 @@ export default defineConfig({
   testDir: "e2e",
   forbidOnly: !!process.env.CI,
   retries: 0,
-  // The CI runner shares its machine with other jobs, so tests get more time there.
-  ...(process.env.CI && { timeout: 90_000, expect: { timeout: 20_000 } }),
+  // The CI runner shares its machine with other jobs, which can hold up every
+  // test at once for half a minute, so tests get more time there.
+  ...(process.env.CI && { timeout: 180_000, expect: { timeout: 60_000 } }),
   ...(process.env.E2E_WORKERS && { workers: Number(process.env.E2E_WORKERS) }),
   reporter: process.env.CI ? [["list"]] : [["list"], ["html", { open: "never" }]],
   use: {

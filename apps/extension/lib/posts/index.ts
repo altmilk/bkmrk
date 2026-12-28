@@ -2,13 +2,24 @@
 // structure on any site; `hints.ts` refines addresses and times on known sites.
 import type { PostSite } from "@bkmrk/core/posts";
 import { detectPosts, itemOf, type Detected } from "./detect.ts";
-import { rootOf } from "./dom.ts";
+import { rootOf, sizeOf } from "./dom.ts";
 import { hintsFor } from "./hints.ts";
-import { PostBudget, type PostCandidate } from "./types.ts";
+import { LIMIT_FACTOR, PostBudget, type PostCandidate } from "./types.ts";
 
 export const MAX_POSTS = 2_000;
 export const POST_NODES = 400_000;
 export const POSTS_BUDGET_MS = 250;
+
+/** A document of at most this many elements reads well within `POSTS_BUDGET_MS`, so running out means the computer was busy. */
+export const QUICK_POST_ELEMENTS = 5_000;
+
+/** What a read of a document's posts may spend. A small document gets the whole time limit, so a busy computer doesn't cut its posts short. */
+export function postBudget(document: Document, clock?: () => number): PostBudget {
+  const limit = LIMIT_FACTOR * POSTS_BUDGET_MS;
+  const root = rootOf(document);
+  const quick = root !== null && sizeOf(root) <= QUICK_POST_ELEMENTS;
+  return new PostBudget(POST_NODES, quick ? limit : POSTS_BUDGET_MS, undefined, clock, limit);
+}
 
 export interface PagePosts {
   site: PostSite;
@@ -30,7 +41,7 @@ function detected(document: Document, address: string, options: ReadOptions, wit
   const root = within ?? rootOf(document);
   if (root === null) return undefined;
   const { site, hints } = hintsFor(document, url, options.hints ?? true);
-  const budget = options.budget ?? new PostBudget(POST_NODES, POSTS_BUDGET_MS);
+  const budget = options.budget ?? postBudget(document);
   return { site, found: detectPosts(root, { address, hints, budget, ...(within !== undefined && { within }) }).map((post) => ({ ...post, site })), url };
 }
 

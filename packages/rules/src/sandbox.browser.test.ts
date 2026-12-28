@@ -15,9 +15,10 @@ test("loads a new module for the next run after QuickJS fails to free a runtime"
   // An interrupt that lands inside a promise job of a chain that has run long
   // enough leaks an object, so freeing the runtime aborts. A slower machine
   // runs less of the chain in the same time, so each attempt doubles the CPU limit.
+  // On a fast one the chain can reach the memory limit first, which leaks as well.
   const spin = "export default () => { const spin = () => Promise.resolve().then(spin); spin(); return new Promise(() => {}); }";
   for (let cpuMs = 200; cpuMs <= 6400 && sandbox.resets === 0; cpuMs *= 2) {
-    expect(await sandbox.run(spin, testView(), { limits: { cpuMs } })).toMatchObject({ ok: false, error: { kind: "timeout" } });
+    expect(await sandbox.run(spin, testView(), { limits: { cpuMs } })).toMatchObject({ ok: false, error: { kind: expect.stringMatching(/^(timeout|memory)$/) } });
   }
   expect(sandbox.resets).toBe(1);
   expect(loads).toBe(1);

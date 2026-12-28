@@ -48,6 +48,9 @@ export default Alchemy.Stack(
 
     for (const { id, zone: name, from, to } of REDIRECTS) {
       const zone = Cloudflare.Zone.Zone.lookup({ name });
+      // Off, because Cloudflare turns it on for a new domain: it asks browsers to
+      // report failed requests to Cloudflare.
+      yield* Cloudflare.Zone.Setting(`error-reports-${id}`, { zoneId: zone.zoneId, settingId: "nel", value: { enabled: false } });
       for (const host of from) {
         // A redirect runs only for a proxied name. The address is reserved for
         // documentation, and nothing answers there.

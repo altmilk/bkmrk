@@ -152,7 +152,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Link health",
       "block": "Link health (`LinkChecks`",
-      "sha256": "a649f9edcf373d4fab76dc99cc99bdb7043ad3b19f1a7fb56f923e7170e3e8bf"
+      "sha256": "676e8c39b547a199f519433e083616cb15ed63e867cab9c5f64b7977f8308e7e"
     }
   ],
   "import-export.md": [
@@ -199,7 +199,7 @@
     {
       "source": "docs/store/privacy-policy.md",
       "section": "What leaves your device",
-      "sha256": "f5870a24b84d02c90246d485f557b7f8dc3abcdd2f1e6303b3a4dff1ba17d6c3"
+      "sha256": "01e6bf74747ddd444ad380bba8f0f9bb7e6ec9bbd1c9e4caafad3f3211a53be4"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -287,7 +287,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Link health",
       "block": "Link health (`LinkChecks`",
-      "sha256": "a649f9edcf373d4fab76dc99cc99bdb7043ad3b19f1a7fb56f923e7170e3e8bf"
+      "sha256": "676e8c39b547a199f519433e083616cb15ed63e867cab9c5f64b7977f8308e7e"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -324,7 +324,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Typed details",
       "block": "Posts are typed details",
-      "sha256": "59b2c73ca1183998181881d92ae629be9161fb6e573db475f30bc5292fcb1828"
+      "sha256": "d8085659005ca63f184974d34e9ac680a221b303d4f9a1fbd86d8b238e73b72e"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",

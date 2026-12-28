@@ -16,7 +16,7 @@ import { hostSite } from "./search.ts";
  * - `error`: 5xx, or a 4xx not named above.
  * - `unreachable`: no answer. Browsers report every network failure the same
  *   way. `https`: Firefox sent an http address over https, so the site may
- *   only lack https.
+ *   only lack https. `barred`: the site is in `BARRED_HOSTS`.
  * - `redirect`: following a redirect failed, or it led to a local or private
  *   address.
  * - `redirects`: the address redirects, redirects aren't followed, and no
@@ -34,7 +34,7 @@ export type LinkOutcome =
   | { type: "signin"; status?: number; final?: string }
   | { type: "blocked"; status: number }
   | { type: "error"; status: number }
-  | { type: "unreachable"; timeout?: true; https?: true }
+  | { type: "unreachable"; timeout?: true; https?: true; barred?: true }
   | { type: "redirect" }
   | { type: "redirects" }
   | { type: "skipped"; why: "local" | "number" };
@@ -73,7 +73,7 @@ export interface LinkRow {
   okAt?: number;
   outcome?: LinkOutcome;
   broken?: LinkStreak<BrokenOutcome>;
-  /** Consecutive checks without an answer that weren't timeouts. */
+  /** Consecutive checks without an answer that could mean the site is gone (`noAnswer`). */
   dead?: LinkStreak<Extract<LinkOutcome, { type: "unreachable" }>>;
   moved?: LinkStreak<Extract<LinkOutcome, { type: "moved" }>>;
   tries?: number;
@@ -162,6 +162,11 @@ export function titleFinding(outcome: LinkOutcome): boolean {
   return outcome.type === "soft404" || (outcome.type === "replaced" && outcome.why === "parked");
 }
 
+/** Whether a check got no answer for a reason that could be the site's: not a timeout, an http address sent over https, or a site the browser bars. */
+export function noAnswer(outcome: LinkOutcome): outcome is Extract<LinkOutcome, { type: "unreachable" }> {
+  return outcome.type === "unreachable" && outcome.timeout !== true && outcome.https !== true && outcome.barred !== true;
+}
+
 function inOrder(days: readonly string[], day: string): boolean {
   return days.every((each, i) => each <= day && (i === 0 || (days[i - 1] as string) < each));
 }
@@ -222,9 +227,9 @@ export function linkStatus(row: Pick<LinkRow, "outcome" | "broken" | "dead" | "m
  * The row after a check at `now` found `outcome`. Findings that couldn't tell
  * neither extend nor end a broken run, so a server error between two 404s on
  * different days still confirms. A timeout, or no answer to an http address the
- * browser sent over https, neither extends nor ends the dead run. A redirect not
- * followed ends a run found through redirects, since only checks that follow
- * them find those.
+ * browser sent over https, neither extends nor ends the dead run, and no answer
+ * from a barred site ends it. A redirect not followed ends a run found through
+ * redirects, since only checks that follow them find those.
  */
 export function nextLinkRow(row: LinkRow, outcome: LinkOutcome, now: number, random: () => number, day: (time: number) => string = localDay, recheck: number = LINK_PACING.recheckMs): LinkRow {
   const today = day(now);
@@ -235,8 +240,9 @@ export function nextLinkRow(row: LinkRow, outcome: LinkOutcome, now: number, ran
   const redirected = outcome.type === "redirects" && row.broken !== undefined && "final" in row.broken.last && row.broken.last.final !== undefined;
   if (isBroken(outcome)) next.broken = extendBroken(row.broken, outcome, today, now);
   else if (!ended && !redirected && row.broken !== undefined) next.broken = row.broken;
-  if (outcome.type === "unreachable" && outcome.timeout !== true && outcome.https !== true) next.dead = extend(row.dead, outcome, today, now);
-  else if (!answered && row.dead !== undefined) next.dead = row.dead;
+  const barred = outcome.type === "unreachable" && outcome.barred === true;
+  if (noAnswer(outcome)) next.dead = extend(row.dead, outcome, today, now);
+  else if (!answered && !barred && row.dead !== undefined) next.dead = row.dead;
   if (outcome.type === "moved") next.moved = row.moved?.last.final === outcome.final ? extend(row.moved, outcome, today, now) : extend(undefined, outcome, today, now);
   else if (couldntTell(outcome) && outcome.type !== "redirects" && row.moved !== undefined) next.moved = row.moved;
   if (ended) next.okAt = now;
@@ -289,6 +295,32 @@ const SIGN_IN_HOSTS = ["accounts.google.com", "login.microsoftonline.com", "logi
 
 /** Sites that answer 404 for a private page, so a 404 there doesn't say the page is gone. */
 const HIDING_HOSTS = ["github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org", "codeberg.org", "gitea.com"];
+
+/**
+ * Sites that Chrome or Firefox keeps every extension from reaching, whatever
+ * access it has, so no answer from one says nothing about the page. Chrome bars
+ * its web store's hosts; Firefox bars those in its preference
+ * `extensions.webextensions.restrictedDomains`.
+ */
+const BARRED_HOSTS = new Set([
+  "chromewebstore.google.com",
+  "chrome.google.com",
+  "accounts-static.cdn.mozilla.net",
+  "accounts.firefox.com",
+  "addons.cdn.mozilla.net",
+  "addons.mozilla.org",
+  "api.accounts.firefox.com",
+  "content.cdn.mozilla.net",
+  "discovery.addons.mozilla.org",
+  "oauth.accounts.firefox.com",
+  "profile.accounts.firefox.com",
+  "support.mozilla.org",
+  "sync.services.mozilla.com",
+]);
+
+export function barredSite(address: string): boolean {
+  return URL.canParse(address) && BARRED_HOSTS.has(new URL(address).hostname.replace(/\.$/, ""));
+}
 
 export const PARKING_HOSTS = ["sedoparking.com", "sedo.com", "parkingcrew.net", "bodis.com", "above.com", "parklogic.com", "afternic.com", "dan.com", "hugedomains.com", "undeveloped.com", "buydomains.com", "domainmarket.com", "atom.com", "squadhelp.com", "perfectdomain.com", "parkingpage.namecheap.com", "domainnamesales.com", "efty.com", "domainlore.com", "brandbucket.com"];
 

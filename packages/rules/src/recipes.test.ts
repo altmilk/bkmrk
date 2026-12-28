@@ -349,7 +349,7 @@ function recipesPage(): string {
     if (item.details !== undefined) lines.push(item.details, "");
     lines.push(item.trigger.type === "manual" ? "Runs only when you run it." : `Runs ${triggerText(item)} once you turn it on.`, "");
     if (item.permissions.includes("network")) lines.push("Needs network access: set the editor's Network to On.", "");
-    lines.push("| Constant | Sets |", "|---|---|", ...settings(item).map(({ name, text }) => `| \`${name}\` | ${text} |`), "");
+    lines.push("| Constant | Sets |", "|---|---|", ...settings(item).map(({ name, text }) => `| \`${name}\` | ${text.replace(/"([\w.-]+\.\w+)"/g, "`$1`")} |`), "");
     lines.push("```js", item.code.trimEnd(), "```");
     return lines.join("\n");
   });

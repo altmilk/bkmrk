@@ -3,11 +3,13 @@
 // compare as the background stores them.
 import type { PostDetails } from "@bkmrk/core";
 import type { PostSite } from "@bkmrk/core/posts";
+import { TestClock } from "@bkmrk/core/test-helpers";
 import { afterAll, afterEach, describe, expect, test } from "vitest";
 import { detectPosts } from "./detect.ts";
 import { rootOf } from "./dom.ts";
 import { HINTS, hintsFor } from "./hints.ts";
-import { POST_NODES, POSTS_BUDGET_MS, readNamedPost, readPosts } from "./index.ts";
+import bookmarks from "../../e2e/pages/posts/x/bookmarks.html?raw";
+import { POST_NODES, postBudget, POSTS_BUDGET_MS, QUICK_POST_ELEMENTS, readNamedPost, readPosts } from "./index.ts";
 import { load, stored, unload } from "./testing.ts";
 import { PostBudget, type PostCandidate } from "./types.ts";
 
@@ -310,4 +312,25 @@ describe("without hints", () => {
       expect(problems).toEqual([]);
     });
   }
+});
+
+test("a small page gives every post when the computer stalls past the deadline during the read, and a large page the posts read before it", async () => {
+  const address = "https://x.com/i/bookmarks";
+  const document = await load(bookmarks);
+  const read = () => {
+    const clock = new TestClock({ expiresAfter: 1_000, expiredAt: POSTS_BUDGET_MS + 1, step: 0.001 });
+    return readPosts(document, address, { budget: postBudget(document, clock.now) })?.posts.length ?? 0;
+  };
+  const whole = readPosts(document, address, { budget: new PostBudget(POST_NODES, POSTS_BUDGET_MS, undefined, new TestClock().now) })?.posts.length ?? 0;
+  expect(whole).toBeGreaterThan(1);
+  expect(read()).toBe(whole);
+  document.head.append(...Array.from({ length: QUICK_POST_ELEMENTS }, () => document.createElement("meta")));
+  expect(read()).toBeLessThan(whole);
+});
+
+test("a page whose image takes the name of the document's getElementsByTagName gives its posts", async () => {
+  const document = await load(bookmarks);
+  document.body.append(Object.assign(document.createElement("img"), { name: "getElementsByTagName" }));
+  expect(typeof document.getElementsByTagName).not.toBe("function");
+  expect(readPosts(document, "https://x.com/i/bookmarks")?.posts.length).toBeGreaterThan(1);
 });

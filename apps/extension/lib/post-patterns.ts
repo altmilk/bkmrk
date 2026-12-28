@@ -5,7 +5,7 @@ import { pathSelector, PATTERN_ATTRIBUTES, type PatternStep, type PostPattern } 
 import { all, attr, attributeNames, children, contains, holdsText, isElement, nameOf, one, parentOf, rootOf, shownElement } from "./posts/dom.ts";
 import { itemOf, readFields } from "./posts/fields.ts";
 import { hintsFor } from "./posts/hints.ts";
-import { MAX_POSTS, POST_NODES, POSTS_BUDGET_MS, readPosts, type PagePosts } from "./posts/index.ts";
+import { MAX_POSTS, POST_NODES, postBudget, POSTS_BUDGET_MS, readPosts, type PagePosts } from "./posts/index.ts";
 import { PostBudget, PostsTimeout, type PostCandidate } from "./posts/types.ts";
 
 /** How many of a block's ancestors a pattern names, beside the block itself. */
@@ -105,7 +105,7 @@ export function namedPatternPost(document: Document, address: string, pattern: P
   const { hints } = hintsFor(document, url);
   const page = itemOf(address, { address, ...(hints !== undefined && { hints }) });
   if (page === undefined) return undefined;
-  const budget = new PostBudget(POST_NODES, POSTS_BUDGET_MS);
+  const budget = postBudget(document);
   try {
     return blockPosts(patternBlocks(root, pattern, budget), document, address, budget)?.posts.find((post) => post.permalink === page.permalink);
   } catch (error) {
@@ -216,7 +216,7 @@ export function blockPosts(blocks: readonly Element[], document: Document, addre
   return { site, posts };
 }
 
-export function patternPosts(document: Document, address: string, pattern: PostPattern, budget = new PostBudget(POST_NODES, POSTS_BUDGET_MS)): PagePosts | undefined {
+export function patternPosts(document: Document, address: string, pattern: PostPattern, budget = postBudget(document)): PagePosts | undefined {
   const root = rootOf(document);
   if (root === null) return undefined;
   let blocks: Element[];
@@ -229,7 +229,7 @@ export function patternPosts(document: Document, address: string, pattern: PostP
   return blockPosts(blocks, document, address, budget);
 }
 
-export function shownPosts(document: Document, address: string, pattern: PostPattern | undefined, budget = new PostBudget(POST_NODES, POSTS_BUDGET_MS)): PagePosts | undefined {
+export function shownPosts(document: Document, address: string, pattern: PostPattern | undefined, budget = postBudget(document)): PagePosts | undefined {
   if (pattern !== undefined) {
     const taught = patternPosts(document, address, pattern, budget);
     if (taught !== undefined && taught.posts.length > 0) return taught;

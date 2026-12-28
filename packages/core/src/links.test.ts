@@ -351,7 +351,7 @@ describe("nextLinkRow", () => {
     expect(step(deadAhead, { type: "unreachable" }, start).dead?.days).toEqual([day(start)]);
   });
 
-  test("no answer confirms broken only on four days spanning ten, and a timeout or an upgraded http address never does", () => {
+  test("no answer confirms broken only on four days spanning ten, and a timeout, an upgraded http address, or a barred site never does", () => {
     let row = fresh();
     let at = start;
     const days: number[] = [];
@@ -363,13 +363,14 @@ describe("nextLinkRow", () => {
     }
     expect(days).toEqual([0, 1, 4, 11]);
     expect(linkView(row, ADDRESS)).toMatchObject({ status: "broken", outcome: { type: "unreachable" }, since: start });
-    for (const outcome of [{ type: "unreachable", timeout: true }, { type: "unreachable", https: true }] as const) {
+    for (const outcome of [{ type: "unreachable", timeout: true }, { type: "unreachable", https: true }, { type: "unreachable", barred: true }] as const) {
       let quiet = fresh();
       for (let i = 0; i < 8; i++) quiet = step(quiet, outcome, start + i * 3 * DAY);
       expect(quiet.status, JSON.stringify(outcome)).toBe("unknown");
       expect(quiet.dead).toBeUndefined();
     }
     expect(step(row, { type: "error", status: 500 }, at).status).toBe("unknown");
+    expect(step(row, { type: "unreachable", barred: true }, at).status).toBe("unknown");
   });
 
   test("the re-check interval is 30 days within 20% either way", () => {

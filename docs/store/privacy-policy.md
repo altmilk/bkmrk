@@ -115,7 +115,7 @@ only, outside History, exports, and backups.
   but without cookies, other credentials, or a referrer. It sends nothing else
   about your library.
 - When an address redirects, bkmrk tries up to four variants of it (https, with or
-  without "www.", with or without a final slash). It doesn't request the address
+  without `www.`, with or without a final slash). It doesn't request the address
   the redirect names, so the site learns only that someone visited that address
   from your connection.
 - To tell a lost connection from a broken site, bkmrk may also visit one or two of

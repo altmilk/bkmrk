@@ -11,7 +11,7 @@ export type LinkOutcomeInfo =
   | { type: "signin"; status?: number; final?: string }
   | { type: "blocked"; status: number }
   | { type: "error"; status: number }
-  | { type: "unreachable"; timeout?: true; https?: true }
+  | { type: "unreachable"; timeout?: true; https?: true; barred?: true }
   | { type: "redirect" }
   | { type: "redirects" }
   | { type: "skipped"; why: "local" | "number" };
@@ -120,6 +120,7 @@ function outcomeWords(outcome: LinkOutcomeInfo | undefined): string {
     case "error":
       return outcome.status >= 500 ? `Server error ${outcome.status}` : `Unexpected answer ${outcome.status}`;
     case "unreachable":
+      if (outcome.barred === true) return "Your browser may not let bkmrk check this site";
       return outcome.timeout === true ? "No answer in time" : outcome.https === true ? "No answer over https" : "No answer";
     case "redirect":
       return "Redirects where bkmrk won't follow";

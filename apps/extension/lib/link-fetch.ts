@@ -1,4 +1,4 @@
-import { addressVariants, classifyResponse, htmlTitle, registrable, type LinkOutcome, type LinkResponse } from "@bkmrk/core";
+import { addressVariants, barredSite, classifyResponse, htmlTitle, registrable, type LinkOutcome, type LinkResponse } from "@bkmrk/core";
 import { numericHost, unreachableAddress } from "@bkmrk/rules";
 
 export const LINK_ACCEPT = "text/html,application/xhtml+xml,*/*;q=0.8";
@@ -181,8 +181,8 @@ function answered(address: string, response: LinkResponse, follow: boolean): Lin
   return { outcome, ...(host !== undefined && { host }), ...(print !== undefined && { print }) };
 }
 
-function noAnswer(answer: LinkAnswer): LinkCheck {
-  return { outcome: { type: "unreachable", ...(answer.kind === "failed" && answer.timeout && { timeout: true as const }) } };
+function noAnswer(address: string, answer: LinkAnswer): LinkCheck {
+  return { outcome: { type: "unreachable", ...(answer.kind === "failed" && answer.timeout && { timeout: true as const }), ...(barredSite(address) && { barred: true as const }) } };
 }
 
 const success = (answer: LinkAnswer): answer is { kind: "response"; response: LinkResponse } => answer.kind === "response" && answer.response.status >= 200 && answer.response.status < 300;
@@ -222,7 +222,7 @@ async function unfollowed(address: string, send: LinkSend): Promise<LinkCheck | 
   if (get.kind === "redirects") return variants(address, send);
   if (get.kind === "response") return answered(address, get.response, false);
   if (standsIn(head)) return answered(address, head.response, false);
-  return noAnswer(get);
+  return noAnswer(address, get);
 }
 
 async function variants(address: string, send: LinkSend): Promise<LinkCheck | undefined> {
@@ -247,5 +247,5 @@ async function followed(address: string, send: LinkSend): Promise<LinkCheck | un
   if (get.kind === "response") return answered(address, get.response, true);
   if (get.kind === "refused" || own.kind === "redirects") return { outcome: { type: "redirect" } };
   if (standsIn(own)) return answered(address, own.response, true);
-  return noAnswer(get);
+  return noAnswer(address, get);
 }

@@ -76,3 +76,6 @@ export function linkHost(label: string): string {
  * an attacker's DNS can point a name at a router.
  */
 export const LINK_HOSTS = [...LINK_LABELS.flatMap((label) => [linkHost(label), `www.${linkHost(label)}`]), "www.example.org", "home-router.net"];
+
+/** A site Chrome bars extensions from. No test server answers at it. */
+export const STORE_HOST = "chromewebstore.google.com";

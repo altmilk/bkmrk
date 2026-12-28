@@ -12,7 +12,7 @@ Runs when you save a page or update it from the page once you turn it on.
 
 | Constant | Sets |
 |---|---|
-| `SITES` | The tag for each site. A site covers its subdomains too: "youtube.com" covers "www.youtube.com". |
+| `SITES` | The tag for each site. A site covers its subdomains too: `youtube.com` covers `www.youtube.com`. |
 
 ```js
 // The tag for each site. A site covers its subdomains too: "youtube.com" covers "www.youtube.com".
@@ -226,7 +226,7 @@ Runs when you save a page or update it from the page once you turn it on.
 | Constant | Sets |
 |---|---|
 | `TAG` | The tag for addresses that often repeat a page saved under its plain address. |
-| `COPY_HOSTS` | Host prefixes of mobile and AMP copies of a site, such as "m.wikipedia.org". A prefix counts only before a name of two labels or more, so "mobile.de" isn't a copy. |
+| `COPY_HOSTS` | Host prefixes of mobile and AMP copies of a site, such as `m.wikipedia.org`. A prefix counts only before a name of two labels or more, so `mobile.de` isn't a copy. |
 | `TRACKING` | Query parameters that mark a link someone shared or an ad, not a different page. |
 | `PREFIXES` | Parameters whose names start with one of these mark one too. |
 

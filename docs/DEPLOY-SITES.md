@@ -99,6 +99,17 @@ npm run sites -- deploy
 Then check that `https://bkmrk.pro/anything` and `http://www.bkmrk.email/`
 redirect to the same path on `https://bkmrk.app`.
 
-The Workers keep no request logs, and email obfuscation is off in each zone,
-since it adds a script to pages. Leave Web Analytics, Zaraz, and Rocket Loader
-off too: the sites load nothing from other servers.
+The Workers keep no request logs. Email obfuscation is off in each zone, since it
+adds a script to pages, and so is the setting that asks browsers to report failed
+requests to Cloudflare. Leave Web Analytics, Zaraz, and Rocket Loader off too: the
+sites load nothing from other servers.
+
+Cloudflare adds its Web Analytics script to the pages of a new domain by itself,
+and only for browsers. `public/_headers` stops it on every page a site serves.
+Check after a deploy that this prints a 0 for each address, and no error:
+
+```sh
+for url in https://bkmrk.app/ https://bkmrk.app/_astro/missing.js https://bkmrk.dev/ https://bkmrk.dev/_astro/missing.js; do
+  curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36" -H "Accept: text/html" "$url" | grep -c cloudflareinsights
+done
+```
