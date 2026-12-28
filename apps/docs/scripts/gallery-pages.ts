@@ -172,20 +172,20 @@ To add a rule you downloaded, open **Rules** in bkmrk's manager, choose **New**,
 
 To add one you copied, choose **New**, then **Blank rule**. Type a name, replace the code with the rule's, and set **Runs** to the run its page suggests.
 
-An added rule arrives switched off and without network access. Read its code, change its settings if you like, and choose **Test** to see what it would change. Then turn on its **On** switch, and **Network** if its page says it needs network access.
+A rule you add starts switched off, with no network access. Read its code, change its settings if you like, and choose **Test** to see what it would change. Then turn on its **On** switch. If its page says it needs network access, turn on **Network** too.
 
 [Rule files](/rules/files/) covers the files, and [Network access](/rules/network/) what a rule can send.`;
 
 /** The file in `.github/ISSUE_TEMPLATE/` the index links to. */
-export const OFFER_FORM = "gallery-rule.yml";
+export const SUBMIT_FORM = "gallery-rule.yml";
 
-const HOW_TO_OFFER =
+const HOW_TO_SUBMIT =
   REPOSITORY === undefined
     ? []
     : [
-        "## Offer a rule",
-        `If you wrote a rule other people could use, you can offer it for this page. Fill in the [Offer a rule form](${REPOSITORY}/issues/new?template=${OFFER_FORM}) on GitHub, or [open a pull request](${REPOSITORY}/blob/${BRANCH}/gallery/README.md#offer-a-rule). Both are public.`,
-        `We read and run each rule before we add it, and we may say no. A rule you offer is under [bkmrk's license](${REPOSITORY}/blob/${BRANCH}/LICENSE), AGPL-3.0-only.`,
+        "## Submit a rule",
+        `Wrote a rule other people might like? Send it to us with [this form](${REPOSITORY}/issues/new?template=${SUBMIT_FORM}) on GitHub, or [open a pull request](${REPOSITORY}/blob/${BRANCH}/gallery/README.md#submit-a-rule). Both are public.`,
+        `We read and test every rule before we add it, and we don't accept every one. Rules in the gallery use [bkmrk's license](${REPOSITORY}/blob/${BRANCH}/LICENSE), AGPL-3.0-only.`,
       ];
 
 export function indexPage(entries: Entry[]): string {
@@ -195,7 +195,7 @@ export function indexPage(entries: Entry[]): string {
     const rows = rules.map((entry) => `| [${prose(entry.name)}](/rules/gallery/${entry.slug}/) | ${prose(entry.description)}${entry.permissions.length > 0 ? " Needs network access." : ""} |`);
     return [`## ${CATEGORIES[category]}`, ["| Rule | What it does |", "|---|---|", ...rows].join("\n")];
   });
-  return ["Each rule's page shows its settings and code, with a file to download. [Add a rule](#add-a-rule) says how to put one in bkmrk.", ...groups, HOW_TO_ADD, ...HOW_TO_OFFER].join("\n\n");
+  return ["Each rule's page shows its settings and code, with a file to download. Here's [how to add one](#add-a-rule) to bkmrk.", ...groups, HOW_TO_ADD, ...HOW_TO_SUBMIT].join("\n\n");
 }
 
 export interface GalleryPage {

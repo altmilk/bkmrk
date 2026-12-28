@@ -1,40 +1,40 @@
-name: Offer a rule
-description: Offer a rule for the gallery on bkmrk.dev
+name: Submit a rule
+description: Send us a rule for the gallery on bkmrk.dev
 title: "Rule: "
 body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. Leave out keys, passwords, and private bookmarks.
+        Everything you write here is public, so leave out keys, passwords, and private bookmarks.
 
-        We read each rule's code and run it before it goes in the [gallery](https://bkmrk.dev/rules/gallery/), and we may say no. If you use Git, you can [open a pull request](https://github.com/altmilk/bkmrk/blob/main/gallery/README.md#offer-a-rule) instead.
+        We read and test every rule before it goes in the [gallery](https://bkmrk.dev/rules/gallery/), and we don't accept every one. You can also [open a pull request](https://github.com/altmilk/bkmrk/blob/main/gallery/README.md#submit-a-rule).
   - type: textarea
     id: rule
     attributes:
-      label: The rule
-      description: Paste its code, or everything in the file you get from **Export** in the rule's **More** menu.
+      label: Rule
+      description: Paste the code. Or choose **Export** in the rule's **More** menu and paste what's in the file.
       render: js
     validations:
       required: true
   - type: textarea
     id: does
     attributes:
-      label: What it does
+      label: What does it do?
     validations:
       required: true
   - type: input
     id: sites
     attributes:
-      label: Sites it contacts
-      description: The sites the rule sends requests to, or "none".
+      label: Does it contact any sites?
+      description: List them, or write "none".
       placeholder: none
     validations:
       required: true
   - type: textarea
     id: bookmarks
     attributes:
-      label: Bookmarks to try it on
-      description: The address and title of a public page or two, and what the rule should change on each.
+      label: Pages to test it on
+      description: One or two public pages, and what the rule should change on each.
     validations:
       required: true
   - type: checkboxes
@@ -42,6 +42,6 @@ body:
     attributes:
       label: License and credit
       options:
-        - label: I have the right to offer this rule, and I offer it under [bkmrk's license](https://github.com/altmilk/bkmrk/blob/main/LICENSE), AGPL-3.0-only.
+        - label: I wrote this rule or have the right to submit it, and bkmrk can publish it under [its license](https://github.com/altmilk/bkmrk/blob/main/LICENSE), AGPL-3.0-only.
           required: true
-        - label: Show my GitHub user name on the rule's page.
+        - label: Put my GitHub username on the rule's page.

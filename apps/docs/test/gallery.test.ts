@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { addressFields, type Example, GALLERY_DIR, type GalleryRule, readGallery, readGalleryRule } from "../scripts/gallery.ts";
-import { downloads, galleryEntries, galleryPages, OFFER_FORM, prose, RECIPE_FACTS, settings } from "../scripts/gallery-pages.ts";
+import { downloads, galleryEntries, galleryPages, SUBMIT_FORM, prose, RECIPE_FACTS, settings } from "../scripts/gallery-pages.ts";
 
 const rules = readGallery();
 const entries = galleryEntries(rules);
@@ -120,9 +120,9 @@ test("the gallery has a page for every recipe and rule, with its whole code, and
   });
 });
 
-test("the index and gallery/README.md link the form for offering a rule", () => {
-  expect(existsSync(path.join(GALLERY_DIR, "../.github/ISSUE_TEMPLATE", OFFER_FORM))).toBe(true);
-  for (const text of [galleryPages(entries)[0]?.body, readFileSync(path.join(GALLERY_DIR, "README.md"), "utf8")]) expect(text).toContain(`/issues/new?template=${OFFER_FORM})`);
+test("the index and gallery/README.md link the form for submitting a rule", () => {
+  expect(existsSync(path.join(GALLERY_DIR, "../.github/ISSUE_TEMPLATE", SUBMIT_FORM))).toBe(true);
+  for (const text of [galleryPages(entries)[0]?.body, readFileSync(path.join(GALLERY_DIR, "README.md"), "utf8")]) expect(text).toContain(`/issues/new?template=${SUBMIT_FORM})`);
 });
 
 test("the gallery states the changes each recipe's code makes", () => {

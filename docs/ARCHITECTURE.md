@@ -29,7 +29,7 @@ apps/site           bkmrk.app, the landing page (Astro, static); src/config.ts
 apps/docs           bkmrk.dev, the documentation (Astro Starlight, static)
 gallery             rules people can add, shown on bkmrk.dev; not part of the
                     extension
-.github             the form for offering a rule, and the check GitHub runs on pull
+.github             the form for submitting a rule, and the check GitHub runs on pull
                     requests that change gallery/
 scripts/sites       the static server and the Playwright checks of both built sites
 ```

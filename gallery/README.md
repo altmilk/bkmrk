@@ -4,18 +4,18 @@ Each folder here is one rule. <https://bkmrk.dev/rules/gallery/> shows them besi
 
 A folder's name is the rule's address on the site: lowercase letters, digits, and hyphens. It holds three regular files and nothing else; the build refuses links.
 
-## Offer a rule
+## Submit a rule
 
-Anyone can offer a rule, in one of two ways:
+Anyone can submit a rule. There are two ways:
 
-- Open a pull request that adds one folder here, with the three files described below. It changes only its own folder: we don't take one that changes anything else.
-- Without Git, fill in the [Offer a rule form](https://github.com/altmilk/bkmrk/issues/new?template=gallery-rule.yml) on GitHub. Paste the rule's code or the contents of its rule file.
+- Open a pull request that adds one folder here, with the three files described below. Don't change anything outside that folder.
+- Fill in [this form](https://github.com/altmilk/bkmrk/issues/new?template=gallery-rule.yml) on GitHub. You don't need to know Git.
 
 Both are public, so leave out keys, passwords, and private bookmarks.
 
-We read the code, run the rule, and look at what it changes and which sites it contacts. We may ask for changes, and we may say no. Each rule needs our approval before it goes on bkmrk.dev.
+We read and test every rule, and check which sites it contacts, before it goes on bkmrk.dev. We may ask you to change something, and we don't accept every rule.
 
-A rule you offer is under bkmrk's license, the GNU Affero General Public License, version 3 only ([LICENSE](../LICENSE)). Offer only code you have the right to license that way.
+Rules in the gallery use bkmrk's license, the GNU Affero General Public License, version 3 only ([LICENSE](../LICENSE)). Only submit code you wrote or have the right to license that way.
 
 ## `rule.js`
 
