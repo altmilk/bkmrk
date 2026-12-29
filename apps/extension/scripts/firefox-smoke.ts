@@ -305,7 +305,8 @@ async function checkFirstRun(bidi: Bidi, host: string): Promise<void> {
       context,
       `JSON.stringify({ focused: document.activeElement?.textContent?.trim() ?? null, pin: [...document.querySelectorAll(".first-run .pin-steps li")].map((step) => step.textContent.trim()).join(" › ") })`,
     );
-  const shown = JSON.parse(String(await poll(screen, (value) => JSON.parse(String(value)).pin !== ""))) as { focused: string | null; pin: string | null };
+  // The first list waits for the index, and Firefox flushes its files about 100 times, one after another, as the engine makes it.
+  const shown = JSON.parse(String(await pollFor(60_000, screen, (value) => JSON.parse(String(value)).pin !== ""))) as { focused: string | null; pin: string | null };
   const expected = { focused: "Import from this browser", pin: "Extensions › bkmrk › Pin to Toolbar" };
   if (JSON.stringify(shown) === JSON.stringify(expected)) console.log("the install opened the manager at the first-run screen, with focus on Import from this browser");
   else problems.push(`expected the first-run screen ${JSON.stringify(expected)}, found ${JSON.stringify(shown)}`);
@@ -3591,6 +3592,49 @@ async function checkSearchAfterStop(bidi: Bidi, window: string, manager: string)
   else problems.push(`a tag suggestion request answered ${JSON.stringify(suggested)}`);
 }
 
+/**
+ * Holds a transaction so that a manager's first list and a write sent as a
+ * message wait longer than Firefox's idle limit of 30 seconds: the same
+ * background answers both, and the browser stops it once it is idle.
+ */
+async function checkSlowAnswer(bidi: Bidi, window: string, host: string, holder: string): Promise<void> {
+  const same = `(() => WebExtensionPolicy.getByID(${JSON.stringify(ADDON_ID)}).extension.backgroundContext === globalThis.bkmrkBackground)()`;
+  const run = async (expression: string) => JSON.parse(String(await bidi.evaluate(holder, `(async () => JSON.stringify((await (${expression})) ?? null))()`, true))) as unknown;
+  await run(`new Promise((resolve, reject) => {
+    const request = indexedDB.open("bkmrk");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const store = request.result.transaction(["changes", "log"], "readwrite").objectStore("changes");
+      globalThis.holding = true;
+      const spin = () => { if (globalThis.holding) store.count().onsuccess = spin; else request.result.close(); };
+      store.count().onsuccess = () => { resolve(true); spin(); };
+    };
+  })`);
+  const { context } = await bidi.send<{ context: string }>("browsingContext.create", { type: "tab" });
+  await bidi.send("browsingContext.navigate", { context, url: `moz-extension://${host}/manager.html`, wait: "complete" });
+  const status = () => bidi.evaluate(context, `document.querySelector("#manager .status")?.textContent ?? ""`);
+  await poll(status, (value) => value === "Loading…");
+  await run(`(globalThis.slowWrite = browser.runtime.sendMessage({ type: "createCollection", name: "Slow answer", parent: null }).catch(String), true)`);
+  await bidi.evaluate(window, `(globalThis.bkmrkBackground = WebExtensionPolicy.getByID(${JSON.stringify(ADDON_ID)}).extension.backgroundContext, true)`);
+  await new Promise((resolve) => setTimeout(resolve, 35_000));
+  const kept = await bidi.evaluate(window, same);
+  const waiting = await status();
+  await run(`(globalThis.holding = false)`);
+  const listed = await poll(status, (value) => /^\d+ bookmark/.test(String(value)));
+  const written = (await run("globalThis.slowWrite")) as { result?: { status?: string; collection?: { id: string } } } | string;
+  await bidi.send("browsingContext.close", { context });
+  const shown = { kept, waiting, listed: /^\d+ bookmark/.test(String(listed)), written: typeof written === "string" ? written : written.result?.status };
+  if (JSON.stringify(shown) === JSON.stringify({ kept: true, waiting: "Loading…", listed: true, written: "created" })) console.log("a list and a write that took longer than Firefox's idle limit were answered by the same background");
+  else problems.push(`expected a list and a write held past Firefox's idle limit to be answered by the same background, found ${JSON.stringify(shown)}`);
+  // An open manager starts the background again as soon as it stops, so this looks for a new one.
+  const stopped = await pollFor(60_000, () => bidi.evaluate(window, same), (value) => value === false);
+  await bidi.evaluate(window, "delete globalThis.bkmrkBackground");
+  if (stopped === false) console.log("the browser stopped the background once it had answered");
+  else problems.push("the background still ran 60 s after its last answer");
+  const id = typeof written === "string" ? undefined : written.result?.collection?.id;
+  if (id !== undefined) await run(`browser.runtime.sendMessage({ type: "deleteCollection", id: ${JSON.stringify(id)} })`);
+}
+
 async function poll(read: () => Promise<unknown>, done: (value: unknown) => boolean = (value) => value === true): Promise<unknown> {
   const deadline = Date.now() + SAVE_WAIT_MS;
   let value = await read();
@@ -3685,6 +3729,7 @@ try {
     const opened = await checkManager(bidi, host, manager, page.url);
     await checkCards(bidi, opened);
     await checkSearchAfterStop(bidi, window, manager);
+    await checkSlowAnswer(bidi, window, host, manager);
     await checkTagsAndCollection(bidi, window, opened, manager, page.url);
     await checkUndo(bidi, opened, manager);
     await checkFilters(bidi, opened, page.url);

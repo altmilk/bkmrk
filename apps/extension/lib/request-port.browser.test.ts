@@ -1,7 +1,8 @@
 import { expect, test, vi } from "vitest";
 import type { Browser } from "wxt/browser";
+import { KEEP_ALIVE_MS } from "./links.ts";
 import type { Reply, Request } from "./protocol.ts";
-import { serveRequest } from "./request-port.ts";
+import { ANSWER_LIMIT_MS, keptRunning, serveRequest } from "./request-port.ts";
 
 /** `postMessage` throws for the posts `failing` names, counted from 1. */
 function fakePort(failing: number[] = []) {
@@ -78,4 +79,47 @@ test("posts nothing on a port the page closed before the reply, and disconnects 
   other.send({ type: "no such request" });
   expect(other.disconnect).toHaveBeenCalledOnce();
   expect(other.posted).toEqual([]);
+});
+
+test("keeps the background running until the answer, and only up to the limit without one", async () => {
+  vi.useFakeTimers();
+  try {
+    const keepAlive = vi.fn();
+    let finish: () => void = () => {};
+    const answered = keptRunning(new Promise<void>((resolve) => (finish = resolve)), keepAlive);
+    await vi.advanceTimersByTimeAsync(KEEP_ALIVE_MS * 3);
+    expect(keepAlive).toHaveBeenCalledTimes(3);
+    finish();
+    await answered;
+    await vi.advanceTimersByTimeAsync(KEEP_ALIVE_MS * 3);
+    expect(keepAlive).toHaveBeenCalledTimes(3);
+
+    keepAlive.mockClear();
+    void keptRunning(new Promise(() => {}), keepAlive);
+    await vi.advanceTimersByTimeAsync(ANSWER_LIMIT_MS);
+    const calls = keepAlive.mock.calls.length;
+    expect(calls).toBeGreaterThan(1);
+    await vi.advanceTimersByTimeAsync(ANSWER_LIMIT_MS);
+    expect(keepAlive).toHaveBeenCalledTimes(calls);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("passes the answer on when a timer can't be set, and leaves no interval running", async () => {
+  vi.useFakeTimers();
+  try {
+    for (const timer of ["setInterval", "setTimeout"] as const) {
+      const refused = vi.spyOn(globalThis, timer).mockImplementation(() => {
+        throw new Error("no timers");
+      });
+      const keepAlive = vi.fn();
+      const answered = keptRunning(Promise.resolve("answer"), keepAlive);
+      refused.mockRestore();
+      expect(vi.getTimerCount()).toBe(0);
+      expect(await answered).toBe("answer");
+    }
+  } finally {
+    vi.useRealTimers();
+  }
 });

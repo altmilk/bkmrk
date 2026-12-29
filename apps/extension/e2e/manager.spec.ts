@@ -1655,7 +1655,8 @@ test("a search reply for text the field no longer holds leaves the list as it is
   const manager = await context.newPage();
   await manager.clock.install();
   await manager.goto(managerUrl(extensionId));
-  await expect(manager.getByRole("status")).toHaveText("4 bookmarks");
+  // The first list waits while the engine builds the index and flushes its files, which takes seconds on a busy disk.
+  await expect(manager.getByRole("status")).toHaveText("4 bookmarks", { timeout: 30_000 });
   await expect.poll(() => titles(manager)).toHaveLength(4);
   await holdWrites(extensionPage, ["log"]);
   await searchField(manager).fill("zeppelins");

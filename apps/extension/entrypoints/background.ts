@@ -41,7 +41,7 @@ import { serveCollector } from "../lib/post-saves.ts";
 import { PostSessions } from "../lib/post-sessions.ts";
 import { COLLECTOR, PICKER, POSTS_PORT } from "../lib/posts-protocol.ts";
 import { DATABASE, EDIT_PORT, isRequest, LINK_CHECK_PORT, REQUEST_PORT, RULE_EDIT_PORT, RULE_JOB_PORT, SITE_ACCESS, TAB_ACCESS, type PostSaveOptions, type Reply, type Request, type Result } from "../lib/protocol.ts";
-import { serveRequest } from "../lib/request-port.ts";
+import { keptRunning, serveRequest } from "../lib/request-port.ts";
 import { RuleJobs } from "../lib/rule-jobs.ts";
 import { readsEveryResponse, setRuleReads } from "../lib/rule-fetch.ts";
 import { OffscreenRunner, FrameRunner } from "../lib/rule-runner.ts";
@@ -383,13 +383,14 @@ function origin(url: string | undefined): Origin {
 }
 
 function answer(message: Request, url: string | undefined): Promise<Reply> {
-  return handle(services, message, origin(url)).then(
+  const answering = handle(services, message, origin(url)).then(
     (result): Reply => ({ ok: true, result }),
     (error: unknown): Reply => {
       console.error(`${message.type} failed:`, error);
       return { ok: false, error: error instanceof Error ? error.message : String(error) };
     },
   );
+  return keptRunning(answering, keepAlive);
 }
 
 const markListeners = {
