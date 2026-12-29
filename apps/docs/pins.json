@@ -6,7 +6,7 @@
     {
       "source": "docs/SEARCH-SYNTAX.md",
       "section": "Words",
-      "sha256": "5318bc9d3fe814d14333b39f2ee0d8c7b080eac79dbe93de9a93b70934efc34c"
+      "sha256": "4c415404d31afaf3af8d38fa6d9fa7f4faad0856718e8606c93b81a429444d84"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",
@@ -23,19 +23,19 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "An `install` from `runtime.onInstalled`",
-      "sha256": "6980f1efec29fbe9d20dacaf1f57dc3cc1cefc90b9b66e249f850443ce86cdb7"
+      "sha256": "7164b5d1185e7c615771a413e549590035657e839e3dcd2b5f7aaf905ccbafb8"
     },
     {
       "source": "docs/ARCHITECTURE.md",
       "section": "Saving pages",
       "block": "The context menu's items",
-      "sha256": "af7deb00c1e0547d54bac43eeee59e9f4bc12039cb6977a5f6fb4a7bcd2982c7"
+      "sha256": "f696ba06fc19547170a1fa82c1366304bfabacac35894c831e22274a088263e9"
     },
     {
       "source": "docs/ARCHITECTURE.md",
       "section": "Keys, theme, and styles",
       "block": "The manager's and the popup's keys live in one table",
-      "sha256": "62f664885a371a7e7082e467b195595a6e3c87c5ecc88e54caaa243c9dc4ae6a"
+      "sha256": "e4ddcccecba0b3fa16d27ebe44ef8e56ff8b51b0f73f6a3a22b40ffc7b3c88fe"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -63,7 +63,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Saving pages",
       "block": "The context menu's items",
-      "sha256": "af7deb00c1e0547d54bac43eeee59e9f4bc12039cb6977a5f6fb4a7bcd2982c7"
+      "sha256": "f696ba06fc19547170a1fa82c1366304bfabacac35894c831e22274a088263e9"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -74,7 +74,7 @@
     {
       "source": "docs/RULE-API.md",
       "section": "When a rule runs",
-      "sha256": "d965b6ece08b2fa6ba5d2c3b37b7a4394373b7661b758f83a25bec441968d4de"
+      "sha256": "8ac13f9cde64858ac0c3926969e6516d97b9911bfe8f403eee09c0575e53bfa8"
     },
     {
       "source": "docs/PERMISSIONS.md",
@@ -101,7 +101,7 @@
     {
       "source": "docs/RULE-API.md",
       "section": "Suggested tags",
-      "sha256": "342b68d5e358ad7fff0520956b8a43c733dbf07db81adcb72e2525073521fe5e"
+      "sha256": "c98e1f308eb68e4349612e544a5b1e500eb5e9d9a0d277468a7c8d174a1d3acd"
     }
   ],
   "keyboard-shortcuts.mdx": [
@@ -115,7 +115,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Keys, theme, and styles",
       "block": "The manager's and the popup's keys live in one table",
-      "sha256": "62f664885a371a7e7082e467b195595a6e3c87c5ecc88e54caaa243c9dc4ae6a"
+      "sha256": "e4ddcccecba0b3fa16d27ebe44ef8e56ff8b51b0f73f6a3a22b40ffc7b3c88fe"
     }
   ],
   "how-it-works.md": [
@@ -135,7 +135,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Search",
       "block": "The search index is a Tantivy",
-      "sha256": "34b792f63fb33301c4c6ea558fd0a89f2f2a96b6ae3aa1cf3f5258bd8b78e4d4"
+      "sha256": "8052fe0f0827a997e0cdaf74f45f67c1a696ce24c502eaf00410da3931f89f54"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -152,13 +152,13 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Link health",
       "block": "Link health (`LinkChecks`",
-      "sha256": "676e8c39b547a199f519433e083616cb15ed63e867cab9c5f64b7977f8308e7e"
+      "sha256": "78037c1a6e1f82dab7824a41d0c3b14997e68ee729a2948f4372cc0dddcd1137"
     }
   ],
   "import-export.md": [
     {
       "source": "docs/IMPORT-FORMATS.md",
-      "sha256": "f335c59d29d304fe30cd05f44ee2ecbe97470748484d0d1ebd97f2c303b20c22"
+      "sha256": "427881ffe2a95a27d8bb2c76f4f2d423fb5f0ef381b7142b9b39679c43ae7629"
     }
   ],
   "permissions.mdx": [
@@ -170,7 +170,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "0f43b7e48dabc9288f5f95141d148226e514e9df759269012fd057a85c0bcd89"
+      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
     }
   ],
   "privacy.mdx": [
@@ -189,17 +189,17 @@
     {
       "source": "docs/RULE-API.md",
       "section": "fetch",
-      "sha256": "4c46be8207990e948031b70f39fb04f64e53eadf3d8ea3b45f6615d8095fda76"
+      "sha256": "d31c561709629ee19bcc990c309549cb9aa63d9f876dfb87af2bb2f5b6e66ccf"
     },
     {
       "source": "docs/store/privacy-policy.md",
       "section": "What bkmrk stores, and where",
-      "sha256": "8c550698c8879ae2218c03670363ef504aa95cacccde983524ca95e333c584b7"
+      "sha256": "4a8c5bf68b2de5b54e8ca8a79a4d2083e00a2f5ac46575555b796bb59e1e1b5f"
     },
     {
       "source": "docs/store/privacy-policy.md",
       "section": "What leaves your device",
-      "sha256": "01e6bf74747ddd444ad380bba8f0f9bb7e6ec9bbd1c9e4caafad3f3211a53be4"
+      "sha256": "3198fdb45675f86c0bae17a97966ed0505047b4d0e1a91a2847c70a7b32285e5"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -213,19 +213,19 @@
     {
       "source": "docs/RULE-API.md",
       "section": "When a rule runs",
-      "sha256": "d965b6ece08b2fa6ba5d2c3b37b7a4394373b7661b758f83a25bec441968d4de"
+      "sha256": "8ac13f9cde64858ac0c3926969e6516d97b9911bfe8f403eee09c0575e53bfa8"
     },
     {
       "source": "docs/RECIPES.md",
-      "block": "bkmrk ships these rules",
-      "sha256": "c96ac42dea3be8577570f66636df3e4103833fb5062066d2ef1d3a76801f76a5"
+      "block": "bkmrk comes with these rules",
+      "sha256": "ffe7fb67ab29bfa87b9d92527e5b65e1ae4fd85cbb8c50a051a8c543c9e3000b"
     }
   ],
   "rules/network.md": [
     {
       "source": "docs/RULE-API.md",
       "section": "fetch",
-      "sha256": "4c46be8207990e948031b70f39fb04f64e53eadf3d8ea3b45f6615d8095fda76"
+      "sha256": "d31c561709629ee19bcc990c309549cb9aa63d9f876dfb87af2bb2f5b6e66ccf"
     },
     {
       "source": "docs/RULE-API.md",
@@ -236,19 +236,19 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "0f43b7e48dabc9288f5f95141d148226e514e9df759269012fd057a85c0bcd89"
+      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
     }
   ],
   "rules/safeguards.md": [
     {
       "source": "docs/RULE-API.md",
       "section": "The changes",
-      "sha256": "a87647d886637d3ebbd9074dea2d1dc6271047dacde304a704dac848249f9f70"
+      "sha256": "26560e242ebffadf0025d2e8e90861594337f71c27c9840b6027376dc0d3663b"
     },
     {
       "source": "docs/RULE-API.md",
       "section": "When a rule runs",
-      "sha256": "d965b6ece08b2fa6ba5d2c3b37b7a4394373b7661b758f83a25bec441968d4de"
+      "sha256": "8ac13f9cde64858ac0c3926969e6516d97b9911bfe8f403eee09c0575e53bfa8"
     },
     {
       "source": "docs/RULE-API.md",
@@ -261,7 +261,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Import, export, backups, and copies",
       "block": "Automatic backups are Off, Daily, or Weekly",
-      "sha256": "9a82ee9b2aa1080ede4ef44b4d7004219b06cf6fe4e42caaacc0361afe89495c"
+      "sha256": "7c6a2cde300f8d79bd80e91c0b0ee94e856712cde0c12bce1b57f1e3b7acabee"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -279,7 +279,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "0f43b7e48dabc9288f5f95141d148226e514e9df759269012fd057a85c0bcd89"
+      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
     }
   ],
   "link-health.md": [
@@ -287,13 +287,13 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Link health",
       "block": "Link health (`LinkChecks`",
-      "sha256": "676e8c39b547a199f519433e083616cb15ed63e867cab9c5f64b7977f8308e7e"
+      "sha256": "78037c1a6e1f82dab7824a41d0c3b14997e68ee729a2948f4372cc0dddcd1137"
     },
     {
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "0f43b7e48dabc9288f5f95141d148226e514e9df759269012fd057a85c0bcd89"
+      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",
@@ -306,7 +306,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Typed details",
       "block": "Typed details are what",
-      "sha256": "2150d8d50266c547cf79b584e2736890b44b2f60581c7ecbfbaeb69125dc8709"
+      "sha256": "f49a7c95a6fb113359b58a303fbd4dcbbe8bbaef3968a9b75e5d110938caf200"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",
@@ -316,7 +316,7 @@
     {
       "source": "docs/RULE-API.md",
       "section": "Details",
-      "sha256": "7157dc443f3bfacb9f868a1841727715bc441b4f03071a33643938ff547e0de3"
+      "sha256": "4c462873b3d876790fc822ebf94e840de2f475b700e952b15d5ce898b087c82b"
     }
   ],
   "posts.md": [
@@ -324,7 +324,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Typed details",
       "block": "Posts are typed details",
-      "sha256": "d8085659005ca63f184974d34e9ac680a221b303d4f9a1fbd86d8b238e73b72e"
+      "sha256": "5e197a3c116dd37c8c18f68d75a379b94e29effd6c08f416cfdfe004753037a6"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",

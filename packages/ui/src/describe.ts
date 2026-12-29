@@ -118,7 +118,7 @@ export function undoText(result: UndoResult, redo: boolean): string {
     case "expired":
       return redo ? "That change is too old to redo." : "That change is too old to undo.";
     case "dropped":
-      return "That change was dropped to save space.";
+      return "That change was deleted to save space.";
     case "missing":
       return redo ? "Nothing to redo." : "Nothing to undo.";
     case "done":

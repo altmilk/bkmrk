@@ -258,7 +258,7 @@ test("file-into-collection files a bookmark held 32 deep, and a path of 10 names
   const replica = new Replica(deviceA);
   const [rule, bookmark] = [replica.newId(), replica.newId()];
   await replica.apply([
-    { kind: "rule", type: "create", id: rule, set: { name: "File into a collection" } },
+    { kind: "rule", type: "create", id: rule, set: { name: "Add to a collection by site" } },
     { kind: "bookmark", type: "create", id: bookmark, set: { address: "https://docs.python.org/3/" } },
   ]);
   const plan = await planChanges(replica, [{ bookmark, changes: result.changes }], replica.newId);
@@ -340,7 +340,7 @@ function recipesPage(): string {
   const intro = [
     "# Recipes",
     "",
-    "bkmrk ships these rules. Pick one from New rule, or from the Rules view while you have no rules. It becomes your own rule to edit, and stays off and without network access until you turn them on. The settings to change are the constants at the top of the code.",
+    "bkmrk comes with these rules. Pick one from New rule, or from the Rules view while you have no rules. It becomes your own rule to edit, and stays off and without network access until you turn them on. You can change its settings at the top of the code.",
     "",
     "`packages/rules/src/recipes.test.ts` runs every recipe and checks this page against `packages/rules/src/recipes/`; `WRITE_RECIPES=1 pnpm vitest run --project node recipes` writes it again.",
   ];
@@ -349,7 +349,7 @@ function recipesPage(): string {
     if (item.details !== undefined) lines.push(item.details, "");
     lines.push(item.trigger.type === "manual" ? "Runs only when you run it." : `Runs ${triggerText(item)} once you turn it on.`, "");
     if (item.permissions.includes("network")) lines.push("Needs network access: set the editor's Network to On.", "");
-    lines.push("| Constant | Sets |", "|---|---|", ...settings(item).map(({ name, text }) => `| \`${name}\` | ${text.replace(/"([\w.-]+\.\w+)"/g, "`$1`")} |`), "");
+    lines.push("| Setting | What it does |", "|---|---|", ...settings(item).map(({ name, text }) => `| \`${name}\` | ${text.replace(/"([\w.-]+\.\w+)"/g, "`$1`")} |`), "");
     lines.push("```js", item.code.trimEnd(), "```");
     return lines.join("\n");
   });

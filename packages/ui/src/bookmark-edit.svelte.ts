@@ -42,6 +42,9 @@ export class BookmarkEdit {
   readonly #drafted = { title: false, address: false, notes: false };
   // The stored versions the fields show, which the background holds as the drafts' bases.
   readonly #known: Partial<Record<EditField, string>> = {};
+  // The text of each field's latest commit, until the bookmark shows that write. `version` is the stored version the
+  // commit's reply named.
+  readonly #sent: Partial<Record<EditField, { text: string; version?: string } | undefined>> = {};
   // The section of the element that opened the picker. Its add button takes focus when that element leaves the page, as an
   // unchecked tag's chip does.
   #anchorSection: string | undefined;
@@ -79,15 +82,25 @@ export class BookmarkEdit {
     return this.#bookmark.id;
   }
 
-  shown(field: EditField): string {
-    return this.#shown[field];
+  /** The field's text without its typing: what the latest commit sent, or the stored value once the bookmark shows it. */
+  saved(field: EditField): string {
+    return this.#sent[field]?.text ?? this.#shown[field];
+  }
+
+  /** Whether the bookmark shows the write that made `version`, or a later one. A field's versions, compared as strings, are in the order of its writes. */
+  #shows(field: EditField, version: string): boolean {
+    return (this.#known[field] ?? "") >= version;
   }
 
   #follow(id: string, stored: Record<EditField, string>, versions: BookmarkRow["versions"]) {
     const based: Partial<Record<EditField, string>> = {};
     const kept: Partial<Record<EditField, string>> = {};
     for (const field of FIELDS) {
-      const typing = this.values[field] !== this.#shown[field] && this.values[field] !== stored[field];
+      const sent = this.#sent[field];
+      const landed = sent?.version !== undefined && versions[field] >= sent.version;
+      if (landed) this.#sent[field] = undefined;
+      // Until a commit's write lands, the stored value can be older than the field's text.
+      const typing = this.values[field] !== stored[field] && ((sent !== undefined && !landed) || this.values[field] !== (sent?.text ?? this.#shown[field]));
       if (!typing) this.values[field] = stored[field];
       this.#shown[field] = stored[field];
       if (this.#known[field] === versions[field]) continue;
@@ -101,8 +114,9 @@ export class BookmarkEdit {
   }
 
   draft(field: EditField, value: string) {
-    // Text typed back to the stored value is no edit, so the background drops the field's draft.
-    this.#drafted[field] = value !== this.#shown[field];
+    // Text typed back to the stored value is no edit, so the background drops the field's draft. While a commit's write
+    // is on its way, the stored value is about to change, so any text is an edit.
+    this.#drafted[field] = this.#sent[field] !== undefined || value !== this.#shown[field];
     if (this.#drafted[field]) this.#options.edits.draft(this.#id, { [field]: value });
     else {
       this.#options.edits.base(this.#id, { [field]: this.#known[field] });
@@ -113,20 +127,30 @@ export class BookmarkEdit {
   async commit(): Promise<AddressProblem | undefined> {
     const sent = { ...this.values };
     const sentFields = { ...this.#drafted };
+    const writes = FIELDS.flatMap((field) => (sentFields[field] ? [{ field, write: (this.#sent[field] = { text: sent[field] }) }] : []));
     this.#drafted.title = this.#drafted.address = this.#drafted.notes = false;
     try {
       const result = await this.#options.edits.commit();
       this.failed = undefined;
       for (const sentField of FIELDS) if (sentFields[sentField]) this.unwritten[sentField] = false;
+      for (const { field, write } of writes) {
+        if (this.#sent[field] !== write) continue;
+        const landing = result.status === "saved" && !(field === "address" && result.problem !== undefined) && !this.#shows(field, result.bookmark.versions[field]);
+        this.#sent[field] = landing ? { text: result.bookmark[field], version: result.bookmark.versions[field] } : undefined;
+      }
       // The write's change notice updates the bookmark; a deleted bookmark's notice replaces the view with a not-found note.
       if (result.status !== "saved") return undefined;
       // The background tidies what it stores, such as the title's whitespace and the address. Typing since the commit stays.
-      if (sentFields.title && this.values.title === sent.title) this.values.title = result.bookmark.title;
-      if (sentFields.notes && this.values.notes === sent.notes) this.values.notes = result.bookmark.notes;
-      if (sentFields.address && this.values.address === sent.address && result.problem === undefined) this.values.address = result.bookmark.address;
+      // A bookmark read since the commit can hold a later write than the reply.
+      const { bookmark } = result;
+      const stored = (field: EditField) => (this.#shows(field, bookmark.versions[field]) ? this.#shown[field] : bookmark[field]);
+      if (sentFields.title && this.values.title === sent.title) this.values.title = stored("title");
+      if (sentFields.notes && this.values.notes === sent.notes) this.values.notes = stored("notes");
+      if (sentFields.address && this.values.address === sent.address && result.problem === undefined) this.values.address = stored("address");
       return sentFields.address ? result.problem : undefined;
     } catch (error) {
       this.#options.report(error);
+      for (const { field, write } of writes) if (this.#sent[field] === write) this.#sent[field] = undefined;
       this.#drafted.title ||= sentFields.title;
       this.#drafted.address ||= sentFields.address;
       this.#drafted.notes ||= sentFields.notes;
@@ -136,10 +160,11 @@ export class BookmarkEdit {
   }
 
   dropTitle(): string | undefined {
-    if (this.values.title === this.#shown.title) return undefined;
+    const saved = this.saved("title");
+    if (this.values.title === saved) return undefined;
     const typed = this.values.title;
-    this.values.title = this.#shown.title;
-    this.draft("title", this.#shown.title);
+    this.values.title = saved;
+    this.draft("title", saved);
     return typed;
   }
 

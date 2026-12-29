@@ -327,7 +327,7 @@ test("editing the code or the scope after a test marks its results stale and tur
   await expect(headline(manager)).toHaveText("5 would change");
 
   await choose(manager, "On", "web");
-  await expect(headline(manager)).toHaveText("The bookmarks to test changed since this test");
+  await expect(headline(manager)).toHaveText("You picked different bookmarks since this test");
   await expect(applyButton(manager)).toBeDisabled();
   await manager.getByRole("button", { name: "Test", exact: true }).click();
   await expect(applyButton(manager)).toHaveAccessibleName("Apply to 1");
@@ -430,7 +430,7 @@ test("a rule deleted from its editor comes back with the bar's Undo", async ({ o
   await more(manager, "Delete");
   const dialog = manager.getByRole("dialog", { name: "Delete “Doomed”?" });
   await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
-  await expect(dialog).toContainText("What it already changed stays. History keeps its runs.");
+  await expect(dialog).toContainText("Changes it already made will stay, and so will its runs in History.");
   await dialog.getByRole("button", { name: "Delete" }).click();
   await expect(manager).toHaveURL(/view=rules$/);
   await expect(manager.getByRole("heading", { name: "No rules yet" })).toBeVisible();
@@ -567,7 +567,7 @@ test("typing in the code field over code another tab saves asks which to keep, a
   await expect(conflict).toBeVisible();
   expect((await storedRules(withStore))[0]?.code).toBe("export default () => {}; // theirs");
 
-  await conflict.getByRole("button", { name: "Keep my typing" }).click();
+  await conflict.getByRole("button", { name: "Keep my version" }).click();
   await expect(conflict).toHaveCount(0);
   await first.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(async () => (await storedRules(withStore))[0]?.code).toBe("export default () => {}; // mine");
@@ -577,7 +577,7 @@ test("typing in the code field over code another tab saves asks which to keep, a
   await setCode(second, "export default () => {}; // theirs again");
   await second.keyboard.press("ControlOrMeta+s");
   await expect(conflict).toBeVisible();
-  await conflict.getByRole("button", { name: "Use the saved code" }).click();
+  await conflict.getByRole("button", { name: "Use the saved version" }).click();
   await expect(code(first)).toContainText("// theirs again");
   await expect(ruleStatus(first)).toHaveText(/^Saved/);
   await first.close();
@@ -598,7 +598,7 @@ test("leaving a rule while its code conflict waits keeps the typing: Escape, the
   await second.close();
 
   const conflict = first.getByRole("alert").filter({ hasText: "The saved code changed while you were typing." });
-  const keep = conflict.getByRole("button", { name: "Keep my typing" });
+  const keep = conflict.getByRole("button", { name: "Keep my version" });
   await expect(conflict).toBeVisible();
   const address = first.url();
   const stays = async () => {
@@ -812,7 +812,7 @@ test("a tag chosen as the test's bookmarks that no bookmark has any more leaves 
 
   await send(extensionPage, { type: "removeTag", tag: "web" });
   await expect(pill(manager, "On")).toHaveAccessibleName(/^On All /);
-  await expect(headline(manager)).toHaveText("The bookmarks to test changed since this test");
+  await expect(headline(manager)).toHaveText("You picked different bookmarks since this test");
   await expect(applyButton(manager)).toBeDisabled();
   await manager.getByRole("button", { name: "Test", exact: true }).click();
   await expect(applyButton(manager)).toHaveAccessibleName("Apply to 5");

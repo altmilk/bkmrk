@@ -47,7 +47,7 @@
   </div>
 {:else if shown && info}
   <div class="strip" role="note">
-    <p>{info.saved === undefined ? "No backup yet." : "No backup in 30 days."} Your library lives only in this browser.</p>
+    <p>{info.saved === undefined ? "No backup yet." : "No backup in 30 days."} Your library is only in this browser.</p>
     <button type="button" class="btn sm quiet" onclick={onsettings}>Turn on backups</button>
     <button type="button" class="btn sm quiet" onclick={onexport}>Export now</button>
     <button type="button" class="btn sm quiet icon" aria-label="Dismiss" title="Dismiss" onclick={() => void dismiss()}><Icon name="x" size={15} /></button>

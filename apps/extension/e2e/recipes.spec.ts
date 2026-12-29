@@ -49,20 +49,20 @@ test("New rule offers a blank rule and every recipe, and a recipe becomes an ord
   await expect(dialog.getByRole("button", { name: /^Tag by site/ })).toContainText("On save");
   await expect(dialog.getByRole("button", { name: /^Flag dead links/ })).toContainText("On demand · Needs network");
   await expect(dialog.getByRole("button", { name: /^Archive unread after 30 days/ })).toContainText("Daily · All");
-  await expect(dialog).toContainText("A recipe becomes your rule, switched off. Test it, then turn it on.");
+  await expect(dialog).toContainText("Pick a recipe to get your own copy. It starts turned off, so you can test it first.");
   await manager.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(newRule).toBeFocused();
   expect(await storedRules(withStore)).toEqual([]);
 
   await newRule.click();
-  await dialog.getByRole("button", { name: /^Resurface something old/ }).click();
+  await dialog.getByRole("button", { name: /^Resurface old bookmarks/ }).click();
   await expect(nameField(manager)).toBeFocused();
-  await expect(nameField(manager)).toHaveValue("Resurface something old");
+  await expect(nameField(manager)).toHaveValue("Resurface old bookmarks");
   await expect(manager).toHaveURL(/\?view=rules&rule=/);
   const id = new URL(manager.url()).searchParams.get("rule");
   expect(await storedRules(withStore)).toEqual([
-    expect.objectContaining({ id, name: "Resurface something old", code: recipeCode("resurface"), permissions: [], trigger: { type: "schedule", everyMinutes: 7 * 24 * 60, view: { type: "all" } }, enabled: false }),
+    expect.objectContaining({ id, name: "Resurface old bookmarks", code: recipeCode("resurface"), permissions: [], trigger: { type: "schedule", everyMinutes: 7 * 24 * 60, view: { type: "all" } }, enabled: false }),
   ]);
   await expect(pill(manager, "Runs")).toHaveAccessibleName(/^Runs On a schedule/);
   await expect(pill(manager, "Repeats")).toHaveAccessibleName(/^Repeats Weekly/);
@@ -84,7 +84,7 @@ test("the empty Rules view offers the recipes, and a recipe tests and applies on
   const manager = await openManager();
   await item(manager, "Rules").click();
   await expect(manager.getByRole("heading", { name: "No rules yet" })).toBeVisible();
-  await expect(manager.getByText("Small scripts that tag, file, and prune: on save, on a schedule, or when you run them.")).toBeVisible();
+  await expect(manager.getByText("Rules are small scripts that tag and organize your bookmarks. They can run when you save, on a schedule, or when you run them yourself.")).toBeVisible();
   await expect(choices(manager)).toHaveCount(13);
   await manager.getByRole("button", { name: /^Tag GitHub repositories/ }).click();
   await expect(nameField(manager)).toHaveValue("Tag GitHub repositories");
@@ -179,7 +179,7 @@ test("rules made from recipes export with their triggers and import off and with
   const chooser = manager.waitForEvent("filechooser");
   await manager.getByRole("button", { name: "Choose a file" }).click();
   await (await chooser).setFiles({ name: "bkmrk.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(exported)) });
-  await expect(manager.getByText("Rules import turned off and without network access. Their triggers start once you turn them on.")).toBeVisible();
+  await expect(manager.getByText("Imported rules start turned off, without network access. They won't run on their own until you turn them on.")).toBeVisible();
   await manager.getByRole("button", { name: /^Import/ }).last().click();
   await expect.poll(made).toEqual([
     { ...archive, permissions: [], enabled: false },

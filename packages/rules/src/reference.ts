@@ -27,11 +27,11 @@ const BOOKMARK: { [K in keyof BookmarkView]-?: [type: string, holds: string] } =
   params: ["`[name, value][]`", 'The query\'s pairs, decoded, in address order: `[["q", "café"]]`'],
   title: ["string", "The title"],
   notes: ["string", "The notes"],
-  tags: ["string[]", "The tags, sorted. bkmrk stores tags lowercase; another device's tags arrive as it stored them"],
-  collections: ["string[][]", 'Each collection that holds the bookmark, as the names from a top-level collection down to it, sorted: `[["Reading", "Later"], ["Work"]]`. Collections nest at most 32 deep; one that changes merged from several devices put deeper shows beside its ancestor at the 32nd level, so a path holds at most 32 names'],
+  tags: ["string[]", "The tags, sorted. bkmrk stores tags lowercase; tags from another device stay as that device stored them"],
+  collections: ["string[][]", 'Each collection the bookmark is in, as the names from a top-level collection down to it, sorted: `[["Reading", "Later"], ["Work"]]`. Collections nest at most 32 deep; one that changes merged from several devices put deeper shows beside its ancestor at the 32nd level, so a path holds at most 32 names'],
   text: [
     "string",
-    'The page\'s readable text that bkmrk saved with the bookmark, a line per paragraph, with each code block\'s lines, indentation, and blank lines as the page shows them, between blank lines; a snippet\'s is each file\'s name on a line, then its code; or `""` when it holds none: the page had none, its capture hadn\'t finished when the rule ran, or the user removed it',
+    'The page\'s readable text that bkmrk saved with the bookmark, a line per paragraph, with each code block\'s lines, indentation, and blank lines as the page shows them, between blank lines; a snippet\'s is each file\'s name on a line, then its code; or `""` when there is none: the page had none, its capture hadn\'t finished when the rule ran, or the user removed it',
   ],
   archived: ["boolean", "Whether the bookmark is archived"],
   starred: ["boolean", "Whether the bookmark is starred"],
@@ -49,7 +49,7 @@ const BOOKMARK: { [K in keyof BookmarkView]-?: [type: string, holds: string] } =
   ],
   link: [
     "object or `null`",
-    'What this browser\'s link checks last found at the address, while Check links is on: `{ status, checkedAt, finalAddress }`. `status` is `"ok"`, `"broken"` (checks on different days agree the page is gone), `"moved"` (they agree it now redirects to `finalAddress`), `"pending"` (a check found it gone or moved, and a check on another day must agree), `"unknown"` (the last check couldn\'t tell: the site asked for sign-in, turned the check away, had a server error, or didn\'t answer), `"redirects"` (the address redirects, and the checks don\'t follow redirects), or `"skipped"` (a local or private address, never checked); `checkedAt` is when the last check ran, in milliseconds since the Unix epoch; `finalAddress`, where present, is where the address now leads, its origin and path. Only with Follow redirects on do checks find `"moved"` and `finalAddress`. `null` while Check links is off and before the first check. Each browser checks on its own, so another device\'s rule run can read another value',
+    'What this browser\'s link checks last found at the address, while Check links is on: `{ status, checkedAt, finalAddress }`. `status` is `"ok"`, `"broken"` (checks on different days agree the page is gone), `"moved"` (they agree it now redirects to `finalAddress`), `"pending"` (a check found it gone or moved, and a check on another day must agree), `"unknown"` (the last check couldn\'t tell: the site asked for sign-in, blocked the check, had a server error, or didn\'t respond), `"redirects"` (the address redirects, and the checks don\'t follow redirects), or `"skipped"` (a local or private address, never checked); `checkedAt` is when the last check ran, in milliseconds since the Unix epoch; `finalAddress`, where present, is where the address now leads, its origin and path. Only with Follow redirects on do checks find `"moved"` and `finalAddress`. `null` while Check links is off and before the first check. Each browser checks on its own, so another device\'s rule run can read another value',
   ],
 };
 
@@ -106,7 +106,7 @@ const DETAILS: Record<DetailsType, Record<string, [type: string, holds: string]>
     quoted: ["`{ author, text, truncated, permalink }`", "The post it quotes, one level deep; every field is optional"],
     replyTo: ["`{ handle, permalink }`", "The post it replies to; both fields are optional"],
     counts: ["`{ replies, reposts, likes, views, readAt }`", "The counts the page showed, and when bkmrk read them; every field is optional"],
-    media: ["`{ images, videos, alt }`", "How many images and videos it holds, and the alt text of those that have one"],
+    media: ["`{ images, videos, alt }`", "How many images and videos it has, and the alt text of those that have one"],
     lang: ["string", "The language the page states for the text, as a BCP 47 tag"],
   },
   video: {
@@ -149,7 +149,7 @@ const DETAILS: Record<DetailsType, Record<string, [type: string, holds: string]>
   paper: {
     title: ["string", "The work's title; always present"],
     authors: ["string[]", "Its authors' names in the page's order, as the page writes them, such as `\"Ferro, Ana\"` or `\"Ana Ferro\"`; at most 50"],
-    authorCount: ["number", "How many authors the page lists, when that is more than `authors` holds"],
+    authorCount: ["number", "How many authors the page lists, when that is more than `authors` has"],
     venue: ["string", "The journal, the conference or proceedings, or the preprint server, such as `\"arXiv\"`"],
     date: ["string", "When it was published, to the precision the page states: `\"2017\"`, `\"2017-06\"`, or `\"2017-06-12\"`"],
     abstract: ["string", "The abstract with its line breaks"],
@@ -297,10 +297,10 @@ const DETAILS: Record<DetailsType, Record<string, [type: string, holds: string]>
 };
 
 const CHANGES: { [K in keyof RuleChanges]-?: [type: string, does: string] } = {
-  addTags: ["string[]", "Adds tags. Each tag is trimmed, has its runs of white space collapsed to one space, and is lowercased; it holds 1 to 100 characters"],
+  addTags: ["string[]", "Adds tags. Each tag is trimmed, has its runs of white space collapsed to one space, and is lowercased; it has 1 to 100 characters"],
   removeTags: [
     "string[]",
-    "Removes tags, normalized the same way. A tag the bookmark holds in that form goes; when it doesn't hold that form, each tag it holds that normalizes to it goes, such as a `News` another device stored",
+    "Removes tags, normalized the same way. If the bookmark has the tag in that form, that tag is removed. If not, every tag it has that normalizes to that form is removed, such as a `News` another device stored",
   ],
   title: ["string", "Sets the title, on one line, trimmed; at most 2,000 characters"],
   notes: ["string", "Sets the notes; at most 100,000 characters"],
@@ -360,13 +360,13 @@ export const RULE_REFERENCE = {
   bookmark: fields(BOOKMARK),
   kindsIntro:
     "`kinds` names the type and each more general kind it belongs to, so a rule can match a family of types: `bookmark.kinds.includes(\"article\")` matches articles and papers. A type that no row below names has only itself in `kinds`.",
-  suggested: `\`suggestedTags\` holds tags you already use that bkmrk suggests from your own library on this device, never a new tag. They come from the bookmarks whose title, page text, and details are most like this one's, from a tag most of the tagged bookmarks on its site carry (at least 3), from the page's own keywords that are already tags, and, weakly, from bookmarks of its type. A library with fewer than 5 tagged bookmarks suggests nothing. Every save rule's run reads them. A Test, Apply, Run rule, or scheduled run reads them when it covers at most ${SUGGEST_RUN_LIMIT} bookmarks and gives every bookmark \`[]\` when it covers more. Only a rule whose code holds the word \`suggestedTags\` reads them; any other sees \`[]\`. When a rule that reads them gets none because its run covers too many bookmarks, the search index is building, or the read failed, the run says why.`,
+  suggested: `\`suggestedTags\` has tags you already use that bkmrk suggests from your own library on this device, never a new tag. They come from the bookmarks whose title, page text, and details are most like this one's, from a tag most of the tagged bookmarks on its site carry (at least 3), from the page's own keywords that are already tags, and, weakly, from bookmarks of its type. A library with fewer than 5 tagged bookmarks suggests nothing. Every save rule's run reads them. A Test, Apply, Run rule, or scheduled run reads them when it covers at most ${SUGGEST_RUN_LIMIT} bookmarks and gives every bookmark \`[]\` when it covers more. Only a rule whose code holds the word \`suggestedTags\` reads them; any other sees \`[]\`. When a rule that reads them gets none because its run covers too many bookmarks, the search index is building, or the read failed, the run says why.`,
   suggestRunLimit: SUGGEST_RUN_LIMIT,
   kinds: KINDS,
   kindsFuture:
     "A type's `kinds` never loses or reorders a kind. When bkmrk adds a type that narrows another, its `kinds` starts with itself and ends with the whole `kinds` of the other, as a paper's ends with an article's. A rule that tests `kinds` therefore keeps matching the same pages. No type is ever named `media`.",
   details:
-    "`details` holds the fields the page stated, and only those. Every field is optional unless its table says otherwise, and text is plain text. Only a post's permalinks hold an address, each on the site that showed the post. bkmrk reads details when the user saves a page from the toolbar button, the shortcut, Save page, or Save all tabs with page text, on Update from page, and, for posts, when the user saves a page's posts.",
+    "`details` has only the fields the page gave. Every field is optional unless its table says otherwise, and text is plain text. Only a post's permalinks hold an address, each on the site that showed the post. bkmrk reads details when the user saves a page from the toolbar button, the shortcut, Save page, or Save all tabs with page text, on Update from page, and, for posts, when the user saves a page's posts.",
   article: fields(DETAILS.article),
   product: fields(DETAILS.product),
   recipe: fields(DETAILS.recipe),
@@ -430,11 +430,11 @@ export function rulePrompt(shapes: readonly string[]): string {
     `The rule should: [describe what it should do]`,
     `## Rule API, version ${reference.version}`,
     reference.summary,
-    `### The bookmark\n\n| Field | Type | Holds |\n|---|---|---|\n${reference.bookmark.map(row).join("\n")}`,
+    `### The bookmark\n\n| Field | Type | What it is |\n|---|---|---|\n${reference.bookmark.map(row).join("\n")}`,
     `### Suggested tags\n\n${reference.suggested}`,
     `### Kinds\n\n${reference.kindsIntro}\n\n| Kind | Types | Is |\n|---|---|---|\n${reference.kinds.map(kindRow).join("\n")}\n\n${reference.kindsFuture}`,
     `### Details\n\n${reference.details}`,
-    ...(Object.keys(DETAILS) as DetailsType[]).map((type) => `#### ${type}\n\n| Field | Type | Holds |\n|---|---|---|\n${reference[type].map(row).join("\n")}`),
+    ...(Object.keys(DETAILS) as DetailsType[]).map((type) => `#### ${type}\n\n| Field | Type | What it is |\n|---|---|---|\n${reference[type].map(row).join("\n")}`),
     `### The changes\n\nAny other field makes the result invalid, and nothing changes.\n\n| Field | Type | Does |\n|---|---|---|\n${reference.changes.map(row).join("\n")}`,
     reference.collections,
     `### What a rule can use\n\n${reference.globals} ${reference.limits}`,

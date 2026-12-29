@@ -160,7 +160,7 @@ export function rulePage(entry: Entry): string {
     `<a href="/rules/gallery/${downloadName(entry)}" download>Download ${downloadName(entry)}</a>, or copy the code below. [Add a rule](/rules/gallery/#add-a-rule) says what to do with either.${entry.shipped ? " This rule also comes with bkmrk: in **Rules**, choose **New** and pick it." : ""}`,
     ...(constants.length === 0
       ? []
-      : ["## Settings", "The settings are the constants at the top of the code.", ["| Constant | Sets |", "|---|---|", ...constants.map(({ name, text }) => `| \`${name}\` | ${prose(text.replace(/"([\w.-]+\.\w+)"/g, "`$1`"))} |`)].join("\n")]),
+      : ["## Settings", "You can change these at the top of the code.", ["| Setting | What it does |", "|---|---|", ...constants.map(({ name, text }) => `| \`${name}\` | ${prose(text.replace(/"([\w.-]+\.\w+)"/g, "`$1`"))} |`)].join("\n")]),
     "## Code",
     codeBlock(entry.code),
   ].join("\n\n");
@@ -172,7 +172,7 @@ To add a rule you downloaded, open **Rules** in bkmrk's manager, choose **New**,
 
 To add one you copied, choose **New**, then **Blank rule**. Type a name, replace the code with the rule's, and set **Runs** to the run its page suggests.
 
-A rule you add starts switched off, with no network access. Read its code, change its settings if you like, and choose **Test** to see what it would change. Then turn on its **On** switch. If its page says it needs network access, turn on **Network** too.
+A rule you add starts turned off, with no network access. Read its code, change its settings if you like, and choose **Test** to see what it would change. Then turn on its **On** switch. If its page says it needs network access, turn on **Network** too.
 
 [Rule files](/rules/files/) covers the files, and [Network access](/rules/network/) what a rule can send.`;
 

@@ -88,7 +88,7 @@ export function ruleApi(): Doc {
 }
 
 export function referencePage(doc = ruleApi()): string {
-  const bookmark = withTable(doc, requireSection(doc, "The bookmark"), fieldTable(["Field", "Type", "Holds"], RULE_REFERENCE.bookmark));
+  const bookmark = withTable(doc, requireSection(doc, "The bookmark"), fieldTable(["Field", "Type", "What it is"], RULE_REFERENCE.bookmark));
   const kinds = withTable(doc, requireSection(doc, "Kinds"), kindTable());
   const changes = withTable(doc, requireSection(doc, "The changes"), fieldTable(["Field", "Type", "Does"], RULE_REFERENCE.changes));
   return [withoutSourceNotes(doc.intro), render(bookmark), render(kinds), render(detailsSection(doc)), render(changes), render(requireSection(doc, "What a rule can use"))].join("\n\n");
@@ -124,7 +124,7 @@ function detailsSection(doc: Doc): Section {
   }
   const bodies = subsections.map((sub, i) => {
     const [heading, fields] = DETAILS_TABLES[i] as (typeof DETAILS_TABLES)[number];
-    const checked = withTable(doc, { heading: `Details`, body: sub.slice(sub.indexOf("\n") + 1).trim() }, fieldTable(["Field", "Type", "Holds"], fields));
+    const checked = withTable(doc, { heading: `Details`, body: sub.slice(sub.indexOf("\n") + 1).trim() }, fieldTable(["Field", "Type", "What it is"], fields));
     return `### ${heading}\n\n${checked.body}`;
   });
   return { heading: part.heading, body: [intro.trim(), ...bodies].join("\n\n") };

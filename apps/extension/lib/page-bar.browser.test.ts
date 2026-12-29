@@ -50,10 +50,10 @@ test("each state's words", () => {
   expect(said(pickingStatus(undefined, false))).toBe("bkmrk · click a post · Esc to cancel");
   expect(said(pickingStatus({ posts: 8, wider: true }, false))).toBe("bkmrk · 8 selected · click the toolbar button to save");
   expect(said(pickingStatus({ posts: 8, wider: false }, false))).toBe("bkmrk · 8 selected · click the toolbar button to save");
-  expect(said(pickingStatus({ posts: 0, wider: true }, false))).toBe("bkmrk · 0 selected · click the toolbar button to try Wider");
+  expect(said(pickingStatus({ posts: 0, wider: true }, false))).toBe("bkmrk · 0 selected · click the toolbar button to try Bigger");
   expect(said(pickingStatus({ posts: 0, wider: false }, false))).toBe("bkmrk · 0 selected · click another post");
-  expect(said(pickingStatus({ posts: 8, wider: true }, true))).toBe("bkmrk · posts inside frames can't be picked");
-  expect(said(pickingStatus(undefined, false, true))).toBe("bkmrk · nothing repeats there; click inside a post");
+  expect(said(pickingStatus({ posts: 8, wider: true }, true))).toBe("bkmrk · bkmrk can't pick posts inside a frame");
+  expect(said(pickingStatus(undefined, false, true))).toBe("bkmrk · no other posts like that; click inside a post");
   expect(said(SAVING)).toBe("bkmrk · saving posts");
 });
 

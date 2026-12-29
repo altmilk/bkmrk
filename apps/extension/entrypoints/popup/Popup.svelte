@@ -219,7 +219,7 @@
       }
     }
     if (panel?.name === "posts" && posts !== undefined) return { mark: "posts", title: `Save ${plural(posts.count, "post", "posts")}`, sub: posts.host };
-    if (panel?.name === "teach" && posts !== undefined) return { mark: "pick", title: "Show bkmrk a post", sub: posts.host };
+    if (panel?.name === "teach" && posts !== undefined) return { mark: "pick", title: "Pick a post", sub: posts.host };
     if (panel?.name === "tabs") return { mark: "tabs", title: `Save ${plural(panel.count, "tab", "tabs")}`, sub: `${number.format(panel.count)} open` };
     switch (current.name) {
       case "saving":
@@ -857,7 +857,7 @@
         new AbortController().signal,
       );
       if (outcome === undefined) return;
-      if ("ask" in outcome) notice = { text: "Too long to copy here. Copy it from bkmrk.", failed: true };
+      if ("ask" in outcome) notice = { text: "This is too long to copy here. Open bkmrk to copy it.", failed: true };
       else notice = { text: outcome.bar, ...(!outcome.copied && { failed: true }) };
     } catch (error) {
       report(error);
@@ -992,7 +992,7 @@
       sessionReply?.({ type: "failed" });
       if (sessionLine !== undefined || panel?.name === "result") return;
       if (sessionState === undefined) {
-        sessionLine = found.kind === "collect" ? "bkmrk dropped the posts it collected: the page reloaded or closed." : "The page reloaded or closed, so bkmrk stopped.";
+        sessionLine = found.kind === "collect" ? "The page reloaded or closed, so the posts bkmrk collected are gone." : "The page reloaded or closed, so bkmrk stopped.";
         request({ type: "endPostSession", tab }).catch(report);
       } else sessionLine = "";
     });
@@ -1337,7 +1337,7 @@
     {:else}
       <div class="banner quiet">
         <Icon name="messages-square" size={15} /><span class="banner-text">Posts on this page?</span>
-        <button type="button" class="btn sm quiet" onclick={once(openTeach)}>Show bkmrk a post</button>
+        <button type="button" class="btn sm quiet" onclick={once(openTeach)}>Pick a post</button>
       </div>
     {/if}
   {:else if panel === undefined && session === undefined && current.name === "saved" && !holding && bannerRoom}
@@ -1393,7 +1393,7 @@
       >{keepCollecting ? "Start collecting" : `Save ${plural(posts.count, "post", "posts")}`}{@render key("Mod+Enter")}</button
     >
   {:else if panel?.name === "teach"}
-    <button type="button" class="btn primary" data-focus="primary" aria-keyshortcuts="Enter" disabled={busy} onclick={once(() => void teachPosts())}>Pick a post{@render key("Enter")}</button>
+    <button type="button" class="btn primary" data-focus="primary" aria-keyshortcuts="Enter" disabled={busy} onclick={once(() => void teachPosts())}>Start{@render key("Enter")}</button>
   {:else if panel?.name === "tabs"}
     <button type="button" class="btn primary" data-focus="primary" aria-keyshortcuts={ariaKeys("Mod+Enter", mac)} disabled={busy} onclick={once(() => void confirmTabs())}
       >Save {plural(panel.count, "tab", "tabs")}{@render key("Mod+Enter")}</button
@@ -1462,12 +1462,12 @@
       onteach={openTeach}
     />
   {:else if panel?.name === "teach"}
-    <section class="teach-panel" aria-label="Show bkmrk a post">
+    <section class="teach-panel" aria-label="Pick a post">
       <div class="teach" aria-hidden="true">
         <span class="row"></span><span class="row picked"></span><span class="row"></span>
         <span class="pointer"><Icon name="mouse-pointer-click" size={18} /></span>
       </div>
-      <p class="line">Click one post. bkmrk saves every post built like it.</p>
+      <p class="line">Click any post on the page, and bkmrk will find the others like it.</p>
       {#if problem}<p class="failed" role="alert">{problem}</p>{/if}
     </section>
   {:else if panel?.name === "tabs"}

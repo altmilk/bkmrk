@@ -6,7 +6,7 @@ const rows = permissions();
 
 <table>
   <thead>
-    <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">Asked</th><th scope="col">What it allows</th></tr>
+    <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">When it asks</th><th scope="col">What it allows</th></tr>
   </thead>
   <tbody>
     {
@@ -14,7 +14,7 @@ const rows = permissions();
         <tr>
           <th scope="row"><code>{row.name}</code></th>
           <td data-label="Browser">{row.browsers}</td>
-          <td data-label="Asked">{row.when}</td>
+          <td data-label="When it asks">{row.when}</td>
           <td>{row.why}</td>
         </tr>
       ))

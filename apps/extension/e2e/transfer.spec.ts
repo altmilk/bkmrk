@@ -83,8 +83,8 @@ const CASES: FormatCase[] = [
   {
     file: "chrome.html",
     mimeType: "text/html",
-    preview: { counts: { New: "5", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "2" }, notes: ["Creates 4 collections. Saved bookmarks keep their titles and notes."] },
-    created: "4 collections created.",
+    preview: { counts: { New: "5", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "2" }, notes: ["Creates 4 collections. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 4 collections.",
     bookmarks: 5,
     source: "a bookmark file",
     sample: { address: "https://food.example.org/soup?a=1&b=2", title: "Soup & Bread – Weeknight", tags: [], collections: ["Recipes"], archived: false, starred: false, savedAt: 1700000210000 },
@@ -92,8 +92,8 @@ const CASES: FormatCase[] = [
   {
     file: "firefox.html",
     mimeType: "text/html",
-    preview: { counts: { New: "5", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "1" }, notes: ["Creates 1 collection and 5 tags. Saved bookmarks keep their titles and notes.", "1 bookmark repeats in the file and merges into the first."] },
-    created: "1 collection and 5 tags created.",
+    preview: { counts: { New: "5", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "1" }, notes: ["Creates 1 collection and 5 tags. Bookmarks you already have keep their titles and notes.", "1 duplicate in the file will be merged."] },
+    created: "Created 1 collection and 5 tags.",
     bookmarks: 5,
     source: "a bookmark file",
     sample: { address: "https://essays.example.com/long-read", title: "A Long Read", notes: "Saved for the weekend.", tags: ["essays", "longform", "weekend"], collections: ["Reading"], archived: false, starred: false, savedAt: 1690000100000 },
@@ -101,8 +101,8 @@ const CASES: FormatCase[] = [
   {
     file: "safari.html",
     mimeType: "text/html",
-    preview: { counts: { New: "4", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 collections and 1 tag. Saved bookmarks keep their titles and notes.", "4 bookmarks have no saved date and get today's."] },
-    created: "3 collections and 1 tag created.",
+    preview: { counts: { New: "4", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 collections and 1 tag. Bookmarks you already have keep their titles and notes.", "4 bookmarks have no saved date, so they get today's."] },
+    created: "Created 3 collections and 1 tag.",
     bookmarks: 4,
     source: "a bookmark file",
     sample: { address: "https://seeds.example.org/tomatoes", title: "Tomatoes", tags: [], collections: ["Projects / Garden"], archived: false, starred: false, savedAt: -1 },
@@ -110,8 +110,8 @@ const CASES: FormatCase[] = [
   {
     file: "pinboard.html",
     mimeType: "text/html",
-    preview: { counts: { New: "3", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 4 tags. Saved bookmarks keep their titles and notes."] },
-    created: "4 tags created.",
+    preview: { counts: { New: "3", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 4 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 4 tags.",
     bookmarks: 3,
     source: "Pinboard",
     sample: { address: "https://tools.example.com/scraper", title: "Scraper notes", notes: "Selenium & requests, step by step", tags: ["python", "scraping", "toread"], collections: [], archived: false, starred: false, savedAt: 1490230081000 },
@@ -119,8 +119,8 @@ const CASES: FormatCase[] = [
   {
     file: "pinboard.json",
     mimeType: "application/json",
-    preview: { counts: { New: "3", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "1" }, notes: ["Creates 4 tags. Saved bookmarks keep their titles and notes."] },
-    created: "4 tags created.",
+    preview: { counts: { New: "3", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "1" }, notes: ["Creates 4 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 4 tags.",
     bookmarks: 3,
     source: "Pinboard",
     sample: { address: "https://tools.example.com/scraper", title: "Scraper notes", notes: "Selenium & requests,\nstep by step", tags: ["python", "scraping", "toread"], collections: [], archived: false, starred: false, savedAt: Date.parse("2017-03-23T00:48:01Z") },
@@ -128,8 +128,8 @@ const CASES: FormatCase[] = [
   {
     file: "raindrop.csv",
     mimeType: "text/csv",
-    preview: { counts: { New: "4", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 collections and 3 tags. Saved bookmarks keep their titles and notes."] },
-    created: "3 collections and 3 tags created.",
+    preview: { counts: { New: "4", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 collections and 3 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 3 collections and 3 tags.",
     bookmarks: 4,
     source: "Raindrop",
     sample: { address: "https://studio.example.com/residency", title: "Venture Studio", notes: "Highlight: apply by March", tags: ["founders"], collections: ["Work / Programs"], archived: false, starred: false, savedAt: Date.parse("2026-07-21T18:53:10.890Z") },
@@ -137,8 +137,8 @@ const CASES: FormatCase[] = [
   {
     file: "raindrop.html",
     mimeType: "text/html",
-    preview: { counts: { New: "3", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 1 collection and 4 tags. Saved bookmarks keep their titles and notes."] },
-    created: "1 collection and 4 tags created.",
+    preview: { counts: { New: "3", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 1 collection and 4 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 1 collection and 4 tags.",
     bookmarks: 3,
     source: "Raindrop",
     sample: { address: "https://forge.example.com/", title: "Example Forge", notes: "The software platform you've been waiting for.", tags: ["forge", "git"], collections: ["Software"], archived: false, starred: true, savedAt: 1708432200000 },
@@ -146,8 +146,8 @@ const CASES: FormatCase[] = [
   {
     file: "pocket.csv",
     mimeType: "text/csv",
-    preview: { counts: { New: "3", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 tags. Saved bookmarks keep their titles and notes."] },
-    created: "3 tags created.",
+    preview: { counts: { New: "3", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 3 tags.",
     bookmarks: 3,
     source: "Pocket",
     sample: { address: "https://library.example.org/politics", title: "Politics, Language", tags: ["essays", "language"], collections: [], archived: true, starred: false, savedAt: 1549810532000 },
@@ -155,8 +155,8 @@ const CASES: FormatCase[] = [
   {
     file: "pocket.html",
     mimeType: "text/html",
-    preview: { counts: { New: "3", "Gain tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 tags. Saved bookmarks keep their titles and notes."] },
-    created: "3 tags created.",
+    preview: { counts: { New: "3", "Updated with tags, collections, or a star": "0", "Already saved": "0", "Skipped, not web pages": "0" }, notes: ["Creates 3 tags. Bookmarks you already have keep their titles and notes."] },
+    created: "Created 3 tags.",
     bookmarks: 3,
     source: "Pocket",
     sample: { address: "https://archive.example.com/old", title: "An Old Story", tags: ["history"], collections: [], archived: true, starred: false, savedAt: 1500000000000 },
@@ -209,13 +209,13 @@ test.describe("importing a file", () => {
     const manager = await openTransfer(openManager);
     await choose(manager, "firefox.html", await readFile(path.join(fixtures, "firefox.html")), "text/html");
     expect(await counts(manager)).toEqual({
-      counts: { New: "3", "Gain tags, collections, or a star": "1", "Already saved": "1", "Skipped, not web pages": "1" },
-      notes: ["Creates 5 tags. Saved bookmarks keep their titles and notes.", "1 bookmark repeats in the file and merges into the first."],
+      counts: { New: "3", "Updated with tags, collections, or a star": "1", "Already saved": "1", "Skipped, not web pages": "1" },
+      notes: ["Creates 5 tags. Bookmarks you already have keep their titles and notes.", "1 duplicate in the file will be merged."],
     });
     await expect(manager.locator(".sample tbody tr").first()).toContainText("My title");
-    await expect(manager.locator(".sample tbody tr").first()).toContainText("Merge");
+    await expect(manager.locator(".sample tbody tr").first()).toContainText("Update");
     await manager.getByRole("button", { name: "Import 4 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "1 saved one gained tags, collections, or a star. 5 tags created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "1 bookmark you already had got tags, collections, or a star. Created 5 tags.");
 
     const merged = (await library(withStore)).bookmarks.find((bookmark) => bookmark.address === "https://essays.example.com/long-read");
     expect(merged).toEqual({
@@ -234,21 +234,21 @@ test.describe("importing a file", () => {
     const manager = await openTransfer(openManager);
     await choose(manager, "pinboard.json", await readFile(path.join(fixtures, "pinboard.json")), "application/json");
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "4 tags created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "Created 4 tags.");
     const first = await library(withStore);
 
     await manager.getByRole("button", { name: "Import another" }).click();
     await choose(manager, "pinboard.json", await readFile(path.join(fixtures, "pinboard.json")), "application/json");
-    expect((await counts(manager)).counts).toMatchObject({ New: "0", "Gain tags, collections, or a star": "0", "Already saved": "3" });
+    expect((await counts(manager)).counts).toMatchObject({ New: "0", "Updated with tags, collections, or a star": "0", "Already saved": "3" });
     await expect(manager.getByRole("button", { name: "Nothing to import" })).toBeDisabled();
     await manager.getByRole("button", { name: "Cancel" }).click();
 
     await choose(manager, "pinboard.html", await readFile(path.join(fixtures, "pinboard.html")), "text/html");
     await expect(manager.getByLabel("What the import does")).toBeVisible();
     await manager.getByLabel("Into").selectOption({ label: "Pins" });
-    expect((await counts(manager)).counts).toMatchObject({ New: "0", "Gain tags, collections, or a star": "3" });
+    expect((await counts(manager)).counts).toMatchObject({ New: "0", "Updated with tags, collections, or a star": "3" });
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 0 new bookmarks", "3 saved ones gained tags, collections, or a star.");
+    await expectImported(manager, "Imported 0 new bookmarks", "3 bookmarks you already had got tags, collections, or a star.");
     const second = await library(withStore);
     expect(second.bookmarks).toEqual(first.bookmarks.map((bookmark) => ({ ...bookmark, collections: ["Pins"] })));
   });
@@ -268,11 +268,11 @@ test.describe("importing a file", () => {
     const manager = await openTransfer(openManager);
     await choose(manager, "starred.json", file, "application/json");
     expect(await counts(manager)).toEqual({
-      counts: { New: "0", "Gain tags, collections, or a star": "1", "Already saved": "0", "Skipped, not web pages": "0" },
-      notes: ["Saved bookmarks keep their titles and notes."],
+      counts: { New: "0", "Updated with tags, collections, or a star": "1", "Already saved": "0", "Skipped, not web pages": "0" },
+      notes: ["Bookmarks you already have keep their titles and notes."],
     });
     await manager.getByRole("button", { name: "Import 1 bookmark" }).click();
-    await expectImported(manager, "Imported 0 new bookmarks", "1 saved one gained tags, collections, or a star.");
+    await expectImported(manager, "Imported 0 new bookmarks", "1 bookmark you already had got tags, collections, or a star.");
     expect((await library(withStore)).bookmarks).toEqual(before.bookmarks.map((bookmark) => ({ ...bookmark, starred: true })));
 
     await manager.getByRole("region", { name: "Import", exact: true }).getByRole("button", { name: /^Undo/ }).click();
@@ -294,8 +294,8 @@ test.describe("importing a file", () => {
     const manager = await openTransfer(openManager);
     await choose(manager, "mixed.json", file, "application/json");
     expect(await counts(manager)).toEqual({
-      counts: { New: "1", "Gain tags, collections, or a star": "0", "Already saved": "0", Skipped: "3" },
-      notes: ["Saved bookmarks keep their titles and notes.", "Skipped: 1 not a web address, 1 not an address, 1 unreadable."],
+      counts: { New: "1", "Updated with tags, collections, or a star": "0", "Already saved": "0", Skipped: "3" },
+      notes: ["Bookmarks you already have keep their titles and notes.", "Skipped: 1 not a web address, 1 not an address, 1 unreadable."],
     });
   });
 
@@ -305,12 +305,12 @@ test.describe("importing a file", () => {
     await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("export.json: The file isn't valid JSON.");
 
     await choose(manager, "notes.txt", "Remember to buy milk.\n", "text/plain");
-    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("notes.txt: This isn't a format bkmrk reads. Choose the format if you know it.");
+    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("notes.txt: bkmrk doesn't recognize this file. If you know its format, choose it below.");
     await manager.getByLabel("Format").selectOption({ label: "Pocket (CSV)" });
     await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("notes.txt: The file has no url column, so it isn't a Pocket export.");
 
     await choose(manager, "empty.html", "<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<H1>Bookmarks</H1>\n<DL><p>\n</DL><p>\n", "text/html");
-    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("empty.html: The file holds no bookmarks.");
+    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("empty.html: There are no bookmarks in this file.");
 
     expect(await storedBookmarks()).toEqual([]);
     expect((await databaseRows(extensionPage)).log).toEqual([]);
@@ -334,7 +334,7 @@ test.describe("importing a file", () => {
     await expect(manager.getByLabel("What the import does")).toBeVisible();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 2,500 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await manager.close();
     await releaseWrites(extensionPage);
     await expect.poll(async () => (await library(withStore)).bookmarks.length).toBe(2500);
@@ -419,9 +419,9 @@ test.describe("leaving an import", () => {
     await expect(manager.getByRole("button", { name: "Import 3 bookmarks" })).toBeEnabled();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await manager.reload();
-    await expect(toast(manager)).toHaveText("The import was interrupted. The history shows whether it finished");
+    await expect(toast(manager)).toHaveText("The import was interrupted. Check History to see if it finished");
     await releaseWrites(extensionPage);
     await expect.poll(async () => (await library(withStore)).bookmarks.map((bookmark) => [bookmark.title, bookmark.text])).toEqual([
       ["Held 1", "Words of page 1."],
@@ -437,21 +437,21 @@ test.describe("leaving an import", () => {
     await expect(manager.getByRole("button", { name: "Import 3 bookmarks" })).toBeEnabled();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
 
     await manager.getByRole("treeitem", { name: /^All( [\d,]+)?$/ }).click();
     await expect(manager.getByRole("heading", { name: "All", level: 2 })).toBeVisible();
     await noLeftToast(manager);
     await manager.goBack();
     await expect(manager).toHaveURL(/\?view=settings&section=import-export$/);
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await expect(manager.getByRole("group", { name: "Bookmark file" })).toHaveCount(0);
     await expect(manager.getByRole("button", { name: "Choose a file" })).toHaveCount(0);
     await expect(manager.getByRole("button", { name: "Import from this browser" })).toHaveCount(0);
     await expect(manager.locator("input[type=file]")).toHaveCount(0);
 
     await manager.reload();
-    await expect(toast(manager)).toHaveText("The import was interrupted. The history shows whether it finished");
+    await expect(toast(manager)).toHaveText("The import was interrupted. Check History to see if it finished");
     await releaseWrites(extensionPage);
     await expect.poll(async () => (await library(withStore)).bookmarks.map((bookmark) => bookmark.title)).toEqual(["Held 1", "Held 2", "Held 3"]);
     expect((await groups(extensionPage)).filter((group) => group.action.type === "import")).toHaveLength(1);
@@ -463,7 +463,7 @@ test.describe("leaving an import", () => {
     await expect(manager.getByRole("button", { name: "Import 3 bookmarks" })).toBeEnabled();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await manager.keyboard.press("Escape");
     await expect(manager.getByRole("heading", { name: "All", level: 2 })).toBeVisible();
     await noLeftToast(manager);
@@ -479,11 +479,11 @@ test.describe("leaving an import", () => {
     await expect(manager.getByRole("button", { name: "Import 3 bookmarks" })).toBeEnabled();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await manager.getByRole("treeitem", { name: /^All( [\d,]+)?$/ }).click();
     await expect(manager.getByRole("heading", { name: "All", level: 2 })).toBeVisible();
     await manager.goBack();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await releaseWrites(extensionPage);
     await expectImported(manager, "Imported 3 new bookmarks");
     await expect(manager.getByRole("region", { name: "Import", exact: true }).getByText("From later.json")).toBeVisible();
@@ -511,10 +511,10 @@ test.describe("leaving an import", () => {
     await duplicate();
     await holdWrites(extensionPage, ["bookmarks", "log"]);
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expect(importStatus(manager)).toHaveText("Writing…");
+    await expect(importStatus(manager)).toHaveText("Saving…");
     await duplicate();
     await manager.reload();
-    await expect(toast(manager)).toHaveText("The import was interrupted. The history shows whether it finished");
+    await expect(toast(manager)).toHaveText("The import was interrupted. Check History to see if it finished");
     await releaseWrites(extensionPage);
   });
 
@@ -548,7 +548,7 @@ test.describe("leaving an import", () => {
     const importRegion = manager.getByRole("region", { name: "Import", exact: true });
     await choose(manager, "pinboard.json", await readFile(path.join(fixtures, "pinboard.json")), "application/json");
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "4 tags created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "Created 4 tags.");
     await expect(importRegion.getByText("From pinboard.json")).toBeVisible();
     await expect(importRegion.getByRole("button", { name: /^Undo/ })).toHaveAttribute("aria-keyshortcuts", /Control\+Z/);
 
@@ -559,7 +559,7 @@ test.describe("leaving an import", () => {
 
     await choose(manager, "pinboard.json", await readFile(path.join(fixtures, "pinboard.json")), "application/json");
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "4 tags created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "Created 4 tags.");
     await importRegion.getByRole("button", { name: "Import another" }).click();
     await expect(manager.getByRole("button", { name: "Choose a file" })).toBeFocused();
     await expect(importStatus(manager)).toHaveCount(0);
@@ -570,7 +570,7 @@ test.describe("leaving an import", () => {
     await manager.getByRole("button", { name: "Cancel" }).click();
     await choose(manager, "chrome.html", await readFile(path.join(fixtures, "chrome.html")), "text/html");
     await manager.getByRole("button", { name: "Import 5 bookmarks" }).click();
-    await expectImported(manager, "Imported 5 new bookmarks", "4 collections created.");
+    await expectImported(manager, "Imported 5 new bookmarks", "Created 4 collections.");
     await importRegion.getByRole("link", { name: "Show in All" }).click();
     await expect(manager).toHaveURL(/manager\.html$/);
     await expect(manager.getByRole("heading", { name: "All", level: 2 })).toBeVisible();
@@ -651,10 +651,10 @@ test.describe("exporting", () => {
 
       await empty();
       await choose(manager, json.suggestedFilename(), jsonText, "application/json");
-      expect(await counts(manager)).toMatchObject({ counts: { New: "3" }, notes: expect.arrayContaining(["Creates 3 collections, 3 tags, 2 saved searches, and 3 rules. Saved bookmarks keep their titles and notes."]) as unknown as string[] });
-      await expect(manager.getByText("Rules import turned off and without network access. Their triggers start once you turn them on.")).toBeVisible();
+      expect(await counts(manager)).toMatchObject({ counts: { New: "3" }, notes: expect.arrayContaining(["Creates 3 collections, 3 tags, 2 saved searches, and 3 rules. Bookmarks you already have keep their titles and notes."]) as unknown as string[] });
+      await expect(manager.getByText("Imported rules start turned off, without network access. They won't run on their own until you turn them on.")).toBeVisible();
       await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-      await expectImported(manager, "Imported 3 new bookmarks", "3 collections, 3 tags, 2 saved searches, and 3 rules created.");
+      await expectImported(manager, "Imported 3 new bookmarks", "Created 3 collections, 3 tags, 2 saved searches, and 3 rules.");
       await expect(bar(manager).locator(".toast-text")).toHaveText("Imported 3 bookmarks from a bkmrk export");
       expect(await library(withStore)).toEqual({ ...original, rules: original.rules.map((rule) => ({ ...rule, enabled: false, permissions: [] })) });
       await expect(manager.getByRole("treeitem", { name: /Plans pages/ })).toBeVisible();
@@ -663,7 +663,7 @@ test.describe("exporting", () => {
       await manager.getByRole("button", { name: "Import another" }).click();
       await choose(manager, html.suggestedFilename(), htmlText, "text/html");
       await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-      await expectImported(manager, "Imported 3 new bookmarks", "3 collections and 3 tags created.");
+      await expectImported(manager, "Imported 3 new bookmarks", "Created 3 collections and 3 tags.");
       const fromHtml = await library(withStore);
       // A bookmark file holds times in seconds and no page text, saved searches, or rules.
       expect(fromHtml).toEqual({
@@ -677,7 +677,7 @@ test.describe("exporting", () => {
       const often = { ...JSON.parse(jsonText), rules: [{ name: "Often", code: "export default () => {}", trigger: { type: "schedule", everyMinutes: 1, view: { type: "all" } }, enabled: true, permissions: [] }] };
       await manager.getByRole("button", { name: "Import another" }).click();
       await choose(manager, "often.json", JSON.stringify(often), "application/json");
-      await expect(manager.getByText("1 rule runs on a schedule bkmrk doesn't offer and gets the next longer one, or weekly.")).toBeVisible();
+      await expect(manager.getByText("1 rule runs on a schedule bkmrk doesn't have. It will run on the next longer one, or weekly.")).toBeVisible();
       await manager.getByRole("button", { name: /^Import/ }).click();
       await expect(importStatus(manager).getByRole("paragraph").first()).toHaveText(/^Imported/);
       expect((await library(withStore)).rules.find((rule) => rule.name === "Often")?.trigger).toEqual({ type: "schedule", everyMinutes: 60, view: { type: "all" } });
@@ -756,7 +756,7 @@ test.describe("5,000 bookmarks", () => {
     const previewMs = Date.now() - start;
     start = Date.now();
     await manager.getByRole("button", { name: "Import 5,000 bookmarks" }).click();
-    await expectImported(manager, "Imported 5,000 new bookmarks", "50 collections and 41 tags created.", 60_000);
+    await expectImported(manager, "Imported 5,000 new bookmarks", "Created 50 collections and 41 tags.", 60_000);
     const importMs = Date.now() - start;
     const importLongestTask = await longest();
     expect((await library(withStore)).bookmarks).toHaveLength(5000);
@@ -803,7 +803,7 @@ const HOSTILE = [
     mimeType: "text/html",
     content: () => `<DL><p>${"<DT><H3>a</H3><DL><p>".repeat(40_000)}<DT><A HREF="https://deep.example.com/">Deep</A>`,
     bookmarks: 1,
-    flattened: "39,968 folders too deeply nested were merged into their parent folder.",
+    flattened: "39,968 folders are nested too deep and will be merged into the one above.",
   },
   {
     name: "chain.json",
@@ -814,7 +814,7 @@ const HOSTILE = [
       return JSON.stringify({ format: "bkmrk", version: 1, exportedAt: "2026-11-27T00:00:00.000Z", pageText: false, collections, bookmarks, rules: [] });
     },
     bookmarks: 1,
-    flattened: "3,968 folders too deeply nested were merged into their parent folder.",
+    flattened: "3,968 folders are nested too deep and will be merged into the one above.",
   },
   {
     name: "links.html",
@@ -825,7 +825,7 @@ const HOSTILE = [
       return html;
     },
     bookmarks: 20_000,
-    flattened: "968 folders too deeply nested were merged into their parent folder.",
+    flattened: "968 folders are nested too deep and will be merged into the one above.",
   },
   {
     name: "raindrop.csv",
@@ -833,7 +833,7 @@ const HOSTILE = [
     content: () =>
       `id,title,note,excerpt,url,folder,tags,created,cover,highlights,favorite\n1,Deep,,,https://raindrop.example.com/,${Array.from({ length: 4000 }, (_, i) => `f${i}`).join("/")},,2026-01-01T00:00:00Z,,,\n`,
     bookmarks: 1,
-    flattened: "992 folders too deeply nested were merged into their parent folder.",
+    flattened: "992 folders are nested too deep and will be merged into the one above.",
   },
 ];
 
@@ -852,7 +852,7 @@ test.describe("untrusted files", () => {
       await expect(manager.getByText(file.flattened)).toBeVisible();
       started = Date.now();
       await manager.getByRole("button", { name: `Import ${number(file.bookmarks)} ${file.bookmarks === 1 ? "bookmark" : "bookmarks"}` }).click();
-      const imported = expectImported(manager, `Imported ${number(file.bookmarks)} new ${file.bookmarks === 1 ? "bookmark" : "bookmarks"}`, /^32 collections( and [\d,]+ tags?)? created\.$/, 120_000);
+      const imported = expectImported(manager, `Imported ${number(file.bookmarks)} new ${file.bookmarks === 1 ? "bookmark" : "bookmarks"}`, /^Created 32 collections( and [\d,]+ tags?)?\.$/, 120_000);
       const whileWriting = await longestTurn(serviceWorker, imported);
       await imported;
       const importMs = Date.now() - started;
@@ -871,7 +871,7 @@ test.describe("untrusted files", () => {
     const manager = await openTransfer(openManager);
     const rows = (count: number) => `title,url,time_added,tags,status\n${Array.from({ length: count }, (_, i) => `Page ${i},https://many.example.com/${i},1600000000,,unread`).join("\n")}\n`;
     await choose(manager, "too-many.csv", rows(250_001), "text/csv");
-    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("too-many.csv: The file holds more than 250,000 bookmarks, the most bkmrk imports at once.");
+    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("alert")).toHaveText("too-many.csv: The file has more than 250,000 bookmarks, the most bkmrk can import at once.");
     const started = Date.now();
     await choose(manager, "many.csv", rows(200_000), "text/csv");
     await expect(manager.locator(".preview")).toHaveAttribute("aria-busy", "false", { timeout: 60_000 });
@@ -929,11 +929,11 @@ test.describe("untrusted files", () => {
     const manager = await openTransfer(openManager);
     await choose(manager, "backup.json", file, "application/json");
     expect(await counts(manager)).toEqual({
-      counts: { New: "0", "Gain tags, collections, or a star": "0", "Already saved": "1", "Skipped, not web pages": "0" },
-      notes: ["Saved bookmarks keep their titles and notes.", "1 saved bookmark gains only details."],
+      counts: { New: "0", "Updated with tags, collections, or a star": "0", "Already saved": "1", "Skipped, not web pages": "0" },
+      notes: ["Bookmarks you already have keep their titles and notes.", "1 bookmark you already have gets only page details."],
     });
     await manager.getByRole("button", { name: "Import 1 bookmark" }).click();
-    await expectImported(manager, "Imported 0 new bookmarks", "1 saved one gained details.");
+    await expectImported(manager, "Imported 0 new bookmarks", "1 bookmark you already had got page details.");
     const rows = ((await databaseRows(extensionPage))["details"] ?? []) as { id: string; details: { name: string } }[];
     expect(Object.fromEntries(rows.map((row) => [row.id, row.details.name]))).toEqual({ [bookmarks[0] as string]: "Dal from the backup", [bookmarks[1] as string]: "Soup as read from the page" });
     const list = await openManager();
@@ -952,7 +952,7 @@ test.describe("untrusted files", () => {
     });
     const manager = await openTransfer(openManager);
     await choose(manager, "rule.json", file, "application/json");
-    expect(await counts(manager)).toMatchObject({ counts: { New: "0" }, notes: expect.arrayContaining(["Creates 1 collection and 1 rule. Saved bookmarks keep their titles and notes."]) as unknown as string[] });
+    expect(await counts(manager)).toMatchObject({ counts: { New: "0" }, notes: expect.arrayContaining(["Creates 1 collection and 1 rule. Bookmarks you already have keep their titles and notes."]) as unknown as string[] });
     await manager.getByRole("button", { name: "Import 1 rule and 1 collection" }).click();
     await expectImported(manager, "Imported 1 rule and 1 collection");
     expect(await library(withStore)).toMatchObject({ collections: ["Empty"], bookmarks: [], rules: [{ name: "Tag news", enabled: false }] });
@@ -1131,7 +1131,7 @@ test.describe("imports and rules", () => {
     const page = (n: number, tags: string) => `<DT><A HREF="https://jam.example.com/${n}" ADD_DATE="${1700000000 + n}" TAGS="${tags}">Jam ${n}</A>`;
     await choose(manager, "jam.html", `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<DL><p>\n${page(1, "jam")}\n${page(2, "jam,toast")}\n${page(3, "toast")}\n</DL><p>\n`, "text/html");
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "1 tag created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "Created 1 tag.");
     await expect(jam.locator(".count")).toHaveText("3");
 
     await jam.click();
@@ -1252,9 +1252,9 @@ test.describe("imports in the search index", () => {
     const all = sidebarItem(manager, "All").locator(".count");
     await expect(all).toHaveText("2");
     await choose(manager, "indexed.html", bookmarkFile(3, 1000, 1500), "text/html");
-    expect(await counts(manager)).toMatchObject({ counts: { New: "3,000" }, notes: expect.arrayContaining(["Creates 3 collections and 20 tags. Saved bookmarks keep their titles and notes."]) as unknown as string[] });
+    expect(await counts(manager)).toMatchObject({ counts: { New: "3,000" }, notes: expect.arrayContaining(["Creates 3 collections and 20 tags. Bookmarks you already have keep their titles and notes."]) as unknown as string[] });
     await manager.getByRole("button", { name: "Import 3,000 bookmarks" }).click();
-    await expectImported(manager, "Imported 3,000 new bookmarks", "3 collections and 20 tags created.", 60_000);
+    await expectImported(manager, "Imported 3,000 new bookmarks", "Created 3 collections and 20 tags.", 60_000);
     // The pointer on the toast holds it, so its Undo and Redo stay however long the checks between them take.
     await bar(manager).hover();
     await expect(all).toHaveText("3,002");
@@ -1327,9 +1327,9 @@ test.describe("imports in the search index", () => {
     await emptyLibrary(withStore);
     expect(await found(extensionPage, "marmalade")).toEqual([]);
     await choose(manager, "export.json", json, "application/json");
-    expect(await counts(manager)).toMatchObject({ counts: { New: "3" }, notes: expect.arrayContaining(["Creates 2 collections, 1 tag, and 1 rule. Saved bookmarks keep their titles and notes."]) as unknown as string[] });
+    expect(await counts(manager)).toMatchObject({ counts: { New: "3" }, notes: expect.arrayContaining(["Creates 2 collections, 1 tag, and 1 rule. Bookmarks you already have keep their titles and notes."]) as unknown as string[] });
     await manager.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(manager, "Imported 3 new bookmarks", "2 collections, 1 tag, and 1 rule created.");
+    await expectImported(manager, "Imported 3 new bookmarks", "Created 2 collections, 1 tag, and 1 rule.");
     await expect(sidebarItem(manager, "All").locator(".count")).toHaveText("2");
     await expect(sidebarItem(manager, "Archive").locator(".count")).toHaveText("1");
 
@@ -1387,7 +1387,7 @@ test.describe("imports in the search index", () => {
     const importer = await openTransfer(openManager);
     await choose(importer, "pinboard.json", await readFile(path.join(fixtures, "pinboard.json")), "application/json");
     await importer.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(importer, "Imported 3 new bookmarks", "4 tags created.");
+    await expectImported(importer, "Imported 3 new bookmarks", "Created 4 tags.");
     await expect(results).toContainText("Bookmarks changed since this test");
     await expect(editor.getByRole("button", { name: /apply to/i })).toHaveCount(0);
     await expect(editor.getByRole("button", { name: "Apply", exact: true })).toBeDisabled();
@@ -1399,9 +1399,9 @@ test.describe("imports in the search index", () => {
     await choose(importer, "pinboard.html", await readFile(path.join(fixtures, "pinboard.html")), "text/html");
     await expect(importer.getByLabel("What the import does")).toBeVisible();
     await importer.getByLabel("Into").selectOption({ label: "Pins" });
-    expect((await counts(importer)).counts).toMatchObject({ New: "0", "Gain tags, collections, or a star": "3" });
+    expect((await counts(importer)).counts).toMatchObject({ New: "0", "Updated with tags, collections, or a star": "3" });
     await importer.getByRole("button", { name: "Import 3 bookmarks" }).click();
-    await expectImported(importer, "Imported 0 new bookmarks", "3 saved ones gained tags, collections, or a star.");
+    await expectImported(importer, "Imported 0 new bookmarks", "3 bookmarks you already had got tags, collections, or a star.");
     await expect(results).toContainText("Bookmarks changed since this test");
     expect(await send(extensionPage, request)).toEqual({ status: "changed" });
     expect(await ruled()).toBe(0);

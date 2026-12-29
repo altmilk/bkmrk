@@ -163,9 +163,9 @@ test.describe("link checks", () => {
       await linkSettings(manager);
       await expect(checkSwitch(manager)).toBeChecked();
       await expect(manager.getByRole("switch", { name: "Follow redirects" })).not.toBeChecked();
-      await expect(manager.getByText("First results take a few days: a link counts as broken only after checks on different days agree.")).toBeVisible();
+      await expect(manager.getByText("The first results take a few days. bkmrk only calls a link broken after checks on different days agree.")).toBeVisible();
       await manager.getByRole("button", { name: "Check all now" }).click();
-      await expect(manager.getByText("Every link is queued. Checks run at the usual pace, a few each minute.")).toBeVisible();
+      await expect(manager.getByText("bkmrk will check every link, a few each minute.")).toBeVisible();
       const status = manager.locator(".value[role=status]");
       await expect(status).toHaveText(new RegExp(`^Checked ${CASES.length} of ${CASES.length} · 0 broken`), { timeout: 120_000 });
 
@@ -184,7 +184,7 @@ test.describe("link checks", () => {
       expect(outcome("barred")).toEqual({ type: "unreachable", barred: true });
       expect(outcome("slash")).toEqual({ type: "ok", variant: server.url("slash", "/docs/") });
       expect(outcome("www")).toEqual({ type: "ok", variant: `http://www.${linkHost("www")}:${server.port}/` });
-      await expect(manager.getByText("7 links redirect elsewhere. bkmrk doesn't follow redirects, so it can't tell whether those pages still exist.")).toBeVisible();
+      await expect(manager.getByText("7 links redirect to another address. bkmrk doesn't follow redirects, so it can't tell whether those pages still exist.")).toBeVisible();
 
       expect(server.privateHits()).toBe(0);
       expect(server.routerHits()).toBe(0);
@@ -230,8 +230,8 @@ test.describe("link checks", () => {
       const row = (title: string) => rows.filter({ has: manager.locator(".title", { hasText: new RegExp(`^${title}$`) }) });
       await expect(row("Not found page").locator(".finding")).toHaveText(/^Gone since /);
       await expect(row("Not found page").locator(".link-mark")).toHaveAttribute("title", /^Broken link: Gone since /);
-      await expect(row("Big title page").locator(".finding")).toHaveText(/^Shows a not-found page since /);
-      await expect(row("Soft 404 page").locator(".finding")).toHaveText(/^Shows a not-found page since /);
+      await expect(row("Big title page").locator(".finding")).toHaveText(/^Shows a “not found” page since /);
+      await expect(row("Soft 404 page").locator(".finding")).toHaveText(/^Shows a “not found” page since /);
       await expect(row("Parked page").locator(".finding")).toHaveText(/^Domain parked or for sale since /);
 
       await manager.goto(manager.url().replace(/manager\.html.*$/, `manager.html?q=${encodeURIComponent("is:broken")}`));
@@ -324,7 +324,7 @@ test.describe("link checks", () => {
       const row = (title: string) => rows.filter({ has: manager.locator(".title", { hasText: new RegExp(`^${title}$`) }) });
       await row("Not found page").click();
       const line = pane.locator(".link-line");
-      await expect(line.locator(".finding")).toHaveText(/^Not found on .* · checking again on another day$/);
+      await expect(line.locator(".finding")).toHaveText(/^Not found on .* · bkmrk will check again on another day$/);
       await line.getByRole("button", { name: "Check now" }).click();
       // The check of the live page that stands in for an unrelated answer adds its own paced requests.
       await expect(line.locator(".finding")).toHaveText(/^Gone since /, { timeout: 30_000 });
@@ -342,7 +342,7 @@ test.describe("link checks", () => {
       await expect(line.locator(".finding")).toHaveText(`Moved to ${linkHost("chain")}:${server.port}/new`, { timeout: 30_000 });
       await line.getByRole("button", { name: "Update address" }).click();
       const dialog = manager.getByRole("dialog", { name: "Update address" });
-      await expect(dialog).toContainText(`${server.url("chain", "/old")} → ${server.url("chain", "/new")}. bkmrk keeps only the site and path of where the redirect led.`);
+      await expect(dialog).toContainText(`${server.url("chain", "/old")} → ${server.url("chain", "/new")}. bkmrk only keeps the site and path from the redirect.`);
       await expect(dialog).toContainText("Undo puts the old address back.");
       const history = () => send<{ groups: { offer: string | null }[] }>(extensionPage, { type: "history", limit: 10 }).then(({ groups }) => groups);
       const before = (await history()).length;
@@ -387,12 +387,12 @@ test.describe("link checks", () => {
       const row = (title: string) => rows.filter({ has: manager.locator(".title", { hasText: new RegExp(`^${title}$`) }) });
       const line = pane.locator(".link-line");
       await row("Bought page").click();
-      await expect(line.locator(".finding")).toHaveText("Redirects elsewhere. bkmrk doesn't follow redirects.");
+      await expect(line.locator(".finding")).toHaveText("Redirects to another address. bkmrk doesn't follow redirects.");
       await expect(line.getByRole("link", { name: "Open" })).toHaveAttribute("href", server.url("elsewhere", "/article"));
       await expect(line.getByRole("button", { name: "Update address" })).toHaveCount(0);
 
       await row("Slash page").click();
-      await expect(line.locator(".finding")).toHaveText(`Answers at ${linkHost("slash")}:${server.port}/docs`);
+      await expect(line.locator(".finding")).toHaveText(`Works at ${linkHost("slash")}:${server.port}/docs`);
       await line.getByRole("button", { name: "Update address" }).click();
       const dialog = manager.getByRole("dialog", { name: "Update address" });
       await expect(dialog).toContainText(`${server.url("slash", "/docs")} → ${server.url("slash", "/docs/")}.`);

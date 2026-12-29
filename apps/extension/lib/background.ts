@@ -645,7 +645,7 @@ async function search(services: Services, message: Extract<Request, { type: "sea
   return { ...rest, problems: linksCut === true ? [...problems, LINKS_CUT] : problems };
 }
 
-const LINKS_CUT = "is:broken and is:moved read only the first 50,000 bookmarks in each link state.";
+const LINKS_CUT = "is:broken and is:moved only cover the first 50,000 broken links and the first 50,000 moved ones.";
 
 /** Every match from one index generation: starts over when the index changes between pages. */
 async function everyMatch(engine: SearchEngine, asked: Omit<Extract<EngineRequest, { type: "search" }>, "offset" | "limit" | "generation">): Promise<EngineReply<Extract<EngineRequest, { type: "search" }>>> {

@@ -437,7 +437,7 @@ test("collecting pauses while the page shows another address and goes on when it
   await page.reload();
   await expect.poll(() => badgeOf(context, page)).toBe("17");
   const dropped = await openPopup(page);
-  await expect(dropped.getByText("bkmrk dropped the posts it collected: the page reloaded or closed.")).toBeVisible();
+  await expect(dropped.getByText("The page reloaded or closed, so the posts bkmrk collected are gone.")).toBeVisible();
   await expect.poll(() => badgeOf(context, page)).toBe("");
   await dropped.close();
   const next = await openPopup(page);
@@ -494,8 +494,8 @@ test("Save saves the first posts the collector read, as many as the popup counte
   const taught = await context.newPage();
   await taught.goto(postServer.serve("https://murmur.example/kept?counted", "posts/teach/kept.html"));
   const popup = await openPopup(taught);
-  await popup.getByRole("button", { name: "Show bkmrk a post" }).click();
   await popup.getByRole("button", { name: "Pick a post" }).click();
+  await popup.getByRole("button", { name: "Start" }).click();
   await expect(header(popup)).toHaveText("Click a post on murmur.example");
   await expect(popup.getByText("Then open bkmrk again.")).toBeVisible();
   await popup.close();
@@ -511,7 +511,7 @@ test("Save saves the first posts the collector read, as many as the popup counte
   expect((await storedBookmarks()).filter((row) => row.address.includes("/m/"))).toEqual([]);
 });
 
-test("Show bkmrk a post learns a site's posts from the post the user clicks, decides in the popup, finds them on the next visit, and Settings removes what it learned", async ({
+test("Pick a post learns a site's posts from the post the user clicks, decides in the popup, finds them on the next visit, and Settings removes what it learned", async ({
   context,
   openPopup,
   openManager,
@@ -527,17 +527,17 @@ test("Show bkmrk a post learns a site's posts from the post the user clicks, dec
   await expect(popup.getByRole("status")).toHaveText("Saved");
   await expect(popup.getByRole("button", { name: "Save posts", exact: true })).toHaveCount(0);
   await expect(popup.getByText("Posts on this page?")).toBeVisible();
-  await popup.getByRole("button", { name: "Show bkmrk a post" }).click();
-  const ask = popup.getByRole("region", { name: "Show bkmrk a post" });
-  await expect(header(popup)).toHaveText("Show bkmrk a post");
-  await expect(ask.getByText("Click one post. bkmrk saves every post built like it.")).toBeVisible();
+  await popup.getByRole("button", { name: "Pick a post" }).click();
+  const ask = popup.getByRole("region", { name: "Pick a post" });
+  await expect(header(popup)).toHaveText("Pick a post");
+  await expect(ask.getByText("Click any post on the page, and bkmrk will find the others like it.")).toBeVisible();
   await expect(ask.getByRole("combobox", { name: "Tags" })).toHaveCount(0);
   const cdp = await context.newCDPSession(page);
   const requests: { url: string; type: string | undefined }[] = [];
   cdp.on("Network.requestWillBeSent", (event: { request: { url: string }; type?: string }) => requests.push({ url: event.request.url, type: event.type }));
   await cdp.send("Network.enable");
   const fonts = await page.evaluate(() => document.fonts.size);
-  await popup.getByRole("button", { name: "Pick a post" }).click();
+  await popup.getByRole("button", { name: "Start" }).click();
   await expect(header(popup)).toHaveText("Click a post on murmur.example");
   await popup.close();
 
@@ -567,7 +567,7 @@ test("Show bkmrk a post learns a site's posts from the post the user clicks, dec
   expect(await page.evaluate(() => (window as unknown as { seenClicks: () => number }).seenClicks())).toBe(clicks);
 
   const second = await openPopup(page);
-  const region = second.getByRole("region", { name: "Show bkmrk a post" });
+  const region = second.getByRole("region", { name: "Pick a post" });
   await expect(header(second)).toHaveText("8 like this");
   await expect(second.getByText("on murmur.example", { exact: true })).toBeVisible();
   await expect(region.getByText("8 outlined on the page")).toBeVisible();
@@ -575,12 +575,12 @@ test("Show bkmrk a post learns a site's posts from the post the user clicks, dec
   expect(collection).toMatch(/^murmur\.example · [A-Z][a-z]{2} \d{1,2}$/);
   await region.getByRole("combobox", { name: "Tags" }).fill("kept");
   await region.getByRole("combobox", { name: "Tags" }).press("Enter");
-  await region.getByRole("button", { name: "Narrower" }).click();
+  await region.getByRole("button", { name: "Smaller" }).click();
   await expect(header(second)).toHaveText("16 like this");
-  await expect(region.getByText("bkmrk can't read a post from them; try Wider.")).toBeVisible();
+  await expect(region.getByText("bkmrk can't read these as posts. Try Bigger.")).toBeVisible();
   await expect(second.getByRole("button", { name: "Save 0 posts" })).toBeDisabled();
-  await expect.poll(line).toBe("bkmrk · 0 selected · click the toolbar button to try Wider");
-  await region.getByRole("button", { name: "Wider" }).click();
+  await expect.poll(line).toBe("bkmrk · 0 selected · click the toolbar button to try Bigger");
+  await region.getByRole("button", { name: "Bigger" }).click();
   await expect(header(second)).toHaveText("8 like this");
   await second.getByRole("button", { name: "Save 8 posts" }).click();
   await expect(header(second)).toHaveText("Saved 8 posts");
@@ -611,7 +611,7 @@ test("Show bkmrk a post learns a site's posts from the post the user clicks, dec
 
   const manager = await openManager();
   await manager.goto(`chrome-extension://${extensionId}/manager.html?view=settings&section=taught-sites`);
-  const taught = manager.getByRole("region", { name: "Taught sites" });
+  const taught = manager.getByRole("region", { name: "Post sites" });
   await expect(taught.getByText("murmur.example", { exact: true })).toBeVisible();
   await taught.getByRole("button", { name: "Remove murmur.example" }).click();
   await expect(taught.getByText("None yet.")).toBeVisible();
@@ -620,7 +620,7 @@ test("Show bkmrk a post learns a site's posts from the post the user clicks, dec
   const fourth = await context.newPage();
   await fourth.goto(address);
   const after = await openPopup(fourth);
-  await expect(after.getByRole("button", { name: "Show bkmrk a post" })).toBeVisible();
+  await expect(after.getByRole("button", { name: "Pick a post" })).toBeVisible();
   await expect(after.getByRole("button", { name: "Save posts", exact: true })).toHaveCount(0);
 });
 
@@ -630,8 +630,8 @@ test("the picker covers frames, and ends on Escape and when the page changes add
     const page = await context.newPage();
     await page.goto(address);
     const popup = await openPopup(page);
-    await popup.getByRole("button", { name: "Show bkmrk a post" }).click();
     await popup.getByRole("button", { name: "Pick a post" }).click();
+    await popup.getByRole("button", { name: "Start" }).click();
     await expect(header(popup)).toHaveText("Click a post on murmur.example");
     await popup.close();
     const cdp = await context.newCDPSession(page);
@@ -649,7 +649,7 @@ test("the picker covers frames, and ends on Escape and when the page changes add
   await framed.page.waitForTimeout(300);
   await framed.page.mouse.move(400, 400);
   await framed.page.mouse.move(100, 60);
-  await expect.poll(async () => (await pageBar(framed.cdp))?.line).toBe("bkmrk · posts inside frames can't be picked");
+  await expect.poll(async () => (await pageBar(framed.cdp))?.line).toBe("bkmrk · bkmrk can't pick posts inside a frame");
   await framed.page.mouse.click(100, 60);
   await framed.page.waitForTimeout(300);
   expect(await framed.page.evaluate(() => (document.querySelector("iframe") as HTMLIFrameElement).contentDocument?.URL)).toBe("about:srcdoc");

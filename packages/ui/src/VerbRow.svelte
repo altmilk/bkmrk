@@ -42,14 +42,14 @@
       class:sm={small}
       bind:this={editor.fileButton}
       aria-expanded={editor.picker !== undefined && editor.picker.anchor === editor.fileButton}
-      {...keyboard?.hint("tags", "File")}
+      {...keyboard?.hint("tags", "Add to")}
       onmousedown={(event) => {
         // Focus stays in the open picker's field, which closes when focus leaves it, so a double click leaves it open.
         if (editor.picker !== undefined && editor.picker.anchor === editor.fileButton) event.preventDefault();
       }}
       onclick={once(() => editor.openPicker(editor.fileButton, "tags"))}
     >
-      <Icon name="tag" size={15} /><span class="verb-label">File</span>
+      <Icon name="tag" size={15} /><span class="verb-label">Add to</span>
     </button>
     <button type="button" class="btn" class:sm={small} {...keyboard?.hint("copyMarkdown", "Copy")} onclick={once((event) => onmarkdown(event.shiftKey ? "options" : "copy"))}>
       <Icon name="copy" size={15} /><span class="verb-label">Copy</span>
@@ -97,6 +97,23 @@
   .star.on :global(svg) {
     fill: var(--star);
     stroke: var(--star);
+  }
+
+  /* The row's widest labels, Starred and Unarchive, don't fit together at the pane's usual width. */
+  @container (max-width: 455px) {
+    .verbs .btn.star {
+      width: var(--ctl-h-sm);
+      padding: 0;
+    }
+
+    .verbs .btn.star .verb-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   @container (max-width: 387px) {

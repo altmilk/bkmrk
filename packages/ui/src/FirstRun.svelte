@@ -52,13 +52,13 @@
   {/if}
 
   <h2>Your library is empty</h2>
-  <p class="lead">Three ways to start. Do one or all.</p>
+  <p class="lead">Here are three ways to get started.</p>
 
   <div class="steps">
     <section class="step" aria-labelledby="step-import">
       <span class="mark"><Icon name="download" /></span>
-      <h3 id="step-import">Bring what you have</h3>
-      <p>Import this browser's bookmarks, or a file from another manager.</p>
+      <h3 id="step-import">Import your bookmarks</h3>
+      <p>Bring them in from this browser, or from a file you exported somewhere else.</p>
       <div class="actions">
         <button type="button" class="btn primary" bind:this={browserButton} onclick={onbrowser}>Import from this browser</button>
         <button type="button" class="link" onclick={() => fileInput?.click()}>Choose a file instead</button>
@@ -69,14 +69,14 @@
     <section class="step" aria-labelledby="step-save">
       <span class="mark"><Icon name="bookmark-plus" /></span>
       <h3 id="step-save">Save a page</h3>
-      <p>Click the bkmrk button in the toolbar on any page. Its text is saved too, so search finds it later.</p>
+      <p>Click the bkmrk button in the toolbar on any page. bkmrk saves its text too, so you can search for it later.</p>
       {#if shortcut}<p class="actions press">Or press <kbd>{strokeCap(shortcut)}</kbd></p>{/if}
     </section>
 
     <section class="step" aria-labelledby="step-rules">
       <span class="mark"><Icon name="zap" /></span>
-      <h3 id="step-rules">Let rules file things</h3>
-      <p>Small scripts tag and file bookmarks as you save them. Start from a recipe.</p>
+      <h3 id="step-rules">Organize with rules</h3>
+      <p>Rules are small scripts that tag and organize bookmarks as you save them. Start from a recipe, or write your own.</p>
       <div class="actions">
         <a class="btn" href={rules} onclick={(event) => followLink(event, onrules)}>Browse rules</a>
       </div>

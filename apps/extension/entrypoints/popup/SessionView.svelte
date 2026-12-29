@@ -32,26 +32,26 @@
   const posts = (count: number) => `${number.format(count)} ${count === 1 ? "post" : "posts"}`;
 </script>
 
-<section class="session" aria-label={kind === "collect" ? "Collecting posts" : "Show bkmrk a post"}>
+<section class="session" aria-label={kind === "collect" ? "Collecting posts" : "Pick a post"}>
   {#if shown.name === "collecting"}
     <p class="box">{posts(shown.count)} so far <span class="muted">· Scroll the page for more.</span></p>
   {:else if shown.name === "paused"}
     <p class="line">Go back to that tab to keep collecting.</p>
   {:else if shown.name === "waiting"}
     <p class="line">
-      {shown.missed ? `Nothing on ${host} repeats where you clicked. Click inside a post, then open bkmrk again.` : "Then open bkmrk again."}
+      {shown.missed ? `bkmrk didn't find other posts like that on ${host}. Click inside a post, then open bkmrk again.` : "Then open bkmrk again."}
     </p>
   {:else if shown.name === "ended"}
     <p class="line">{shown.line}</p>
   {:else if shown.name === "picked"}
     {@const chosen = shown.chosen}
     <div class="choose">
-      <button type="button" class="btn" disabled={!chosen.narrower || busy} onclick={once(onnarrower)}><Icon name="minus" size={14} />Narrower</button>
+      <button type="button" class="btn" disabled={!chosen.narrower || busy} onclick={once(onnarrower)}><Icon name="minus" size={14} />Smaller</button>
       <span class="outlined">{number.format(chosen.blocks)} outlined on the page</span>
-      <button type="button" class="btn" disabled={!chosen.wider || busy} onclick={once(onwider)}>Wider<Icon name="plus" size={14} /></button>
+      <button type="button" class="btn" disabled={!chosen.wider || busy} onclick={once(onwider)}>Bigger<Icon name="plus" size={14} /></button>
     </div>
     {#if chosen.posts === 0}
-      <p class="line">bkmrk can't read a post from them; try Wider.</p>
+      <p class="line">bkmrk can't read these as posts. Try Bigger.</p>
     {:else if chosen.posts !== chosen.blocks}
       <p class="line">bkmrk can read {posts(chosen.posts)} of them.</p>
     {/if}
@@ -61,7 +61,7 @@
   {/if}
   {#if (shown.name === "collecting" || shown.name === "paused" || shown.name === "stopped") && (into !== undefined || tags.length > 0)}
     <div class="into">
-      <span class="muted">Into</span>
+      <span class="muted">Saving to</span>
       {#if into !== undefined}<span class="chip lg" title={into}><Icon name="folder" size={13} /><span class="name">{into}</span></span>{/if}
       {#each tags as tag (tag)}<span class="chip lg">{tag}</span>{/each}
     </div>

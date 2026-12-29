@@ -29,7 +29,7 @@ export interface BookmarkView {
   notes: string;
   /** Sorted. */
   tags: string[];
-  /** Each collection that holds the bookmark, as the names from a top-level collection down to it, at most 32; sorted. */
+  /** Each collection the bookmark is in, as the names from a top-level collection down to it, at most 32; sorted. */
   collections: string[][];
   text: string;
   archived: boolean;

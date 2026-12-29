@@ -114,7 +114,7 @@ export default defineConfig({
   },
   manifest: ({ browser }) => ({
     name: "bkmrk",
-    description: "Local-first bookmark manager with programmable rules.",
+    description: "Save pages with their text, find them by any word you remember, and organize them with rules you write.",
     icons,
     // activeTab: the address and title of the tab the user saves, and access to
     // that tab until it navigates or closes. scripting: runs the capture scripts

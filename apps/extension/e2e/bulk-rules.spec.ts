@@ -48,7 +48,7 @@ test.describe("save rules on bulk saves", () => {
     }) => {
       const server = await gatedServer();
       try {
-        const filer = await makeRule(extensionPage, "File by type", recipeCode("file-by-type"), { trigger: SAVE, enabled: true });
+        const filer = await makeRule(extensionPage, "Organize by type", recipeCode("file-by-type"), { trigger: SAVE, enabled: true });
         const tagger = await makeRule(extensionPage, "Tagger", `export default async (bookmark) => { await fetch(${JSON.stringify(server.url)}); return { addTags: ["batch"], title: "Ruled " + bookmark.title }; }`, {
           trigger: SAVE,
           enabled: true,
@@ -89,7 +89,7 @@ test.describe("save rules on bulk saves", () => {
           [pages.article]: { title: "Ruled Tide pools at dawn", tags: ["batch"], collections: [] },
           [pages.plain]: { title: "Typed by hand", tags: ["batch"], collections: [] },
         });
-        // Without page text the bookmarks have no type, so File by type ran and changed nothing.
+        // Without page text the bookmarks have no type, so Organize by type ran and changed nothing.
         expect(await ruleGroups(withStore, filer)).toEqual([]);
         expect(await runRecord(withStore, filer)).toMatchObject({ last: { trigger: "save", outcome: "applied", changed: 0, failed: 0 } });
         expect(await runRecord(withStore, tagger)).toMatchObject({ last: { trigger: "save", outcome: "applied", group: batch, changed: 3, failed: 0 }, failures: [] });
@@ -160,7 +160,7 @@ test.describe("save rules on bulk saves", () => {
         await expect.poll(() => server.hits()).toBeGreaterThan(first);
         await restartBackground(extensionPage, stopServiceWorker);
         await expect.poll(async () => (await runRecord(withStore, rule))?.failures).toEqual(["interrupted"]);
-        expect((await runRecord(withStore, rule))?.last).toMatchObject({ trigger: "save", outcome: "failed", message: "The browser stopped the run before it finished, twice" });
+        expect((await runRecord(withStore, rule))?.last).toMatchObject({ trigger: "save", outcome: "failed", message: "The browser stopped the run twice before it finished" });
         expect(await saveRows(withStore)).toBe(0);
         server.release();
         await settle();
@@ -182,7 +182,7 @@ test.describe("save rules on bulk saves", () => {
       pageServer,
       withStore,
     }) => {
-      const filer = await makeRule(extensionPage, "File by type", recipeCode("file-by-type"), { trigger: SAVE, enabled: true });
+      const filer = await makeRule(extensionPage, "Organize by type", recipeCode("file-by-type"), { trigger: SAVE, enabled: true });
       const reader = await makeRule(extensionPage, "Reader", `export default (bookmark) => ({ addTags: [bookmark.text.length > 0 ? "has-text" : "no-text"] })`, { trigger: SAVE, enabled: true });
       const pages = await openThree(context, pageServer.url);
       const manager = await openManager();

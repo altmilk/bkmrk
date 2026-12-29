@@ -6,11 +6,11 @@ description: Each browser permission bkmrk asks for, when it asks, and what it a
 import Permissions from "../../components/Permissions.astro";
 import { privateWindowsBlocked } from "../../../../site/src/permissions.ts";
 
-bkmrk asks for an optional permission when you use a feature that needs it, and gives it back when no feature does.
+bkmrk asks for an optional permission when you use a feature that needs it, and gives it up when no feature does.
 
 <Permissions />
 
-bkmrk has no content scripts. It runs code in a page only when you save or update that page, collect its posts, or show bkmrk what a post looks like there. {privateWindowsBlocked && <>Its manifest sets <code>incognito</code> to <code>not_allowed</code>, so it never runs in private windows.</>}
+bkmrk has no content scripts. It runs code in a page only when you save or update that page, collect its posts, or pick a post there. {privateWindowsBlocked && <>Its manifest sets <code>incognito</code> to <code>not_allowed</code>, so it never runs in private windows.</>}
 
 In Firefox, bkmrk also asks for your consent to the data that Check links and rules with network access send. [Privacy](/privacy/#your-consent-in-firefox) says how that works.
 

@@ -220,11 +220,11 @@
     return shown === "" ? "nothing" : `“${shown}”`;
   }
 
-  const TEXT = { saved: "Page text saved", removed: "Page text removed", erased: "Page text saved, since erased" } as const;
+  const TEXT = { saved: "Page text saved", removed: "Page text removed", erased: "Page text saved, now erased" } as const;
 
   const tagList = (tags: string[]) => tags.map((tag) => `“${tag}”`).join(", ");
 
-  const DROPPED = { rule: "Older rule runs were dropped to save space.", user: "Older changes were dropped to save space." } as const;
+  const DROPPED = { rule: "Older rule runs were deleted to save space.", user: "Older changes were deleted to save space." } as const;
 
   const KIND_ICONS: Record<Exclude<HistoryChange["kind"], "bookmark">, IconName> = { collection: "folder", rule: "zap", filter: "search" };
 
@@ -347,7 +347,7 @@
   {#if more}
     <div class="foot"><button type="button" class="btn sm" onclick={older}>Show older</button></div>
   {:else if complete}
-    <p class="foot">That is everything since it was saved.</p>
+    <p class="foot">That's everything since you saved it.</p>
   {/if}
 {/if}
 {#if loaded && !more && kept?.dropped !== undefined}

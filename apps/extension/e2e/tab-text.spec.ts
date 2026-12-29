@@ -168,7 +168,7 @@ test.describe("save all tabs with page text", () => {
       await manager.getByRole("button", { name: "Save tabs" }).click();
       const dialog = manager.getByRole("dialog", { name: "Save all tabs" });
       await expect(textSwitch(dialog)).not.toBeChecked();
-      await expect(dialog.getByText("Saves each tab's text, signed-in pages too. The browser asks for access to all sites for this save.")).toBeVisible();
+      await expect(dialog.getByText("Saves the text of each tab, including pages you're signed in to. Your browser will ask to give bkmrk access to all sites for this save.")).toBeVisible();
       await dialog.getByRole("button", { name: "Save" }).click();
       await expect(manager.locator(".toast .toast-text")).toHaveText(/^Saved 1 tab(\. \d+ can't be saved)?$/);
       expect(await asked()).toEqual([{ permissions: ["tabs"] }]);
@@ -393,7 +393,7 @@ test.describe("save all tabs with page text", () => {
       await cdp.send("Runtime.evaluate", { expression: `document.querySelector("footer .primary").click()`, userGesture: false });
       await cdp.detach();
       await expect(popup.getByRole("status")).toHaveText("Saved 1 tab");
-      await expect(popup.getByText("Page text not saved without access to all sites.")).toBeVisible();
+      await expect(popup.getByText("Page text wasn't saved, because bkmrk didn't get access to all sites.")).toBeVisible();
       const created = (await storedBookmarks()).find((bookmark) => bookmark.address === pageServer.url("tab-article.html"));
       expect(await words(extensionPage, created?.id as string)).toBe(0);
       expect(await tabSaveRow(extensionPage)).toMatchObject({ state: "done", result: { status: "saved", saved: 1, textRefused: true } });

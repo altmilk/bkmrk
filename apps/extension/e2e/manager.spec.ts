@@ -268,6 +268,100 @@ test("the toast's Restore puts the title typing Escape dropped back in the field
   await expect(toast).not.toContainText("Discarded the title edit", { timeout: 5_000 });
 });
 
+test("Escape after Enter keeps a title whose write is still under way, and drops only what was typed since", async ({ extensionPage, openManager, storedBookmarks, withStore }) => {
+  await seed(withStore, LIBRARY.slice(0, 1));
+  const manager = await openManager();
+  await manager.getByRole("row").first().click();
+  const pane = manager.getByRole("region", { name: "Bookmark" });
+  const title = pane.getByRole("textbox", { name: "Title" });
+  const toast = manager.locator(".toast");
+  const stored = async () => (await storedBookmarks())[0]?.title;
+
+  await holdWrites(extensionPage);
+  await title.fill("Committed");
+  await title.press("Enter");
+  await title.press("Escape");
+  await expect(pane.locator(".detail")).toBeFocused();
+  await expect(title).toHaveValue("Committed");
+  await expect(toast).not.toContainText("Discarded the title edit");
+
+  await title.press("End");
+  await title.pressSequentially(" and more");
+  await title.press("Escape");
+  await expect(title).toHaveValue("Committed");
+  await expect(toast).toContainText("Discarded the title edit");
+
+  await releaseWrites(extensionPage);
+  await expect.poll(stored).toBe("Committed");
+  await expect(toast).toContainText("Edited “Committed”");
+  await expect(title).toHaveValue("Committed");
+});
+
+test("Escape after Enter keeps a stored title that the pane hasn't read yet", async ({ openManager, withStore }) => {
+  await seed(withStore, LIBRARY.slice(0, 1));
+  const manager = await openManager();
+  // Holds the page's reads of bookmarks while `readsHeld` is true.
+  await manager.addInitScript(() => {
+    const connect = chrome.runtime.connect.bind(chrome.runtime);
+    chrome.runtime.connect = (info) => {
+      const port = connect(info);
+      const post = port.postMessage.bind(port);
+      port.postMessage = (message) => {
+        const send = () => {
+          if ((message as { type?: string }).type === "bookmarks" && (globalThis as { readsHeld?: boolean }).readsHeld === true) setTimeout(send, 10);
+          else post(message);
+        };
+        send();
+      };
+      return port;
+    };
+  });
+  await manager.reload();
+  await manager.getByRole("row").first().click();
+  const title = manager.getByRole("region", { name: "Bookmark" }).getByRole("textbox", { name: "Title" });
+  const toast = manager.locator(".toast");
+  const holdReads = (held: boolean) => manager.evaluate((held) => void Object.assign(globalThis, { readsHeld: held }), held);
+
+  await title.fill("Committed");
+  await holdReads(true);
+  await title.press("Enter");
+  await expect(toast).toContainText("Edited “Committed”");
+  // The list's row shows the old title until the read is answered.
+  await expect(manager.getByRole("row").first()).toContainText(LIBRARY[0]?.title ?? "");
+  await title.press("Escape");
+  await expect(manager.getByRole("region", { name: "Bookmark" }).locator(".detail")).toBeFocused();
+  await expect(title).toHaveValue("Committed");
+  await holdReads(false);
+  await expect(manager.getByRole("row").first()).toContainText("Committed");
+  await expect(title).toHaveValue("Committed");
+  await expect(toast).toContainText("Edited “Committed”");
+});
+
+for (const [name, field] of [
+  ["Title", "title"],
+  ["Note", "notes"],
+] as const) {
+  test(`a ${field === "title" ? "title" : "note"} put back to its old text while its edit is being written ends as the old text`, async ({ extensionPage, openManager, storedBookmarks, storedLog, withStore }) => {
+    await seed(withStore, LIBRARY.slice(2, 3));
+    const manager = await openManager();
+    await manager.getByRole("row").first().click();
+    const box = manager.getByRole("region", { name: "Bookmark" }).getByRole("textbox", { name });
+    const before = LIBRARY[2]?.[field] ?? "";
+    await expect(box).toHaveValue(before);
+    const logged = (await storedLog()).length;
+    await holdWrites(extensionPage);
+    for (const text of ["Edited", before]) {
+      await box.fill(text);
+      await box.blur();
+    }
+    await releaseWrites(extensionPage);
+    await expect.poll(async () => (await storedLog()).length).toBe(logged + 2);
+    expect((await storedBookmarks())[0]?.[field]).toBe(before);
+    await expect(manager.locator(".toast")).toContainText("Edited");
+    await expect(box).toHaveValue(before);
+  });
+}
+
 test("a post's title that failed to write stays shown with its failure while another write succeeds, until a commit writes it", async ({ expectError, extensionPage, openManager, storedBookmarks, withStore }) => {
   expectError(/commit failed: ClockError: the clock has no stamps left/);
   const address = "https://x.com/wren/status/20";
@@ -425,14 +519,14 @@ test("the address dialog says beforehand that an address on another page drops t
   const manager = await openManager();
   await manager.getByRole("row", { name: /Svelte/ }).click();
   const address = await editAddress(manager);
-  const note = "A new page: the icon, thumbnail, and details are removed, and Undo doesn't bring them back. The page text saved from the old page stays.";
+  const note = "This is a different page, so bkmrk will remove the icon, thumbnail, and details. Undo won't bring them back. The page text from the old page stays.";
   await expect(address).not.toHaveAccessibleDescription(note);
   await address.fill(`${LIBRARY[0]?.address ?? ""}?ref=feed#intro`);
-  await expect(manager.getByRole("dialog", { name: "Edit address" }).getByText(/^A new page/)).toHaveCount(0);
+  await expect(manager.getByRole("dialog", { name: "Edit address" }).getByText(/^This is a different page/)).toHaveCount(0);
   await address.fill("https://svelte.dev/blog");
   await expect(address).toHaveAccessibleDescription(note);
   await address.fill("not an address");
-  await expect(manager.getByRole("dialog", { name: "Edit address" }).getByText(/^A new page/)).toHaveCount(0);
+  await expect(manager.getByRole("dialog", { name: "Edit address" }).getByText(/^This is a different page/)).toHaveCount(0);
 });
 
 test("an address typed in the dialog is never written without Save, and the title typed before it is written when the tab closes", async ({ openManager, storedBookmarks, storedLog, withStore }) => {
@@ -871,7 +965,7 @@ test.describe("the search index", () => {
     await seed(withStore, Array.from({ length: 3000 }, (_, i) => ({ address: `https://example.com/item/${i}`, title: `Item ${i}`, age: (3000 - i) / 1000 })));
     const manager = await openManager();
     await expect(manager.getByRole("status")).toHaveText("3,000 bookmarks", { timeout: 60_000 });
-    await expect(manager.getByText(/Results fill in as it goes\./)).toHaveCount(0);
+    await expect(manager.getByText(/More results will show up as it goes\./)).toHaveCount(0);
     await manager.getByRole("grid").focus();
     await manager.keyboard.press("ControlOrMeta+a");
     const selection = manager.getByRole("region", { name: "Selection" });
@@ -931,9 +1025,9 @@ test.describe("the search index", () => {
       Array.from({ length: count }, (_, i) => ({ address: `https://example.com/item/${i}`, title: `${i % 12 === 0 ? "Shallow" : "Deep"} item ${i}`, age: (count - i) / 1000 })),
     );
     const manager = await openManager();
-    await expect(manager.getByText(/Results fill in as it goes\./)).toBeVisible();
+    await expect(manager.getByText(/More results will show up as it goes\./)).toBeVisible();
     await expect(manager.getByRole("status")).toHaveText("6,000 bookmarks", { timeout: 60_000 });
-    await expect(manager.getByText(/Results fill in as it goes\./)).toHaveCount(0);
+    await expect(manager.getByText(/More results will show up as it goes\./)).toHaveCount(0);
     await expect(manager.getByRole("treeitem").filter({ has: manager.locator(".label", { hasText: /^All$/ }) }).locator(".count")).toHaveText("6,000");
     // The list reads again from the top when a build or merge ends, so wait for the last one before loading more.
     await expect.poll(() => searchStats(extensionPage)).toMatchObject({ ok: true, result: { status: expect.stringMatching(/^(ready|closed)$/) as unknown as string, mergesLeft: 0 } });
@@ -1127,7 +1221,7 @@ test("shows failed searches, edits, and removals, and recovers", async ({ expect
   await address.fill("https://svelte.dev/");
   await address.press("Enter");
   await expect(manager.getByRole("dialog", { name: "Edit address" }).getByRole("alert")).toHaveText("Couldn't save the address.");
-  await expect(address).toHaveAccessibleDescription(/^Couldn't save the address\. A new page: /);
+  await expect(address).toHaveAccessibleDescription(/^Couldn't save the address\. This is a different page, so /);
   await address.press("Escape");
   await manager.getByRole("region", { name: "Bookmark" }).getByRole("button", { name: "More", exact: true }).click();
   await manager.getByRole("menuitem", { name: "Remove" }).click();
@@ -1368,7 +1462,7 @@ for (const [sorted, sort] of [
       await expect.poll(() => rowHeight(manager), { message: size }).toBeCloseTo((rem * 36) / 14, 1);
       const row = await rowHeight(manager);
       const group = rem * 2;
-      if (sort === "") expect(await groupHeight(manager), size).toBeCloseTo(group, 1);
+      if (sort === "") await expect.poll(() => groupHeight(manager), { message: size }).toBeCloseTo(group, 1);
       const overflows = await manager.getByRole("gridcell").evaluateAll((cells) =>
         cells.flatMap((cell) => {
           const bottom = (cell.closest("[role=row]") as HTMLElement).getBoundingClientRect().bottom;
@@ -1376,7 +1470,11 @@ for (const [sorted, sort] of [
         }),
       );
       expect(overflows, size).toEqual([]);
-      await grid.evaluate((element, row) => (element.scrollTop = row * 120), row);
+      // The list keeps its place when the font size changes, which can undo a scroll made at once.
+      await expect(async () => {
+        await grid.evaluate((element, row) => (element.scrollTop = row * 120), row);
+        await expect(manager.getByRole("row", { name: /Page 120/ })).toBeAttached({ timeout: 1_000 });
+      }).toPass();
       const target = await rowTop(manager, "Page 120");
       const above = (target - row * 120) / group;
       expect(Math.abs(above - Math.round(above)) < 0.01 && (sort === "" ? above >= 5 : above === 0), `${above} headers at ${size}`).toBe(true);

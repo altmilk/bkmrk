@@ -480,7 +480,7 @@ test("design screenshots", async ({ extensionId, openManager, serviceWorker, wit
   await manager.keyboard.press("Escape");
 
   await openBookmark("https://web.dev/articles/rendering-performance");
-  await pane.getByRole("button", { name: "File", exact: true }).click();
+  await pane.getByRole("button", { name: "Add to", exact: true }).click();
   await manager.getByRole("combobox", { name: "Tag or collection" }).fill("per");
   await expect(manager.getByRole("option", { name: /perf/ })).toHaveAttribute("aria-selected", "true");
   await shoot(manager, "19-file-picker");
@@ -491,7 +491,7 @@ test("design screenshots", async ({ extensionId, openManager, serviceWorker, wit
   await manager.getByRole("menuitem", { name: "Edit address…" }).click();
   const addressDialog = manager.getByRole("dialog", { name: "Edit address" });
   await addressDialog.getByLabel("Address").fill(`${bookmarks[OPEN]?.address ?? ""}-2`);
-  await expect(addressDialog.getByText(/^A new page: the icon, thumbnail, and details are removed/)).toBeVisible();
+  await expect(addressDialog.getByText(/^This is a different page, so bkmrk will remove the icon, thumbnail, and details/)).toBeVisible();
   await shoot(manager, "address-dialog");
   await manager.getByRole("dialog", { name: "Edit address" }).getByRole("button", { name: "Cancel" }).click();
 
@@ -856,7 +856,7 @@ test("design screenshots", async ({ extensionId, openManager, serviceWorker, wit
   await shoot(manager, "48-run-rule-menu");
   await manager.keyboard.press("Escape");
 
-  await bar.getByRole("button", { name: "File" }).click();
+  await bar.getByRole("button", { name: "Add to" }).click();
   await expect(manager.getByRole("option", { name: /^perf \d/ })).toHaveAttribute("aria-checked", "mixed");
   await shoot(manager, "selection-file-picker");
   await manager.keyboard.press("Escape");
@@ -1142,11 +1142,11 @@ test("settings screenshots", async ({ extensionId, openManager, withStore, exten
   await manager.goto(`${managerUrl}?view=settings&section=backups`);
   await expect(manager.getByText(last.file)).toBeVisible();
   await manager.getByText("Details", { exact: true }).click();
-  await expect(manager.getByText("Come back off and without network access.")).toBeVisible();
+  await expect(manager.getByText("Come back turned off, without network access.")).toBeVisible();
   await shoot(manager, "37-settings-backups");
   await storeRows({ backup: { last, stamp: "0", failure: { time: last.time, reason: "download", detail: "FILE_NO_SPACE" } } });
   await manager.reload();
-  await expect(manager.getByRole("region", { name: "Backups" }).getByRole("status")).toHaveText(/^Failed today, .+\. The disk is full\. Trying again within the hour\.$/);
+  await expect(manager.getByRole("region", { name: "Backups" }).getByRole("status")).toHaveText(/^Failed today, .+\. The disk is full\. bkmrk will try again within the hour\.$/);
   await manager.getByText("Details", { exact: true }).click();
   await shoot(manager, "37b-settings-backups-failed");
 
@@ -1171,7 +1171,7 @@ test("settings screenshots", async ({ extensionId, openManager, withStore, exten
   await shoot(manager, "39-settings-import-preview");
   await holdWrites(extensionPage, ["bookmarks", "log"]);
   await manager.getByRole("button", { name: /^Import \d+ bookmarks$/ }).click();
-  await expect(manager.getByText("Writing…")).toBeVisible();
+  await expect(manager.getByText("Saving…")).toBeVisible();
   await shoot(manager, "40-settings-importing");
   await releaseWrites(extensionPage);
   await expect(manager.getByText(/^Imported \d+ new bookmarks$/)).toBeVisible();
@@ -1267,7 +1267,7 @@ test.describe("link health", () => {
 
     await manager.goto(`${managerUrl}?view=settings&section=links`);
     await expect(manager.getByRole("heading", { name: "Link health", level: 3 })).toBeVisible();
-    await expect(manager.locator(".value[role=status]")).toHaveText(/^Checked 9 of 9 · 3 broken · next pass in (\d+ min|1 h)$/);
+    await expect(manager.locator(".value[role=status]")).toHaveText(/^Checked 9 of 9 · 3 broken · next check in (\d+ min|1 h)$/);
     await expect(manager.getByRole("treeitem", { name: /^Broken links 3$/ })).toBeVisible();
     await shoot(manager, "79-links-settings-on");
     await shootAt(manager, 390, "79b-n390-links-settings-on");
@@ -1597,10 +1597,10 @@ test("popup screenshots", async ({ context, openPopup, postServer, withStore, ex
   const unknown = await openPopup(site);
   await expect(unknown.getByText("Posts on this page?")).toBeVisible();
   await shot(unknown, "62-popup-unknown-site");
-  await unknown.getByRole("button", { name: "Show bkmrk a post" }).click();
-  await expect(unknown.getByRole("status")).toHaveText("Show bkmrk a post");
-  await shot(unknown, "63-popup-teach");
   await unknown.getByRole("button", { name: "Pick a post" }).click();
+  await expect(unknown.getByRole("status")).toHaveText("Pick a post");
+  await shot(unknown, "63-popup-teach");
+  await unknown.getByRole("button", { name: "Start" }).click();
   await expect(unknown.getByRole("status")).toHaveText("Click a post on murmur.example");
   await shot(unknown, "64-popup-teach-waiting");
   await unknown.close();
@@ -1672,7 +1672,7 @@ test("suggested tags screenshots", async ({ context, openPopup, openManager, wit
   await expect(manager.getByRole("row", { name: /Country loaf, start to finish/, includeHidden: true })).toBeAttached();
   const pane = manager.getByRole("region", { name: "Bookmark" });
   await expect(pane.getByRole("textbox", { name: "Title" })).toHaveValue("Country loaf, start to finish");
-  await pane.getByRole("button", { name: "File", exact: true }).click();
+  await pane.getByRole("button", { name: "Add to", exact: true }).click();
   await expect(manager.getByRole("listbox", { name: "Tags and collections" }).getByRole("group", { name: "Suggested" }).getByRole("option").first()).toHaveText(/baking/);
   await shoot(manager, "69-file-picker-suggested");
 
@@ -1749,8 +1749,8 @@ test("in-page screenshots", async ({ context, openPopup, postServer }) => {
   await page.addStyleTag({ content: STAND_IN_PAGE });
 
   const teach = await openPopup(page);
-  await teach.getByRole("button", { name: "Show bkmrk a post" }).click();
   await teach.getByRole("button", { name: "Pick a post" }).click();
+  await teach.getByRole("button", { name: "Start" }).click();
   await expect(teach.getByRole("status")).toHaveText("Click a post on murmur.example");
   await teach.close();
   const post = page.locator(".k7Qx").nth(1);
@@ -1972,7 +1972,7 @@ test("rule screenshots", async ({ extensionId, openManager, withStore, extension
   await manager.goto(`${managerUrl}?view=rules&rule=${ids.get("Dead links")}`);
   await expect(code).toContainText("Tag pages whose server says they are gone.");
   await manager.getByRole("switch", { name: "On", exact: true }).check();
-  await expect(manager.getByText("Without it, some sites answer with an error.")).toBeVisible();
+  await expect(manager.getByText("Without access to all sites, requests to some sites will fail.")).toBeVisible();
   await sidebarCounted();
   await manager.mouse.move(0, 0);
   await expect(manager.locator(".toast.shown")).toHaveCount(0, { timeout: 20_000 });

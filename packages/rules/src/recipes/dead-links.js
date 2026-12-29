@@ -1,8 +1,8 @@
-// The tag for pages that are gone. The rule takes it off again when the page answers.
+// The tag for pages that are gone. The rule removes it when the page works again.
 const TAG = "dead-link";
 // Statuses that mean the page is gone, for the rule's own requests.
 const GONE = [404, 410];
-// Sites that answer 404 to a visitor who isn't signed in, as they do for private pages. A site covers its subdomains too.
+// Sites that return a 404 for private pages when you aren't signed in. The rule skips them. A site covers its subdomains too.
 const SKIP_SITES = ["github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org", "codeberg.org", "gitea.com"];
 
 export default async (bookmark) => {

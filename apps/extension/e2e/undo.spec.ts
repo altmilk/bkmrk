@@ -263,7 +263,7 @@ test.describe("the toast", () => {
       await manager.setViewportSize({ width, height: 800 });
       const title = `Page ${String(index).padStart(2, "0")}`;
       await row(manager, title).click();
-      await pane.getByRole("button", { name: "File", exact: true }).click();
+      await pane.getByRole("button", { name: "Add to", exact: true }).click();
       const field = manager.getByRole("combobox", { name: "Tag or collection" });
       await field.fill(tag);
       await field.press("Enter");
@@ -411,7 +411,7 @@ test.describe("undo shortcuts", () => {
     const filed = async () => (await storedBookmarks()).find((bookmark) => bookmark.id === bookmarks[4])?.collections;
     await row(manager, "Loose page").click();
     const pane = manager.getByRole("region", { name: "Bookmark" });
-    const file = pane.getByRole("button", { name: "File", exact: true });
+    const file = pane.getByRole("button", { name: "Add to", exact: true });
     await file.click();
     await manager.getByRole("option", { name: /^Work/ }).click();
     await expect(toast(manager)).toHaveText("Added “Loose page” to Work");
@@ -424,7 +424,7 @@ test.describe("undo shortcuts", () => {
     await expect(pane.getByRole("list", { name: "Collections" }).getByRole("listitem")).toHaveCount(0);
 
     await row(manager, "Lentil soup").getByRole("checkbox", { name: "Select" }).check();
-    const fileTicked = selectionBar(manager).getByRole("button", { name: "File" });
+    const fileTicked = selectionBar(manager).getByRole("button", { name: "Add to" });
     await fileTicked.click();
     await manager.getByRole("option", { name: /^Work/ }).click();
     await expect(toast(manager)).toHaveText("Added 2 bookmarks to Work");
@@ -637,7 +637,7 @@ test.describe("the history", () => {
     await expect(manager).toHaveTitle("History of “Loose page” – bkmrk");
     await expect(summaries(manager)).toHaveText(["Archived “Loose page”.", "Saved 5 bookmarks."]);
     await expect(manager.getByRole("region", { name: "Bookmark" }).getByLabel("Title")).toHaveValue("Loose page");
-    await expect(manager.getByText("That is everything since it was saved.")).toBeVisible();
+    await expect(manager.getByText("That's everything since you saved it.")).toBeVisible();
     await historyRows(manager).first().getByRole("button", { name: /^Archived/ }).click();
     await expect(historyRows(manager).first().getByRole("list", { name: "What changed" })).toHaveText("Archived");
     await historyRows(manager).nth(1).getByRole("button", { name: /^Saved/ }).click();
@@ -651,7 +651,7 @@ test.describe("the history", () => {
     expect(new URL(manager.url()).search).toBe("?view=history");
     await expect(summaries(manager)).toHaveCount(4);
     await expect(manager.getByRole("region", { name: "Bookmark" })).toHaveCount(0);
-    await expect(manager.getByText("That is everything since it was saved.")).toHaveCount(0);
+    await expect(manager.getByText("That's everything since you saved it.")).toHaveCount(0);
     await manager.goBack();
     await expect(summaries(manager)).toHaveCount(2);
     await manager.getByRole("link", { name: "Show every change" }).click();

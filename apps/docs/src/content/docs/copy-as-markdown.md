@@ -3,7 +3,7 @@ title: Copy as Markdown
 description: Copy one bookmark, the selected ones, or a whole list as one Markdown document, or download it as a file.
 ---
 
-Copy puts bookmarks on the clipboard as one Markdown document, ready to paste into notes, a document, or a chat. It can include their notes, tags, details, and saved page text. bkmrk sends it nowhere.
+Copy puts bookmarks on the clipboard as one Markdown document, ready to paste into notes, a document, or a chat. It can include their notes, tags, details, and saved page text. bkmrk doesn't send it anywhere.
 
 ## What it copies
 
@@ -106,4 +106,4 @@ Decks to rebuild:
 
 Titles, notes, and page text come from web pages. bkmrk escapes them so they can't change the document's formatting. It also removes invisible characters and links only to the bookmark's own address and its post's.
 
-bkmrk doesn't judge what the words say, so read the document before you pass it on.
+bkmrk doesn't check what the words say, so read the document before you give it to anyone.

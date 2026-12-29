@@ -21,7 +21,7 @@ The search index is [Tantivy](https://github.com/quickwit-oss/tantivy), a Rust s
 
 The index is a cache of what's in IndexedDB. It catches up on changes before each search, and bkmrk rebuilds it when its files are missing, damaged, or from an older version.
 
-The index files hold the words of your pages but not the text itself. When you erase a page's text, its words leave the files the next time the index merges them.
+The index files contain the words of your pages but not the text itself. When you erase a page's text, its words leave the files the next time the index merges them.
 
 Results are ranked by BM25, with titles weighted highest.
 
@@ -51,7 +51,7 @@ With [Check links](/link-health/) on, an hourly browser alarm wakes bkmrk to che
 
 By default a check doesn't follow redirects. With **Follow redirects** on, the browser follows them, and bkmrk's content security policy blocks a redirect to a local name or a number. A public name that leads into a private network still gets the request.
 
-One bad answer doesn't make a link broken. bkmrk sets results aside when they look like a connection problem or a Wi-Fi sign-in page, and checks those links again later. [Link health](/link-health/) has the details.
+One bad answer doesn't make a link broken. bkmrk ignores results that look like a connection problem or a Wi-Fi sign-in page, and checks those links again later. [Link health](/link-health/) has the details.
 
 The results live in their own table on this device. They aren't in History, exports, backups, or the search index.
 

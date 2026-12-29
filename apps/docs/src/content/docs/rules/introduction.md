@@ -24,7 +24,7 @@ A rule is a JavaScript module whose default export is a function. bkmrk calls th
 
 If you edit the code, test it again before you apply it. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd>) runs the test from the code. The editor saves your rule when you click outside the code, apply the rule, or leave with <kbd>Esc</kbd>. <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>Cmd</kbd>+<kbd>S</kbd>) saves it too.
 
-**New** also offers the [recipes](/rules/recipes/) bkmrk ships, and **Open a rule file** for a rule someone gave you. See [Rule files](/rules/files/).
+**New** also offers the [recipes](/rules/recipes/) that come with bkmrk, and **Open a rule file** for a rule someone gave you. See [Rule files](/rules/files/).
 
 ## Run it on its own
 
@@ -38,7 +38,7 @@ You can run any rule yourself with **Run rule…**, in the **More** menu over th
 
 These are the fields rules use most. The [reference](/rules/reference/#the-bookmark) lists them all.
 
-| Field | Holds |
+| Field | What it is |
 |---|---|
 | `hostname` | The site, such as `github.com` |
 | `pathname` | The path, such as `/sveltejs/svelte` |
@@ -46,7 +46,7 @@ These are the fields rules use most. The [reference](/rules/reference/#the-bookm
 | `title`, `notes` | The title and the notes |
 | `text` | The page's text, saved when you saved the page |
 | `tags` | The tags, sorted |
-| `collections` | Each collection that holds the bookmark, as a path of names |
+| `collections` | Each collection the bookmark is in, as a path of names |
 | `archived`, `starred` | Whether the bookmark is archived or starred |
 | `savedAt` | When you saved it, in milliseconds since 1970 |
 
@@ -63,7 +63,7 @@ export default (bookmark) => {
 ```
 
 - `addTags` and `removeTags` change tags.
-- `collection`, `addCollections`, and `removeCollections` file the bookmark. bkmrk creates a collection that doesn't exist.
+- `collection`, `addCollections`, and `removeCollections` change its collections. bkmrk creates a collection that doesn't exist.
 - `title`, `notes`, `address`, `archived`, and `starred` set those fields.
 - `remove: true` removes the bookmark.
 
@@ -76,6 +76,6 @@ If your rule throws, runs too long, or returns something bkmrk can't apply, the 
 ## Next
 
 - **Rule API**, in the editor's **More** menu, shows the reference beside your code. So does <kbd>Ctrl</kbd>+<kbd>Space</kbd> in the code.
-- **Write with AI**, in the same menu, copies a prompt for the assistant you use. It holds the rule API and the field names and value types of a few of your bookmarks, not their contents.
+- **Write with AI**, in the same menu, copies a prompt for the assistant you use. It includes the rule API and the field names and value types of a few of your bookmarks, not their contents.
 - [Recipes](/rules/recipes/) are rules to learn from, and the [gallery](/rules/gallery/) has more to download or copy.
 - [Network access](/rules/network/) covers `fetch`.

@@ -14,9 +14,9 @@ export const GALLERY_DIR = path.join(REPO_ROOT, "gallery");
 /** What a rule does, in the gallery's order, with the heading its rules go under. */
 export const CATEGORIES = {
   tag: "Tag bookmarks",
-  file: "File into collections",
+  file: "Add to collections",
   tidy: "Clean up titles and addresses",
-  upkeep: "Keep the library in order",
+  upkeep: "Keep your library tidy",
   lookup: "Look things up on other sites",
 } as const;
 

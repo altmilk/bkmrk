@@ -25,8 +25,8 @@ describe("withFragment", () => {
 });
 
 describe("linkFinding", () => {
-  test("names the variant a redirecting address answers at", () => {
-    expect(linkFinding({ status: "ok", variant: "https://www.example.org/docs/" })).toBe("Answers at example.org/docs");
+  test("names the variant a redirecting address works at", () => {
+    expect(linkFinding({ status: "ok", variant: "https://www.example.org/docs/" })).toBe("Works at example.org/docs");
   });
 
   test("says an address redirects while checks don't follow redirects", () => {

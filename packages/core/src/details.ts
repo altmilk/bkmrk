@@ -163,7 +163,7 @@ export interface PaperDetails {
   title: string;
   /** Its authors' names, in the page's order and as the page writes them ("Ferro, Ana" or "Ana Ferro"). */
   authors?: string[];
-  /** How many authors the page lists, when that is more than `authors` holds. */
+  /** How many authors the page lists, when that is more than `authors` has. */
   authorCount?: number;
   venue?: string;
   /** When it was published, to the precision the page states: "2017", "2017-06", or "2017-06-12". */

@@ -203,7 +203,7 @@
       const id = await source.rules.create(name, code, trigger.type === "schedule" ? { ...trigger, view: trigger.view ?? { type: "all" } } : trigger);
       added = id;
       if (opened === file) onopen(id);
-      if (rule !== id) announce(`Added “${name}” to your rules, switched off`);
+      if (rule !== id) announce(`Added “${name}” to your rules. It’s turned off`);
       return undefined;
     } catch (error) {
       source.report(error);
@@ -440,7 +440,7 @@
     {:else if rules.length === 0}
       <div class="empty">
         <h3>No rules yet</h3>
-        <p class="lead">Small scripts that tag, file, and prune: on save, on a schedule, or when you run them.</p>
+        <p class="lead">Rules are small scripts that tag and organize your bookmarks. They can run when you save, on a schedule, or when you run them yourself.</p>
         <RecipePicker recipes={source.rules.recipes} disabled={creating} onpick={(recipe) => void create(recipe)} onfile={openFile} />
       </div>
     {:else}
@@ -473,7 +473,7 @@
                 <button
                   type="button"
                   class="btn sm"
-                  title={consent === "missing" ? "Consent in Firefox to what rules can send" : "Allow access to all sites"}
+                  title={consent === "missing" ? "Firefox needs your consent before rules can send data" : "Allow access to all sites"}
                   onclick={(event) => {
                     if (!repeatedClick(event)) void allowSites();
                   }}>Allow</button
@@ -504,7 +504,7 @@
           </li>
         {/each}
       </ul>
-      <p class="foot">New rules start off. Every run is one History entry.</p>
+      <p class="foot">New rules start turned off. You can undo a run in History.</p>
     {/if}
   </div>
 {/if}
@@ -526,7 +526,7 @@
   {@const ask = runAsk}
   <Dialog
     title={`Run “${ask.item.name}” on ${number.format(ask.total)} ${ask.total === 1 ? "bookmark" : "bookmarks"}?`}
-    message={`${heavy(ask.item) ? "Its last run removed or archived bookmarks. " : ""}It runs on ${viewName(ask.view, names)} now, as one History entry with Undo.`}
+    message={`${heavy(ask.item) ? "Its last run removed or archived bookmarks. " : ""}It runs on ${viewName(ask.view, names)} now. You can undo the whole run.`}
     confirm="Run now"
     danger={heavy(ask.item)}
     onsubmit={async () => {
@@ -543,7 +543,7 @@
 
 {#if deleting !== undefined}
   {@const item = deleting}
-  <Dialog title={`Delete “${item.name}”?`} message="What it already changed stays. History keeps its runs." confirm="Delete" danger onsubmit={() => remove(item)} onclose={() => (deleting = undefined)} />
+  <Dialog title={`Delete “${item.name}”?`} message="Changes it already made will stay, and so will its runs in History." confirm="Delete" danger onsubmit={() => remove(item)} onclose={() => (deleting = undefined)} />
 {/if}
 
 {#if exporting !== undefined}

@@ -1,8 +1,8 @@
 # Rule gallery
 
-Each folder here is one rule. <https://bkmrk.dev/rules/gallery/> shows them beside the recipes bkmrk ships, which live in `packages/rules/src/recipes/`.
+Each folder here is one rule. <https://bkmrk.dev/rules/gallery/> shows them beside the recipes that come with bkmrk, which are in `packages/rules/src/recipes/`.
 
-A folder's name is the rule's address on the site: lowercase letters, digits, and hyphens. It holds three regular files and nothing else; the build refuses links.
+A folder's name is the rule's address on the site: lowercase letters, digits, and hyphens. It has three regular files and nothing else; the build refuses links.
 
 ## Submit a rule
 
@@ -57,7 +57,7 @@ The site names the hosts the code writes out. The check that finds them reads th
 
 The site shows every field as plain text, without links or Markdown. No text, in `rule.json` or in the code, holds control characters or characters that change the direction of text.
 
-| Field | Required | Holds |
+| Field | Required | What it is |
 |---|---|---|
 | `name` | Yes | The rule's name, at most 200 characters |
 | `description` | Yes | What the rule does, in one sentence of at most 500 characters |

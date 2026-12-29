@@ -223,7 +223,7 @@
       aria-describedby="selection-note-rule"
     ></textarea>
     <p class="rule" id="selection-note-rule">
-      Added after any note already there.{#if selection.note.trim() !== ""}<span class="enter"><Kbd keys="↵" /> Add</span>{/if}
+      This goes after any note already there.{#if selection.note.trim() !== ""}<span class="enter"><Kbd keys="↵" /> Add</span>{/if}
     </p>
     {#if noteFailed}<p class="error" role="alert">Couldn't add the note.</p>{/if}
   </section>

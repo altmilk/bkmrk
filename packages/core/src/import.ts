@@ -33,7 +33,7 @@ export function parseImport(text: string, format: FileFormat): ParsedImport {
     case "html":
     case "pocket-html": {
       const parsed = readBookmarkHtml(text);
-      if (parsed.items.length === 0 && parsed.folders.length === 0 && parsed.unreadable === 0) throw new ImportError("The file holds no bookmarks.");
+      if (parsed.items.length === 0 && parsed.folders.length === 0 && parsed.unreadable === 0) throw new ImportError("There are no bookmarks in this file.");
       return format === "pocket-html" ? { ...parsed, format, source: "pocket" } : { ...parsed, format, source: parsed.format === "pocket-html" ? "file" : parsed.source };
     }
     case "raindrop-csv":

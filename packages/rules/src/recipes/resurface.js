@@ -1,4 +1,4 @@
-// The tag that marks this week's picks; choose it in the sidebar to see them.
+// The tag for this week's picks. Click it in the sidebar to see them.
 const TAG = "resurface";
 // Only bookmarks saved at least this many days ago come back.
 const MIN_AGE_DAYS = 180;

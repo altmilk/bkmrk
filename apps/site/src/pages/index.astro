@@ -78,7 +78,7 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
       <section class="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">A bookmark manager that runs your rules</h1>
         <p class="lead">
-          bkmrk saves pages with their text, so you can find one by any word you remember. Rules you write in JavaScript keep your bookmarks tagged and filed. It
+          bkmrk saves pages with their text, so you can find one by any word you remember. Rules you write in JavaScript tag and organize your bookmarks for you. It
           all stays in your browser, with no account and no server.
         </p>
         <Install />
@@ -126,7 +126,7 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
           <div>
             <p>
               A rule is a JavaScript function. bkmrk passes it a bookmark, and it returns the changes to make. Rules run when you save a page, on a schedule, or
-              when you say so.
+              when you run them yourself.
             </p>
             <p>
               Rules run in a sandbox. They can't reach your tabs, and they can't reach the network unless you turn that on for a rule.
@@ -170,7 +170,7 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
         <ul class="more">
           <li>Import from your browser, a bookmark file, Pinboard, Raindrop, or Pocket, and export everything again</li>
           <li>Search from the address bar: type <kbd>bk</kbd>, a space, and what you're looking for</li>
-          <li>Tags, notes, and stars, and collections that can hold other collections</li>
+          <li>Tags, notes, stars, and collections you can put inside each other</li>
           <li>A reader for the saved text of a page</li>
           <li>Copy a bookmark or a whole list as Markdown</li>
           <li>{RECIPES.length} recipes to start a rule from: {named.join(", ")}, and more</li>
@@ -195,9 +195,9 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
           <div>
             <dt>What bkmrk sends</dt>
             <dd>
-              Nothing to us. There are no analytics and no crash reports. When you save a page, bkmrk can load the page's icon and preview image from the servers
+              Nothing to us. bkmrk has no analytics and no crash reports. When you save a page, bkmrk can load the page's icon and preview image from the servers
               the page names, as the page does. If you turn on Check links, bkmrk visits your bookmarked pages about once a month to find the ones that are gone.
-              A rule you give network access can send anything it reads, so give it only to rules you trust. <a href={`${DOCS_URL}/privacy/`}>The privacy page</a> has the details.
+              A rule with network access can send anything it reads, so turn that on only for rules you trust. <a href={`${DOCS_URL}/privacy/`}>The privacy page</a> has the details.
             </dd>
           </div>
           {
@@ -212,7 +212,7 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
         <h3>Permissions</h3>
         <table class="permissions">
             <thead>
-              <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">Asked</th><th scope="col">What it allows</th></tr>
+              <tr><th scope="col">Permission</th><th scope="col">Browser</th><th scope="col">When it asks</th><th scope="col">What it allows</th></tr>
             </thead>
             <tbody>
               {
@@ -220,7 +220,7 @@ const licenseHref = LICENSE !== undefined && REPOSITORY !== undefined ? `${REPOS
                   <tr>
                     <th scope="row"><code>{row.name}</code></th>
                     <td data-label="Browser">{row.browsers}</td>
-                    <td data-label="Asked">{row.when}</td>
+                    <td data-label="When it asks">{row.when}</td>
                     <td data-label="What it allows">{row.why}</td>
                   </tr>
                 ))

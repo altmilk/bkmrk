@@ -336,7 +336,7 @@
   const lostBase = $derived.by(() => {
     const base = savedShown?.view;
     if (base?.type === "collection" && collectionsLoaded && !collectionNames.has(base.id)) return "The collection this search was saved in no longer exists.";
-    if (base?.type === "tag" && counts !== undefined && !counts.tags.some(([tag]) => tag === base.tag)) return `No bookmark has the tag “${base.tag}” this search was saved in.`;
+    if (base?.type === "tag" && counts !== undefined && !counts.tags.some(([tag]) => tag === base.tag)) return `This search was saved in the tag “${base.tag}”, but no bookmarks have that tag now.`;
     return undefined;
   });
   const suggestData = $derived.by((): SuggestData => {
@@ -782,7 +782,7 @@
           label: "Select again",
           run: () => {
             notice = undefined;
-            if (page !== "removed" || removedPane === undefined) notice = { text: "Those bookmarks were ticked in another view" };
+            if (page !== "removed" || removedPane === undefined) notice = { text: "You selected those bookmarks in another view" };
             else removedPane.tickAgain(cleared);
           },
         },
@@ -792,7 +792,7 @@
   function restorePicked(ids: string[], view: ListedView) {
     notice = undefined;
     if (!listShown || !sameFilter(view, filter)) {
-      notice = { text: "Those bookmarks were ticked in another view" };
+      notice = { text: "You selected those bookmarks in another view" };
       return;
     }
     leaveSelection();
@@ -1358,7 +1358,7 @@
 
   function appliedText(name: string, result: { changed: number; moved: number; failed: number }): string {
     const changed = `${count.format(result.changed)} ${result.changed === 1 ? "bookmark" : "bookmarks"}`;
-    const failed = result.failed === 0 ? "" : ` ${count.format(result.failed)} failed and stayed as ${result.failed === 1 ? "it was" : "they were"}.`;
+    const failed = result.failed === 0 ? "" : ` ${count.format(result.failed)} had ${result.failed === 1 ? "an error and wasn't" : "errors and weren't"} changed.`;
     const moved = result.moved === 0 ? "" : ` ${movedText(result.moved, "past")}.`;
     return result.changed === 0 ? `${name} changed nothing.${failed}` : `${name} changed ${changed}.${moved}${failed}`;
   }
@@ -1872,14 +1872,14 @@
   function tagPicked(tag: string, on: boolean): Promise<boolean> {
     return on
       ? selection.run({ type: "addTag", tag }, `Already tagged ${tag}`, "Couldn't add the tag.")
-      : selection.run({ type: "removeTag", tag }, `None of them has ${tag}`, "Couldn't remove the tag.");
+      : selection.run({ type: "removeTag", tag }, `None of them have ${tag}`, "Couldn't remove the tag.");
   }
 
   function filePicked(id: string, on: boolean): Promise<boolean> {
     const name = collectionNames.get(id) ?? "the collection";
     return on
       ? selection.run({ type: "addToCollection", collection: id }, `Already in ${name}`, "Couldn't add to the collection.")
-      : selection.run({ type: "removeFromCollection", collection: id }, `None of them is in ${name}`, "Couldn't remove from the collection.");
+      : selection.run({ type: "removeFromCollection", collection: id }, `None of them are in ${name}`, "Couldn't remove from the collection.");
   }
 
   async function createForPicker(name: string): Promise<{ id: string } | { problem: string }> {
@@ -2863,7 +2863,7 @@
         return { text: "No starred bookmarks." };
       case "broken":
         return counts?.linkCheck === true
-          ? { text: "No broken links.", line: "Checks on different days must agree before a link shows here." }
+          ? { text: "No broken links.", line: "bkmrk only calls a link broken after checks on different days agree." }
           : { text: "No broken links.", line: counts?.linkPaused === undefined ? "Link checks are off." : pausedChecks(counts.linkPaused) };
       case "collection":
         return { text: "No bookmarks in this collection." };
@@ -3093,7 +3093,7 @@
         <h2>{filterName}</h2>
         <p class="status" class:failed={searchFailed} role="status">{status.shown}{#if status.unit}<span class="visually-hidden">{status.unit}</span>{/if}</p>
         {#if filterPath}<span class="path">· in {filterPath}</span>{/if}
-        {#if savedShown && query.trim() !== ""}<span class="badge edited" title="The search differs from the saved one">Edited</span>{/if}
+        {#if savedShown && query.trim() !== ""}<span class="badge edited" title="You've changed this search since you saved it">Edited</span>{/if}
         <div class="actions">
           {#if summaryOpen && results !== undefined && results.library > 0}
             <button type="button" class="btn sm summary" aria-expanded="true" aria-controls="search-summary" aria-label="Close Summary" onclick={() => (summaryOpen = false)}
@@ -3138,7 +3138,7 @@
         <Menu anchor={rowMenu.anchor} focusBack={rowMenu.anchor.closest<HTMLElement>("[role=grid]") ?? undefined} label={rowMenu.label} items={rowMenu.items} onclose={() => (rowMenu = undefined)} />
       {/if}
       {#if lostBase !== undefined}
-        <p class="lost strip">{lostBase} <button type="button" class="link" onclick={() => void moveSavedToAll()}>Save it on All bookmarks</button></p>
+        <p class="lost strip">{lostBase} <button type="button" class="link" onclick={() => void moveSavedToAll()}>Make it search all bookmarks</button></p>
       {/if}
       {#if current && results !== undefined && results.problems.length > 0}
         <ul class="problems strip warn" aria-label="Problems with the search">
@@ -3152,9 +3152,9 @@
         <p class="strip indexing">
           {#if progress}
             <progress class="progress" max={progress.total} value={progress.done} aria-label="Indexing"></progress>
-            Indexing {count.format(progress.done)} of {count.format(progress.total)}. Results fill in as it goes.
+            Indexing {count.format(progress.done)} of {count.format(progress.total)}. More results will show up as it goes.
           {:else}
-            Indexing. Results fill in as it goes.
+            Indexing. More results will show up as it goes.
           {/if}
         </p>
       {/if}

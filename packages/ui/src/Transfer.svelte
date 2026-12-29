@@ -215,9 +215,9 @@
             <p class="headline">Imported {bookmarks > 0 ? counted(done.add, "new bookmark", "new bookmarks") : described(done)}</p>
             <p class="line">
               {[
-                ...(done.merge > 0 ? [`${counted(done.merge, "saved one", "saved ones")} gained tags, collections, or a star.`] : []),
-                ...(done.details > 0 ? [`${counted(done.details, "saved one", "saved ones")} gained details.`] : []),
-                ...(bookmarks > 0 && created(done).length > 0 ? [`${listed(created(done))} created.`] : []),
+                ...(done.merge > 0 ? [`${counted(done.merge, "bookmark you already had", "bookmarks you already had")} got tags, collections, or a star.`] : []),
+                ...(done.details > 0 ? [`${counted(done.details, "bookmark you already had", "bookmarks you already had")} got page details.`] : []),
+                ...(bookmarks > 0 && created(done).length > 0 ? [`Created ${listed(created(done))}.`] : []),
               ].join(" ")}
             </p>
           </div>
@@ -307,21 +307,21 @@
           {@const more = plan.add + plan.merge - plan.sample.length}
           <dl class="counts" aria-label="What the import does">
             <div><dt>New</dt><dd>{number.format(plan.add)}</dd></div>
-            <div><dt>Gain tags, collections, or a star</dt><dd>{number.format(plan.merge)}</dd></div>
+            <div><dt>Updated with tags, collections, or a star</dt><dd>{number.format(plan.merge)}</dd></div>
             <div><dt>Already saved</dt><dd>{number.format(plan.unchanged)}</dd></div>
             <div><dt>{notWeb ? "Skipped, not web pages" : "Skipped"}</dt><dd>{number.format(skipped)}</dd></div>
           </dl>
           <div class="notes">
-            <p class="note"><Icon name="plus" size={14} />{created(plan).length > 0 ? `Creates ${listed(created(plan))}. ` : ""}Saved bookmarks keep their titles and notes.</p>
+            <p class="note"><Icon name="plus" size={14} />{created(plan).length > 0 ? `Creates ${listed(created(plan))}. ` : ""}Bookmarks you already have keep their titles and notes.</p>
             {#if skipped > 0 && !notWeb}<p class="note">Skipped: {plan.skipped.map(([reason, count]) => `${number.format(count)} ${SKIPS[reason][count === 1 ? 0 : 1]}`).join(", ")}.</p>{/if}
-            {#if plan.details > 0}<p class="note">{counted(plan.details, "saved bookmark gains", "saved bookmarks gain")} only details.</p>{/if}
-            {#if plan.duplicates > 0}<p class="note">{counted(plan.duplicates, "bookmark repeats", "bookmarks repeat")} in the file and {plan.duplicates === 1 ? "merges" : "merge"} into the first.</p>{/if}
-            {#if plan.undated > 0}<p class="note">{counted(plan.undated, "bookmark has", "bookmarks have")} no saved date and get today's.</p>{/if}
-            {#if plan.rules > 0}<p class="note">Rules import turned off and without network access. Their triggers start once you turn them on.</p>{/if}
-            {#if plan.rescoped > 0}<p class="note">{counted(plan.rescoped, "rule or saved search names", "rules or saved searches name")} a collection or saved search the file doesn't hold and {plan.rescoped === 1 ? "uses" : "use"} All bookmarks.</p>{/if}
-            {#if plan.rescheduled > 0}<p class="note">{counted(plan.rescheduled, "rule runs", "rules run")} on a schedule bkmrk doesn't offer and {plan.rescheduled === 1 ? "gets" : "get"} the next longer one, or weekly.</p>{/if}
-            {#if plan.flattened > 0}<p class="note">{counted(plan.flattened, "folder too deeply nested was", "folders too deeply nested were")} merged into {plan.flattened === 1 ? "its parent folder" : "their parent folder"}.</p>{/if}
-            {#if plan.droppedTags > 0}<p class="note">{counted(plan.droppedTags, "tag", "tags")} can't be stored and stay out.</p>{/if}
+            {#if plan.details > 0}<p class="note">{counted(plan.details, "bookmark you already have gets", "bookmarks you already have get")} only page details.</p>{/if}
+            {#if plan.duplicates > 0}<p class="note">{counted(plan.duplicates, "duplicate", "duplicates")} in the file will be merged.</p>{/if}
+            {#if plan.undated > 0}<p class="note">{counted(plan.undated, "bookmark has", "bookmarks have")} no saved date, so {plan.undated === 1 ? "it gets" : "they get"} today's.</p>{/if}
+            {#if plan.rules > 0}<p class="note">Imported rules start turned off, without network access. They won't run on their own until you turn them on.</p>{/if}
+            {#if plan.rescoped > 0}<p class="note">{counted(plan.rescoped, "rule or saved search uses", "rules or saved searches use")} a collection or saved search that isn't in the file. {plan.rescoped === 1 ? "It" : "They"} will use All bookmarks instead.</p>{/if}
+            {#if plan.rescheduled > 0}<p class="note">{counted(plan.rescheduled, "rule runs", "rules run")} on a schedule bkmrk doesn't have. {plan.rescheduled === 1 ? "It" : "They"} will run on the next longer one, or weekly.</p>{/if}
+            {#if plan.flattened > 0}<p class="note">{counted(plan.flattened, "folder is", "folders are")} nested too deep and will be merged into the one above.</p>{/if}
+            {#if plan.droppedTags > 0}<p class="note">{counted(plan.droppedTags, "tag", "tags")} can't be saved and will be skipped.</p>{/if}
           </div>
           {#if plan.sample.length > 0}
             <table class="sample">
@@ -333,7 +333,7 @@
                     <td><span class="title" title={item.address}>{item.title || item.address}</span></td>
                     <td>{item.tags.join(", ")}</td>
                     <td>{item.collections.map((path) => path.join(" / ")).join(", ")}</td>
-                    <td class="status-cell"><span class="badge" class:add={item.status === "add"}>{item.status === "add" ? "New" : "Merge"}</span></td>
+                    <td class="status-cell"><span class="badge" class:add={item.status === "add"}>{item.status === "add" ? "New" : "Update"}</span></td>
                   </tr>
                 {/each}
                 {#if more > 0}
@@ -344,7 +344,7 @@
           {/if}
         {/if}
         <div class="foot">
-          <span class="hint">Nothing is written until you import.</span>
+          <span class="hint">Nothing changes until you import.</span>
           <div class="buttons">
             <button class="btn" type="button" onclick={cancel}>Cancel</button>
             <button type="button" class="btn primary" disabled={!writes} onclick={run}>
@@ -357,7 +357,7 @@
         <div class="body progress-body">
           <div class="progress-line">
             <span class="label">Importing</span>
-            <span class="count" role="status">{stage.writing ? "Writing…" : `${number.format(stage.sent)} of ${number.format(stage.total)}`}</span>
+            <span class="count" role="status">{stage.writing ? "Saving…" : `${number.format(stage.sent)} of ${number.format(stage.total)}`}</span>
           </div>
           <progress max={share === undefined ? undefined : stage.total} value={share === undefined ? undefined : stage.sent} aria-label="Import progress"></progress>
         </div>
@@ -393,7 +393,7 @@
       <input id="export-text" type="checkbox" role="switch" bind:checked={withText} aria-describedby="export-text-size" disabled={estimate !== undefined && estimate.textBytes === 0} />
     </div>
   </div>
-  <p class="fact"><Icon name="info" size={16} />JSON restores everything. HTML opens in any browser, without page text, saved searches, or rules.</p>
+  <p class="fact"><Icon name="info" size={16} />Use JSON to import everything back into bkmrk. Other browsers can import HTML, but it doesn't include page text, details, saved searches, or rules.</p>
   {#if exporting}
     <p class="message" role="status">Exporting… {size(exporting.bytes)}</p>
   {:else if exported}

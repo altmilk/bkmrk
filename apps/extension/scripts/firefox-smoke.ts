@@ -1873,7 +1873,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
     await bidi.evaluate(window, `${PANEL}.querySelector(".popup-notification-${allow ? "primary" : "secondary"}-button").click()`);
     await poll(async () => (await bidi.evaluate(window, `(${PANEL}?.getClientRects().length ?? 0) > 0`)) === false);
   };
-  const PAUSED = "Link checks are paused. They send your bookmarks' addresses to their sites, so they need your consent in Firefox.";
+  const PAUSED = "Link checks are paused. They send your bookmarks' addresses to their sites, so Firefox needs your consent first.";
   const LINK_WORDS = "bookmarks, browsing activity";
   const RULE_WORDS = "bookmarks, browsing activity, personal communications, website content";
 
@@ -1943,7 +1943,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
   await chooseNetwork();
   check("turning a rule's Network on asks for access to all sites and four types of data in one prompt", await prompt(), { sites: true, data: RULE_WORDS });
   await answer(false);
-  await eventually("a refusal says why Network stays off", shows("Couldn't turn Network on. A rule needs your consent in Firefox before it can send data"), true);
+  await eventually("a refusal says why Network stays off", shows("Couldn't turn Network on. Firefox needs your consent before a rule can send data"), true);
   check("a refusal leaves Network off and grants nothing", [await permissions(), await held()], [[], { sites: false, data: [] }]);
   await chooseNetwork();
   await prompt();
@@ -1962,7 +1962,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
   await open("view=rules");
   await eventually("the rules list says the rule needs consent", shows("eeds your consent to send data"), true);
   await open(`view=rules&rule=${rule}`);
-  await eventually("the editor says what to do", shows("This rule can send data from your bookmarks, so it doesn't run until you consent in Firefox."), true);
+  await eventually("the editor says what to do", shows("This rule can send data from your bookmarks, so it won't run until you consent in Firefox."), true);
   await press("Allow");
   check("with the access held, Allow asks for the data alone", await prompt(), { sites: false, data: RULE_WORDS });
   await answer(false);
@@ -2054,7 +2054,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
   check("and a check reaches the bookmarked site", await checkLinks(), true);
 
   // A rule, while Check links holds the access and its own consent.
-  const asksToUseAccess = shows("Let rules read every site's responses?");
+  const asksToUseAccess = shows("Let rules read responses from all sites?");
   await open(`view=rules&rule=${rule}`);
   await press("Allow");
   check("with Check links' consent held, a rule asks for the two types it lacks", await prompt(), { sites: false, data: "personal communications, website content" });
@@ -2072,7 +2072,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
   check("a Firefox that can't ask for consent has no `data_collection`", await run(`browser.permissions.getAll().then((all) => "data_collection" in all)`), false);
   check("there, neither a rule nor Check links sends anything", [await runRule(), await checkLinks()], [REFUSED, false]);
   await openLinks();
-  await eventually("and Settings says why", shows("this Firefox can't ask for your consent"), true);
+  await eventually("and Settings says why", shows("this version of Firefox can't ask for your consent"), true);
   await bidi.evaluate(window, `Services.prefs.clearUserPref("extensions.dataCollectionPermissions.enabled")`);
   check("with the consent back, the rule runs", await runRule(), RAN);
 
@@ -2087,7 +2087,7 @@ async function checkDataConsent(bidi: Bidi, window: string, host: string, reader
   await pointerClick(bidi, context, box);
   check("a Firefox that can't ask for consent asks for the access alone", await prompt(), { sites: true, data: null });
   await answer(true);
-  await eventually("Check links stays off there, and says why", shows("this Firefox can't ask for your consent"), true);
+  await eventually("Check links stays off there, and says why", shows("this version of Firefox can't ask for your consent"), true);
   check("with nothing sent", [await setting(), await checkLinks()], ["off", false]);
   check("and bkmrk gives the access up", await pollFor(10_000 + SAVE_WAIT_MS, sites, (value) => value === false), false);
   await bidi.evaluate(window, `Services.prefs.clearUserPref("extensions.dataCollectionPermissions.enabled")`);
@@ -2586,9 +2586,9 @@ async function checkPosts(bidi: Bidi, window: string, reader: string, httpsPort:
   const kept = `https://murmur.example:${httpsPort}/kept`;
   const teaching = await saveThroughAction(bidi, window, kept);
   tabs.push(teaching);
-  const asked = await poll(() => popup(`(() => { const button = ${button("Show bkmrk a post")}; button?.click(); return button !== undefined; })()`), (value) => value === true);
+  const asked = await poll(() => popup(`(() => { const button = ${button("Pick a post")}; button?.click(); return button !== undefined; })()`), (value) => value === true);
   const started =
-    asked === true && (await poll(() => popup(`(() => { const button = ${primary}; if (!button?.textContent.startsWith("Pick a post")) return false; button.click(); return true; })()`), (value) => value === true));
+    asked === true && (await poll(() => popup(`(() => { const button = ${primary}; if (!button?.textContent.startsWith("Start")) return false; button.click(); return true; })()`), (value) => value === true));
   const waiting = started === true ? await poll(() => popup(`(${header}).trim()`), (value) => value === "Click a post on murmur.example") : null;
   if (waiting === "Click a post on murmur.example") console.log("the popup shows the pick it started");
   else problems.push(`expected the popup to show the pick it started, found ${JSON.stringify(waiting)}`);
@@ -3001,7 +3001,7 @@ async function checkTransfer(bidi: Bidi, window: string, host: string, reader: s
   const input = await bidi.send<{ result: { sharedId: string } }>("script.evaluate", { expression: `document.querySelector("input[type=file]")`, target: { context }, awaitPromise: false, resultOwnership: "root" });
   await bidi.send("input.setFiles", { context, element: { sharedId: input.result.sharedId }, files: [file] });
   const counts = await poll(preview, (value) => String(value).startsWith("New"));
-  const expectedCounts = "New: 2; Gain tags, collections, or a star: 0; Already saved: 0; Skipped, not web pages: 1 | Creates 1 collection and 2 tags. Saved bookmarks keep their titles and notes.";
+  const expectedCounts = "New: 2; Updated with tags, collections, or a star: 0; Already saved: 0; Skipped, not web pages: 1 | Creates 1 collection and 2 tags. Bookmarks you already have keep their titles and notes.";
   if (counts === expectedCounts) console.log("the import preview counts the chosen file");
   else problems.push(`expected the import preview ${JSON.stringify(expectedCounts)}, found ${JSON.stringify(counts)}`);
   await click("Import 2 bookmarks");
@@ -3431,7 +3431,7 @@ async function checkSafety(bidi: Bidi, window: string, host: string, reader: str
   const files = async () => (await readdir(folder).catch(() => [])).sort();
   const written = (value: unknown) => (value as string[]).length === 1 && downloaded(folder, (value as string[])[0] as string);
 
-  const sectionNames = "General, Backups, Link health, Import and export, Taught sites, About";
+  const sectionNames = "General, Backups, Link health, Import and export, Post sites, About";
   const sections = await poll(() => bidi.evaluate(context, `[...document.querySelectorAll("nav[aria-label='Settings sections'] a")].map((link) => link.textContent.trim()).join(", ")`), (value) => value === sectionNames);
   if (sections === sectionNames) console.log(`Settings lists the sections ${sectionNames}`);
   else problems.push(`expected Settings' sections ${sectionNames}, found ${JSON.stringify(sections)}`);

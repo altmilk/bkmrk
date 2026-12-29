@@ -1,10 +1,10 @@
-// The tag for addresses that often repeat a page saved under its plain address.
+// The tag for addresses that are often another copy of a page.
 const TAG = "duplicate?";
 // Host prefixes of mobile and AMP copies of a site, such as "m.wikipedia.org". A prefix counts only before a name of two labels or more, so "mobile.de" isn't a copy.
 const COPY_HOSTS = ["m.", "mobile.", "amp."];
-// Query parameters that mark a link someone shared or an ad, not a different page.
+// Query parameters that come from ads and shared links, and don't change the page.
 const TRACKING = ["fbclid", "gclid", "msclkid", "igshid", "mc_eid"];
-// Parameters whose names start with one of these mark one too.
+// Parameters whose names start with one of these count too.
 const PREFIXES = ["utm_"];
 
 export default (bookmark) => {

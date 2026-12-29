@@ -22,10 +22,10 @@ export function collectingStatus(count: number, state: CollectState["state"]): S
 }
 
 export function pickingStatus(chosen: { posts: number; wider: boolean } | undefined, framed: boolean, missed = false): Status {
-  if (framed) return [["posts inside frames can't be picked"]];
-  if (missed) return [["nothing repeats there; click inside a post"]];
+  if (framed) return [["bkmrk can't pick posts inside a frame"]];
+  if (missed) return [["no other posts like that; click inside a post"]];
   if (chosen === undefined) return [["click a post"], [{ key: "Esc" }, " to cancel"]];
-  const next = chosen.posts > 0 ? TO_SAVE : chosen.wider ? "click the toolbar button to try Wider" : "click another post";
+  const next = chosen.posts > 0 ? TO_SAVE : chosen.wider ? "click the toolbar button to try Bigger" : "click another post";
   return [[{ count: chosen.posts }, " selected"], [next]];
 }
 

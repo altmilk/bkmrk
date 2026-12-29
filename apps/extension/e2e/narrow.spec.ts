@@ -852,3 +852,17 @@ test("the address names the view at every width, and a copied address opens the 
     }
   }
 });
+
+test("a bookmark's buttons fit its pane at every window width, starred and archived", async ({ openManager, withStore }) => {
+  await seedLibrary(withStore, { bookmarks: [{ address: "https://example.com/plan", title: "Project plan", age: 1, starred: true, archived: true }] });
+  const manager = await openManager();
+  await manager.getByRole("treeitem", { name: /^Archive/ }).click();
+  await grid(manager).getByText("Project plan").click();
+  const more = pane(manager).getByRole("button", { name: "More", exact: true });
+  for (const width of [1100, 1280, 1366, 1440, 1600, 1920]) {
+    await manager.setViewportSize({ width, height: 800 });
+    await expect(more).toBeVisible();
+    await expect(pane(manager).getByRole("button", { name: "Starred" })).toBeVisible();
+    await expect.poll(() => more.evaluate((button) => button.getBoundingClientRect().right - ((button.closest(".room") as HTMLElement).getBoundingClientRect().right)), { message: `${width} px` }).toBeLessThanOrEqual(1);
+  }
+});

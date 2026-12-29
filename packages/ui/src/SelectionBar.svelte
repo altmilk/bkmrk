@@ -83,7 +83,7 @@
     if (isFolded("unlisted") && unlisted > 0) items.push({ label: `Show ${number.format(unlisted)} not shown`, icon: "search", run: shown.onshow });
     if (isFolded("open")) items.push({ label: "Open all", icon: "external-link", action: "open", run: shown.onopen });
     if (isFolded("star")) items.push({ label: unstar ? "Unstar" : "Star", icon: "star", action: "star", count: starText, run: shown.onstar });
-    if (isFolded("file")) items.push({ label: "File…", icon: "tag", action: "tags", run: () => shown.onfile(anchor, "tags") });
+    if (isFolded("file")) items.push({ label: "Add to…", icon: "tag", action: "tags", run: () => shown.onfile(anchor, "tags") });
     if (isFolded("copy")) items.push({ label: "Copy…", icon: "copy", run: () => shown.oncopymenu(anchor) });
     if (isFolded("archive")) items.push({ label: unarchive ? "Unarchive" : "Archive", icon: unarchive ? "archive-restore" : "archive", action: "archive", count: archiveText, run: shown.onarchive });
     return [
@@ -185,8 +185,8 @@
       >
     {/if}
     {#if !isFolded("file")}
-      <button type="button" class="btn sm quiet" aria-label="File" aria-haspopup="dialog" aria-expanded={list.open === "file"} bind:this={fileButton} {...keyboard?.hint("tags", "File")} onclick={once(() => file())}
-        ><Icon name="tag" size={15} /><span class="label">File</span></button
+      <button type="button" class="btn sm quiet" aria-label="Add to" aria-haspopup="dialog" aria-expanded={list.open === "file"} bind:this={fileButton} {...keyboard?.hint("tags", "Add to")} onclick={once(() => file())}
+        ><Icon name="tag" size={15} /><span class="label">Add to</span></button
       >
     {/if}
     {#if !isFolded("copy")}

@@ -646,16 +646,16 @@ describe("deeply nested and large files", { timeout: 30_000 }, () => {
       }
       return "read";
     };
-    const tooMany = "The file holds more than 250,000 bookmarks, the most bkmrk imports at once.";
+    const tooMany = "The file has more than 250,000 bookmarks, the most bkmrk can import at once.";
     const over = IMPORT_LIMITS.items + 1;
     expect(refused(links(over), "html")).toBe(tooMany);
     expect(refused(`url\n${"https://many.example.com/\n".repeat(over)}`, "pocket-csv")).toBe(tooMany);
     expect(refused(`[${'{"href":"https://many.example.com/"},'.repeat(over)}{}]`, "pinboard-json")).toBe(tooMany);
-    expect(refused(`<DL><p>${"<DT><H3>f</H3><DL><p></DL><p>".repeat(IMPORT_LIMITS.folders + 1)}`, "html")).toBe("The file holds more than 250,000 folders, the most bkmrk imports at once.");
+    expect(refused(`<DL><p>${"<DT><H3>f</H3><DL><p></DL><p>".repeat(IMPORT_LIMITS.folders + 1)}`, "html")).toBe("The file has more than 250,000 folders, the most bkmrk can import at once.");
     const rules = Array.from({ length: IMPORT_LIMITS.rules + 1 }, (_, i) => ({ name: `Rule ${i}`, code: "export default () => ({})", trigger: { type: "manual" } }));
     const bkmrk = JSON.stringify({ format: "bkmrk", version: 1, exportedAt: "2026-11-27T00:00:00.000Z", pageText: false, collections: [], bookmarks: [], rules });
-    expect(refused(bkmrk, "bkmrk-json")).toBe("The file holds more than 10,000 rules, the most bkmrk imports at once.");
-    expect(refused(`${"[".repeat(1_000_000)}${"]".repeat(1_000_000)}`, "pinboard-json")).toBe("The file holds more than bkmrk imports at once.");
+    expect(refused(bkmrk, "bkmrk-json")).toBe("The file has more than 10,000 rules, the most bkmrk can import at once.");
+    expect(refused(`${"[".repeat(1_000_000)}${"]".repeat(1_000_000)}`, "pinboard-json")).toBe("The file has more than bkmrk can import at once.");
   });
 });
 

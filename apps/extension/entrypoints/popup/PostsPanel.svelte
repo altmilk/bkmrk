@@ -37,7 +37,7 @@
   <IntoForm bind:this={form} id="posts" {collections} bind:choice bind:name bind:existing={existingId} bind:tags {suggestions} {onfocustags} />
 </div>
 <label class="switch-row"><input type="checkbox" role="switch" bind:checked={collect} />Keep collecting as I scroll</label>
-<button type="button" class="link" onclick={once(onteach)}>Not these? Show bkmrk a post</button>
+<button type="button" class="link" onclick={once(onteach)}>Not these? Pick a post</button>
 {#if problem}<p class="failed" role="alert">{problem}</p>{/if}
 </section>
 

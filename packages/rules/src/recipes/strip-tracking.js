@@ -1,6 +1,6 @@
 // Query parameters to remove from addresses, by name.
 const TRACKING = ["fbclid", "gclid", "dclid", "gbraid", "wbraid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid", "_hsenc", "_hsmi", "mkt_tok"];
-// Parameters whose names start with one of these go too.
+// Also removes parameters whose names start with one of these.
 const PREFIXES = ["utm_"];
 
 export default (bookmark) => {

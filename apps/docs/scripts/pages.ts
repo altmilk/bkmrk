@@ -59,7 +59,7 @@ export const GENERATED: Generated[] = [
     file: "rules/recipes.md",
     source: "docs/RECIPES.md",
     title: "Recipes",
-    description: "The rules bkmrk ships, with their settings and code.",
+    description: "The rules that come with bkmrk, with their settings and code.",
     body: builtInRecipesPage,
   },
   {

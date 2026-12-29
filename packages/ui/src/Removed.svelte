@@ -250,10 +250,10 @@
   {#if failed}
     <StateBlock title="Couldn't read the removed bookmarks" />
   {:else if loaded && items.length === 0 && shownQuery === ""}
-    <StateBlock icon="trash-2" title="Nothing removed" line="Bookmarks you remove wait here. Restore brings one back with its title, notes, and tags." />
+    <StateBlock icon="trash-2" title="Nothing removed" line="Bookmarks you remove show up here. You can restore them with their title, notes, and tags." />
   {:else}
     {#if loaded}
-      <p class="info"><Icon name="info" size={13} />Title, address, notes, and tags are kept. Page text, icon, and thumbnail are erased after 30 days.</p>
+      <p class="info"><Icon name="info" size={13} />bkmrk keeps the title, address, notes, and tags. It erases the page text, details, icon, and thumbnail after 30 days.</p>
     {/if}
     <div class="scroll">
       {#if loaded && items.length === 0}

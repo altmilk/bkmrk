@@ -117,10 +117,10 @@ async function* read(file: File, format: FileFormat | undefined): AsyncGenerator
   const chosen = format ?? detectFormat(head, file.name);
   if (chosen === undefined) {
     if (/^\uFEFF?\s*\{\s*"format"\s*:\s*"bkmrk-rule"/.test(head)) {
-      yield { type: "error", problem: "invalid", message: "This file holds one rule. Add it in Rules: choose New, then Open a rule file." };
+      yield { type: "error", problem: "invalid", message: "This file is a single rule. Add it in Rules: choose New, then Open a rule file." };
       return;
     }
-    yield { type: "error", problem: "unknown", message: "This isn't a format bkmrk reads. Choose the format if you know it." };
+    yield { type: "error", problem: "unknown", message: "bkmrk doesn't recognize this file. If you know its format, choose it below." };
     return;
   }
   yield { type: "meta", meta: { format: chosen, source: chosen === "bkmrk-json" ? "bkmrk" : "file", flattened: 0, unreadable: 0 } };
@@ -133,7 +133,7 @@ async function* read(file: File, format: FileFormat | undefined): AsyncGenerator
   } catch (error) {
     // `BkmrkJsonReader` throws `OutOfOrder` before it returns any bookmark, so none is returned twice.
     if (!(error instanceof OutOfOrder)) throw error;
-    if (file.size > IMPORT_LIMITS.bytes) throw new ImportError(`${error.message} bkmrk reads such a file only up to ${IMPORT_LIMITS.bytes / 1024 / 1024} MB.`);
+    if (file.size > IMPORT_LIMITS.bytes) throw new ImportError(`${error.message} bkmrk can only read files like this up to ${IMPORT_LIMITS.bytes / 1024 / 1024} MB.`);
     yield* whole(file, encoding, chosen);
   }
 }

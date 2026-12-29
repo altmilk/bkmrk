@@ -27,16 +27,16 @@ A file is untrusted input, so each import reads at most:
 
 | What | Limit | Past it |
 |---|---|---|
-| File size | 256 MB; a bkmrk JSON export has no limit | "The file is larger than 256 MB, the most bkmrk imports at once." |
-| Bookmarks | 250,000, counting entries the import later skips | "The file holds more than 250,000 bookmarks, the most bkmrk imports at once." |
-| Folders | 250,000, merged ones included | "The file holds more than 250,000 folders, …" |
-| Rules | 10,000 | "The file holds more than 10,000 rules, …" |
-| Saved searches | 10,000 | "The file holds more than 10,000 saved searches, …" |
-| What the page and the background hold | 256 Mi UTF-16 code units of addresses, titles, notes, tags, folder names, rule code, and saved searches' names and queries; page text doesn't count | "The file holds more than bkmrk imports at once." |
-| One bookmark | 8 Mi UTF-16 code units | "A bookmark in the file is larger than 8 MB, the most bkmrk imports for one." |
+| File size | 256 MB; a bkmrk JSON export has no limit | "The file is larger than 256 MB, the most bkmrk can import at once." |
+| Bookmarks | 250,000, counting entries the import later skips | "The file has more than 250,000 bookmarks, the most bkmrk can import at once." |
+| Folders | 250,000, merged ones included | "The file has more than 250,000 folders, …" |
+| Rules | 10,000 | "The file has more than 10,000 rules, …" |
+| Saved searches | 10,000 | "The file has more than 10,000 saved searches, …" |
+| What the page and the background hold | 256 Mi UTF-16 code units of addresses, titles, notes, tags, folder names, rule code, and saved searches' names and queries; page text doesn't count | "The file has more than bkmrk can import at once." |
+| One bookmark | 8 Mi UTF-16 code units | "A bookmark in the file is larger than 8 MB, the most bkmrk can import for one." |
 | CSV | 256 columns; a Raindrop `folder` cell's first 1,024 names | later columns and names are dropped |
 | HTML | lists 1,024 deep | a deeper list's contents count as the list's at that depth |
-| JSON | as many objects, arrays, and commas as the limits above allow, counted before the file is parsed | the bookmarks message for objects, the "holds more" message for the rest |
+| JSON | as many objects, arrays, and commas as the limits above allow, counted before the file is parsed | the bookmarks message for objects, the "has more than bkmrk can import" message for the rest |
 
 Parsing, planning, and undoing take time linear in the file's size and the
 library's.
@@ -201,11 +201,11 @@ Format `bkmrk-json`, written by `exportJson`:
 | `details` | the bookmark's details as stored, when it has any | details of a new bookmark, or of one in the library without details, under the same checks and caps as a page's; details that don't read are left out, and a bookmark that has details keeps them |
 | `searches` | every live saved search: its id, name, query as typed, and the view it searches in (`all`, `starred`, `unfiled`, `archived`, a `tag`, or a `collection` by id) | created, unless a live saved search has the name, ignoring case; a `collection` view names the collection its id's folder became; an invalid query or view makes the saved search unreadable |
 | `rules` | every live rule with its `trigger` (`manual`, `save`, or `schedule` with `everyMinutes` and the `view` it runs on: a view as `searches` writes it, or `saved` with a saved search's id), `enabled`, and `permissions` | created off and without permissions, whatever the file says, with the trigger kept; skipped when a live rule has the same name and code. A schedule's `collection` names the collection its id's folder became, and its `saved` the saved search the import created or the live one with that name. An `everyMinutes` other than 60, 360, 1,440, or 10,080 becomes the next longer of those, or 10,080, and the preview counts it |
-| `patterns` | each site the user taught what a post looks like (Show bkmrk a post): its host, the pattern (the post's block and its parents as tag names, roles, and attributes that name a kind of element), and when, in milliseconds since the Unix epoch | not imported |
+| `patterns` | each site the user taught what a post looks like (Pick a post): its host, the pattern (the post's block and its parents as tag names, roles, and attributes that name a kind of element), and when, in milliseconds since the Unix epoch | not imported |
 
 A view that names a collection or saved search the file doesn't hold becomes All
-bookmarks. The preview says "N rules or saved searches name a collection or
-saved search the file doesn't hold and use All bookmarks."
+bookmarks. The preview says "N rules or saved searches use a collection or
+saved search that isn't in the file. They will use All bookmarks instead."
 
 Automatic backups are this export with page text. Neither this format nor the
 HTML one holds deleted records, the history, the search index, icons, or
@@ -213,8 +213,8 @@ thumbnails.
 
 The reader takes the top-level fields in any order, but a file larger than 256 MB
 must list `collections` before `bookmarks`, as `exportJson` does. Otherwise the
-preview says "The file's bookmarks come before its collections. bkmrk reads such
-a file only up to 256 MB."
+preview says "The file's bookmarks come before its collections. bkmrk can only
+read files like this up to 256 MB."
 
 A `version` above 2 is refused ("The file comes from a newer version of
 bkmrk."). Version 1 imports too. It has no `searches`, and its schedules name no

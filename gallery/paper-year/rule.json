@@ -1,7 +1,7 @@
 {
   "name": "Tag papers by year",
   "description": "Tags each paper with the year it was published, such as “2017”.",
-  "notes": "The year comes from the page's details. For a page on arXiv saved without details, it comes from the paper's arXiv id, which holds the year the paper was sent in. A paper that already has a year as a tag keeps it.",
+  "notes": "The year comes from the page's details. For a page on arXiv saved without details, it comes from the paper's arXiv id, which includes the year the paper was submitted. If a paper already has a year as a tag, the rule leaves it alone.",
   "trigger": {
     "type": "save"
   },

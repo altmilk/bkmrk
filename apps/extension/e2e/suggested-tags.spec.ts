@@ -73,7 +73,7 @@ test("the File picker lists the suggested tags first, under Suggested", async ({
   await manager.goto(`${manager.url().split("?")[0]}?id=${bookmarks[LIBRARY.length]}`);
   const pane = manager.getByRole("region", { name: "Bookmark" });
   await expect(pane.getByRole("textbox", { name: "Title" })).toHaveValue("Country loaf");
-  await pane.getByRole("button", { name: "File", exact: true }).click();
+  await pane.getByRole("button", { name: "Add to", exact: true }).click();
   const list = manager.getByRole("listbox", { name: "Tags and collections" });
   const suggested = list.getByRole("group", { name: "Suggested" });
   await expect(suggested.getByRole("option").first()).toHaveText(/^\s*baking/);

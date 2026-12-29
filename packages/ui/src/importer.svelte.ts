@@ -16,7 +16,7 @@ export interface ImporterOptions {
   report(error: unknown): void;
 }
 
-const TOO_LARGE = "The file holds more than bkmrk imports at once.";
+const TOO_LARGE = "The file has more than bkmrk can import at once.";
 
 /**
  * The page's one import, from reading a file or the browser's bookmarks to the
@@ -125,7 +125,7 @@ export class Importer {
     } catch (error) {
       if (current !== this.#seq) return;
       this.#options.report(error);
-      this.stage = { type: "error", name: shown.name, message: "Couldn't plan the import.", ...(shown.file && { file: shown.file }), format: shown.job.format === "browser" ? undefined : shown.job.format };
+      this.stage = { type: "error", name: shown.name, message: "Couldn't prepare the import.", ...(shown.file && { file: shown.file }), format: shown.job.format === "browser" ? undefined : shown.job.format };
       shown.job.close();
     }
   }
@@ -145,7 +145,7 @@ export class Importer {
       if (outcome.status === "imported") ended = { type: "done", name, report: outcome.report, group: outcome.group };
       else if (outcome.status === "missing") ended = { type: "idle", note: "The collection to import into no longer exists. Nothing was imported." };
       else if (outcome.status === "too-large") ended = { type: "idle", note: `${TOO_LARGE} Nothing was imported.` };
-      else ended = { type: "idle", note: "The import was interrupted. The history shows whether it finished." };
+      else ended = { type: "idle", note: "The import was interrupted. Check History to see if it finished." };
     } catch (error) {
       if (current !== this.#seq) return;
       job.close();

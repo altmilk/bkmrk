@@ -24,7 +24,7 @@
 </script>
 
 <section class="tabs" aria-label="Save all tabs">
-  <p class="found">{count === 1 ? "The tab in this window" : `The ${number.format(count)} tabs in this window`} <span class="muted">· saved ones are skipped</span></p>
+  <p class="found">{count === 1 ? "The tab in this window" : `The ${number.format(count)} tabs in this window`} <span class="muted">· skips any you already saved</span></p>
   <IntoForm bind:this={form} id="tabs" {collections} bind:choice bind:name bind:existing offerExisting={false} />
   <div class="text">
     <label class="switch"><input type="checkbox" role="switch" bind:checked={text} aria-describedby="tabs-text-note" onchange={() => ontext(text)} />{TABS_TEXT_LABEL}</label>

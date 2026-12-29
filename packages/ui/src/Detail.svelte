@@ -189,11 +189,11 @@
     const now = URL.canParse(bookmark.address) ? new URL(bookmark.address) : undefined;
     if (parsed === undefined || now === undefined || !["http:", "https:"].includes(parsed.protocol)) return undefined;
     if (parsed.protocol === now.protocol && parsed.host === now.host && parsed.pathname === now.pathname) return undefined;
-    return "A new page: the icon, thumbnail, and details are removed, and Undo doesn't bring them back. The page text saved from the old page stays.";
+    return "This is a different page, so bkmrk will remove the icon, thumbnail, and details. Undo won't bring them back. The page text from the old page stays.";
   }
 
   async function saveAddress({ text: typed }: { text: string }): Promise<string | undefined> {
-    const stored = editor.shown("address");
+    const stored = editor.saved("address");
     if (typed === stored) return undefined;
     values.address = typed;
     editor.draft("address", typed);
@@ -201,8 +201,8 @@
     if (problem === undefined && !editor.unwritten.address) return undefined;
     const failedWrite = editor.unwritten.address;
     // The background holds no address it refused, so the next commit of another field doesn't send it again.
-    values.address = editor.shown("address");
-    editor.draft("address", editor.shown("address"));
+    values.address = editor.saved("address");
+    editor.draft("address", editor.saved("address"));
     if (failedWrite) return "Couldn't save the address.";
     return problem === undefined ? undefined : PROBLEMS[problem];
   }
@@ -349,7 +349,7 @@
   const moveMessage = $derived.by(() => {
     if (newAddress === undefined) return "";
     const dropped = addressNote(newAddress);
-    const kept = link?.status === "moved" ? " bkmrk keeps only the site and path of where the redirect led." : "";
+    const kept = link?.status === "moved" ? " bkmrk only keeps the site and path from the redirect." : "";
     return `${addressChange(bookmark.address, newAddress)}${kept} ${dropped ?? "The icon, thumbnail, and details stay."} Undo puts the old address back.`;
   });
 </script>

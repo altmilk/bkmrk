@@ -250,7 +250,7 @@ test.describe("the manager's detail pane", () => {
     const pane = manager.getByRole("region", { name: "Bookmark" });
     const stored = async () => (await storedBookmarks()).find((bookmark) => bookmark.id === bookmarks[3]);
 
-    const file = pane.getByRole("button", { name: "File", exact: true });
+    const file = pane.getByRole("button", { name: "Add to", exact: true });
     await file.click();
     const field = manager.getByRole("combobox", { name: "Tag or collection" });
     await expect(field).toBeFocused();
@@ -384,12 +384,12 @@ test.describe("the manager's detail pane", () => {
     expect((await storedCollections()).some((collection) => collection.name.toLowerCase() === "pending")).toBe(false);
     await expect(pane.getByRole("list", { name: "Collections" }).getByRole("listitem")).toHaveText(["Cooking", "Pantry", "Research"]);
 
-    await pane.getByRole("button", { name: "File", exact: true }).focus();
+    await pane.getByRole("button", { name: "Add to", exact: true }).focus();
     await manager.keyboard.press("Enter");
     await expect(field).toBeFocused();
     await manager.keyboard.press("Tab");
     await expect(field).toHaveCount(0);
-    await expect(pane.getByRole("button", { name: "File", exact: true })).toBeFocused();
+    await expect(pane.getByRole("button", { name: "Add to", exact: true })).toBeFocused();
   });
 
   test("the File picker shows a bookmark in a nested collection checked there and not in the collections around it", async ({ openManager, withStore }) => {
@@ -421,7 +421,7 @@ test.describe("the manager's detail pane", () => {
     await manager.goto(`${manager.url().split("?")[0]}?id=${id}`);
     const pane = manager.getByRole("region", { name: "Bookmark" });
     await expect(pane.getByRole("textbox", { name: "Title" })).toHaveValue("Mine");
-    await pane.getByRole("button", { name: "File", exact: true }).click();
+    await pane.getByRole("button", { name: "Add to", exact: true }).click();
     const options = manager.getByRole("listbox", { name: "Tags and collections" }).getByRole("option");
     await expect(options).toHaveText([/^\s*own/, /^\s*alpha/, /^\s*bravo/, /^\s*charlie/, /^\s*delta/]);
     return options;
@@ -1012,7 +1012,7 @@ test.describe("bulk edit", () => {
     await row(manager, "Lentil soup").getByRole("checkbox", { name: "Select" }).check();
     const note = manager.getByRole("region", { name: "Selection" }).getByRole("textbox", { name: "Note" });
     await expect(note).toHaveAttribute("placeholder", "Add a note to all 2");
-    await expect(note).toHaveAccessibleDescription(/^Added after any note already there\./);
+    await expect(note).toHaveAccessibleDescription(/^This goes after any note already there\./);
     const notes = async () => Object.fromEntries((await storedBookmarks()).filter((bookmark) => ["Sourdough bread", "Lentil soup"].includes(bookmark.title)).map((bookmark) => [bookmark.title, bookmark.notes]));
     const groups = async () => new Set(((await storedLog()) as LogRow[]).map((entry) => entry.group)).size;
     const before = await groups();
@@ -1253,7 +1253,7 @@ test.describe("bulk edit", () => {
       }
       await expect(selectedCount(manager)).toHaveText(shown);
       await expect(manager.getByRole("region", { name: "Selection" })).toBeVisible();
-      for (const name of ["Open all", "Star", "File", "Copy", "Archive", "More", "Clear"]) await expect(bar.getByRole("button", { name, exact: true }), `${shown}: ${name}`).toBeVisible();
+      for (const name of ["Open all", "Star", "Add to", "Copy", "Archive", "More", "Clear"]) await expect(bar.getByRole("button", { name, exact: true }), `${shown}: ${name}`).toBeVisible();
       expect(await bar.evaluate((element) => element.scrollWidth <= element.clientWidth + 1), shown).toBe(true);
       await expect(bar.locator(".esc"), shown).toBeHidden();
     }
@@ -1407,7 +1407,7 @@ test.describe("bulk edit", () => {
     await manager.locator(".view-heading").click();
     await grid.focus();
     for (const key of ["ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"]) await manager.keyboard.press(key);
-    await selectionBar(manager).getByRole("button", { name: "File" }).click();
+    await selectionBar(manager).getByRole("button", { name: "Add to" }).click();
     await manager.keyboard.press("Escape");
     await manager.getByRole("combobox", { name: "Search bookmarks" }).click();
     await manager.keyboard.press("Tab");
@@ -1622,7 +1622,7 @@ test.describe("bulk edit", () => {
     await expect(tagChips(manager).locator(".name")).toHaveText(["shared", "work", "baking", "planning", "recipe", "research"]);
     await tagChips(manager).getByRole("listitem").filter({ hasText: "work" }).hover();
     await run(() => selection.getByRole("button", { name: "Remove work" }).click(), "Removed “work” from 2 bookmarks", 2);
-    await selectionBar(manager).getByRole("button", { name: "File" }).click();
+    await selectionBar(manager).getByRole("button", { name: "Add to" }).click();
     const cooking = manager.getByRole("option", { name: "Cooking" });
     await expect(cooking).toHaveAttribute("aria-checked", "mixed");
     await expect(cooking).toHaveAccessibleDescription("Add to all 3 · 1 has it");
@@ -1708,7 +1708,7 @@ test.describe("bulk edit", () => {
     const tagsBefore = (await storedBookmarks()).map((bookmark) => bookmark.tags);
     const before = (await storedLog()).length;
 
-    await selectionBar(manager).getByRole("button", { name: "File" }).click();
+    await selectionBar(manager).getByRole("button", { name: "Add to" }).click();
     const tags = manager.getByRole("combobox", { name: "Tag or collection" });
     await tags.press("Backspace");
     await tags.press("Backspace");
@@ -1730,7 +1730,7 @@ test.describe("bulk edit", () => {
     await manager.keyboard.press("ControlOrMeta+a");
     await expect(selectedCount(manager)).toHaveText("5,000 selected");
     const before = (await storedLog()).length;
-    await selectionBar(manager).getByRole("button", { name: "File" }).click();
+    await selectionBar(manager).getByRole("button", { name: "Add to" }).click();
     const tags = manager.getByRole("combobox", { name: "Tag or collection" });
     await tags.fill("everything");
     await expect(manager.getByRole("option", { name: "Tag everything" })).toHaveAttribute("aria-selected", "true");

@@ -354,7 +354,7 @@ for (const layout of LAYOUTS) {
       await expect(picker).toBeFocused();
       await expect(sections.first()).toHaveAccessibleName("Tags");
       await manager.keyboard.press("Escape");
-      await expect(selection(manager).getByRole("button", { name: "File" })).toBeFocused();
+      await expect(selection(manager).getByRole("button", { name: "Add to" })).toBeFocused();
       await grid(manager).focus();
       await manager.keyboard.press("l");
       await expect(picker).toBeFocused();

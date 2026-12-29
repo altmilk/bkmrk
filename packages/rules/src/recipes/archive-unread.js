@@ -1,4 +1,4 @@
-// Days after saving that an unread bookmark stays out of the archive.
+// How many days to wait before archiving an unread bookmark.
 const DAYS = 30;
 // The tag that marks a bookmark as read. Read bookmarks stay where they are.
 const READ_TAG = "read";

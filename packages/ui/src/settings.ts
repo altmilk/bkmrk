@@ -19,7 +19,7 @@ export const SETTINGS = {
     section: "general",
     choices: { off: "Off", on: "On" },
     initial: "off",
-    note: "Asks to read tab addresses. They are compared on this device.",
+    note: "Your browser will ask to let bkmrk read your tabs' addresses. bkmrk compares them with your bookmarks on this device.",
   },
   linkCheck: { label: "Check links", choices: { off: "Off", on: "On" }, initial: "off" },
   linkRedirects: { label: "Follow redirects", choices: { off: "Off", on: "On" }, initial: "off" },
@@ -42,7 +42,7 @@ export const SETTINGS_SECTIONS = {
   backups: "Backups",
   links: "Link health",
   "import-export": "Import and export",
-  "taught-sites": "Taught sites",
+  "taught-sites": "Post sites",
   about: "About",
 } as const;
 

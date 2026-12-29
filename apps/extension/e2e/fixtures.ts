@@ -881,7 +881,7 @@ export async function selectionMenu(manager: Page, item: string): Promise<void> 
 
 export async function fileTicks(manager: Page, text: string): Promise<Locator> {
   const picker = manager.getByRole("combobox", { name: "Tag or collection" });
-  if (!(await picker.isVisible())) await selectionBar(manager).getByRole("button", { name: "File" }).click();
+  if (!(await picker.isVisible())) await selectionBar(manager).getByRole("button", { name: "Add to" }).click();
   await picker.fill(text);
   await picker.press("Enter");
   return picker;

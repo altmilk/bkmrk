@@ -12,7 +12,7 @@ const grid = (manager: Page) => manager.getByRole("grid", { name: "Removed bookm
 const day = (time: number) => new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(time);
 const rowDay = (time: number) =>
   new Intl.DateTimeFormat("en-US", new Date(time).getFullYear() === new Date().getFullYear() ? { month: "short", day: "numeric" } : { month: "short", year: "numeric" }).format(time);
-const INFO = "Title, address, notes, and tags are kept. Page text, icon, and thumbnail are erased after 30 days.";
+const INFO = "bkmrk keeps the title, address, notes, and tags. It erases the page text, details, icon, and thumbnail after 30 days.";
 
 async function remove(withStore: WithStore, ids: string[]): Promise<void> {
   await withStore(async (store, ids) => {
@@ -534,12 +534,12 @@ test("after the history drops its groups, a bookmark removed 200 days ago shows 
   await selection(manager).getByRole("button", { name: "Restore" }).click();
   await expect(bar(manager).locator(".toast-text")).toHaveText("Restored 2 bookmarks");
   await expect(manager.getByText("Nothing removed", { exact: true })).toBeVisible();
-  await expect(manager.getByText("Bookmarks you remove wait here. Restore brings one back with its title, notes, and tags.")).toBeVisible();
+  await expect(manager.getByText("Bookmarks you remove show up here. You can restore them with their title, notes, and tags.")).toBeVisible();
   expect(await withStore(async (store, ids) => Promise.all(ids.map((id) => store.text(id as never))), [old, recent])).toEqual(["", "Words that stay."]);
 
   await withStore(async (store, id) => void (await store.apply([{ kind: "bookmark", type: "update", id: id as never, add: { tags: ["later"] } }], { actor: { type: "user" } })), bookmarks[0]);
   expect((await withStore((store) => store.pruneLog({ keptBytes: 1 }), null)).groups).toBeGreaterThan(0);
   await manager.keyboard.press("ControlOrMeta+z");
-  await expect(bar(manager).locator(".toast-text")).toHaveText("That change was dropped to save space");
+  await expect(bar(manager).locator(".toast-text")).toHaveText("That change was deleted to save space");
   expect(await liveAddresses(extensionPage)).toEqual(["https://example.com/live", "https://example.com/old", "https://example.com/recent"]);
 });

@@ -30,7 +30,7 @@ export function changePhrases(changes: ProposedChanges, before: BookmarkRow | nu
 export function skipText(reason: NonNullable<Extract<RuleOutcome, { status: "ran" }>["skipped"]>, changes: ProposedChanges): string {
   if (reason === "removed") return "Skipped: the bookmark was removed";
   if (reason === "too-deep") return "Skipped: collections nest at most 32 deep";
-  if (reason === "other-site") return "Skipped: automatic runs don't move an address to another site";
+  if (reason === "other-site") return "Skipped: automatic runs can't move a bookmark to another site";
   return changes.address === undefined ? "Skipped: another bookmark has the new address" : `Skipped: another bookmark has ${changes.address}`;
 }
 

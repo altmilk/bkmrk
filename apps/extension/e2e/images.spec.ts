@@ -747,7 +747,7 @@ test.describe("icons and thumbnails", () => {
       await manager.getByRole("menuitem", { name: "Edit address…" }).click();
       const field = manager.getByRole("dialog", { name: "Edit address" }).getByLabel("Address");
       await field.fill("https://moved.example.org/readdressed");
-      await expect(field).toHaveAccessibleDescription("A new page: the icon, thumbnail, and details are removed, and Undo doesn't bring them back. The page text saved from the old page stays.");
+      await expect(field).toHaveAccessibleDescription("This is a different page, so bkmrk will remove the icon, thumbnail, and details. Undo won't bring them back. The page text from the old page stays.");
       await field.press("Enter");
       await expect(pane.getByRole("img", { name: "Thumbnail" })).toHaveCount(0);
       await expect(saved.locator("img.icon")).toHaveCount(0);

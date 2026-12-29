@@ -89,8 +89,8 @@ function ownView(trigger: RuleTrigger): boolean {
 }
 
 export function exportFacts(rule: { trigger: RuleTrigger; permissions: readonly string[] }, names: ViewNames): string[] {
-  const facts = ["The file holds the rule’s name, code, and when it runs. Your bookmarks and History stay out of it."];
-  if (rule.trigger.type === "schedule" && ownView(rule.trigger)) facts.push(`It leaves out that the rule runs on ${viewName(rule.trigger.view, names)}.`);
+  const facts = ["The file includes the rule’s name, its code, and when it runs. It doesn’t include your bookmarks or History."];
+  if (rule.trigger.type === "schedule" && ownView(rule.trigger)) facts.push(`It doesn’t say that the rule runs on ${viewName(rule.trigger.view, names)}.`);
   if (rule.permissions.includes("network")) facts.push("It says the rule needs network access.");
   facts.push("Check the code for anything private, such as an API key.");
   return facts;
@@ -108,7 +108,7 @@ export function fileFacts(file: RuleFileContent): string[] {
         : `Once you turn it on, it runs ${every} on ${viewName(trigger.view, { collections: [], saved: [] })}.`,
     );
   } else facts.push("It runs only when you run it.");
-  if (file.permissions.includes("network")) facts.push("It asks for network access, which lets it send what it reads to any public address. That stays off until you turn it on.");
+  if (file.permissions.includes("network")) facts.push("It asks for network access, which would let it send anything it reads to any public address. That stays off until you turn it on.");
   if (file.newer) facts.push("It comes from a newer version of bkmrk and may not work until you update.");
   return facts;
 }
@@ -146,8 +146,8 @@ export function pausedText(run: RuleRunInfo): string | undefined {
 }
 
 export function suggestNoteText(note: SuggestNote, limit: number): string {
-  const why = note === "limit" ? `the run covers more than ${number.format(limit)} bookmarks` : note === "building" ? "the search index is building" : "the read failed";
-  return `Suggested tags weren't read: ${why}`;
+  const why = note === "limit" ? `the run covers more than ${number.format(limit)} bookmarks` : note === "building" ? "bkmrk is still indexing your bookmarks" : "bkmrk couldn't read them";
+  return `No suggested tags: ${why}`;
 }
 
 export function lastRunText(run: RuleRunInfo, now: number, suggestLimit: number): string | undefined {
@@ -157,14 +157,14 @@ export function lastRunText(run: RuleRunInfo, now: number, suggestLimit: number)
   switch (last.outcome) {
     case "applied": {
       const failed = last.failed === 0 ? "" : ` · ${number.format(last.failed)} failed`;
-      const offSite = last.offSite === undefined ? "" : ` · ${number.format(last.offSite)} skipped: automatic runs don't move an address to another site`;
+      const offSite = last.offSite === undefined ? "" : ` · ${number.format(last.offSite)} skipped: automatic runs can't move a bookmark to another site`;
       const suggest = last.suggestNote === undefined ? "" : ` · ${suggestNoteText(last.suggestNote, suggestLimit)}`;
       return `${when} · ${number.format(last.changed)} changed${last.undone ? " · Undone" : ""}${failed}${offSite}${suggest}`;
     }
     case "failed":
       return `${when} · failed: ${last.message ?? "the rule failed"}`;
     case "refused":
-      return `${when} · wrote nothing: ${last.message ?? "the run stopped"}`;
+      return `${when} · changed nothing: ${last.message ?? "the run stopped"}`;
   }
 }
 
@@ -195,19 +195,19 @@ function accessHolder(access: "links" | "other"): string {
 }
 
 export function heldAccessDialog(access: "links" | "other"): { title: string; message: string; confirm: string } {
-  return { title: "Let rules read every site's responses?", message: `${accessHolder(access)} already has this access. This lets your rules with Network use it too.`, confirm: "Allow" };
+  return { title: "Let rules read responses from all sites?", message: `${accessHolder(access)} already has access to all sites. This lets rules with Network on use it too.`, confirm: "Allow" };
 }
 
 export function siteAccessLine(access: "links" | "other" | "none"): string {
-  return access === "none" ? "Without it, some sites answer with an error." : `${accessHolder(access)} has this access, but your rules don't use it yet. Without it, some sites answer with an error.`;
+  return access === "none" ? "Without access to all sites, requests to some sites will fail." : `${accessHolder(access)} has access to all sites, but your rules don't use it yet. Without it, requests to some sites will fail.`;
 }
 
 export function consentLine(consent: "missing" | "unavailable"): string {
-  return consent === "missing" ? "This rule can send data from your bookmarks, so it doesn't run until you consent in Firefox." : "This rule doesn't run: it can send data from your bookmarks, and this Firefox can't ask for your consent.";
+  return consent === "missing" ? "This rule can send data from your bookmarks, so it won't run until you consent in Firefox." : "This rule can't run. It can send data from your bookmarks, and this version of Firefox can't ask for your consent.";
 }
 
 export function networkRefusedText(consent: "missing" | "unavailable"): string {
-  return consent === "missing" ? "Couldn't turn Network on. A rule needs your consent in Firefox before it can send data." : "Couldn't turn Network on. This Firefox can't ask for your consent to send data.";
+  return consent === "missing" ? "Couldn't turn Network on. Firefox needs your consent before a rule can send data." : "Couldn't turn Network on. This version of Firefox can't ask for your consent to send data.";
 }
 
 /** `known` says whether the history read holds every apply, so that `Never run` is true. */

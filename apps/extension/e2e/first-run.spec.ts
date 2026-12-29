@@ -58,9 +58,9 @@ test.describe("the first-run screen", () => {
     await expect(importButton(manager)).toBeFocused();
     await expect(manager).toHaveURL(/manager\.html$/);
     await expect(manager.getByRole("heading", { level: 1 })).toHaveText("bkmrk");
-    await expect(manager.locator(".content").getByRole("heading")).toHaveText(["All", "Your library is empty", "Bring what you have", "Save a page", "Let rules file things"]);
+    await expect(manager.locator(".content").getByRole("heading")).toHaveText(["All", "Your library is empty", "Import your bookmarks", "Save a page", "Organize with rules"]);
     await expect(manager.locator(".content .view-heading")).toHaveClass(/visually-hidden/);
-    await expect(manager.locator(".first-run h3")).toHaveText(["Bring what you have", "Save a page", "Let rules file things"]);
+    await expect(manager.locator(".first-run h3")).toHaveText(["Import your bookmarks", "Save a page", "Organize with rules"]);
 
     const commands = await serviceWorker.evaluate(() => chrome.commands.getAll());
     const shortcut = commands.find((command) => command.name === "_execute_action")?.shortcut;
@@ -68,16 +68,16 @@ test.describe("the first-run screen", () => {
     await expect(manager.locator(".first-run .step kbd")).toHaveText((shortcut as string).replaceAll("+", " "));
     await expect(manager.locator(".first-run :is(h2, .lead, .step h3, .step p, .step button, .step a, .local)")).toHaveText([
       "Your library is empty",
-      "Three ways to start. Do one or all.",
-      "Bring what you have",
-      "Import this browser's bookmarks, or a file from another manager.",
+      "Here are three ways to get started.",
+      "Import your bookmarks",
+      "Bring them in from this browser, or from a file you exported somewhere else.",
       "Import from this browser",
       "Choose a file instead",
       "Save a page",
-      "Click the bkmrk button in the toolbar on any page. Its text is saved too, so search finds it later.",
+      "Click the bkmrk button in the toolbar on any page. bkmrk saves its text too, so you can search for it later.",
       `Or press ${(shortcut as string).replaceAll("+", " ")}`,
-      "Let rules file things",
-      "Small scripts tag and file bookmarks as you save them. Start from a recipe.",
+      "Organize with rules",
+      "Rules are small scripts that tag and organize bookmarks as you save them. Start from a recipe, or write your own.",
       "Browse rules",
       "Everything stays on this device.",
     ]);
@@ -111,7 +111,7 @@ test.describe("the first-run screen", () => {
     await expect(manager.getByRole("link", { name: "Browse rules" })).toHaveAttribute("href", "/manager.html?view=rules");
     await manager.getByRole("link", { name: "Browse rules" }).click();
     await expect(manager).toHaveURL(/\?view=rules$/);
-    await expect(manager.getByText("Small scripts that tag, file, and prune: on save, on a schedule, or when you run them.")).toBeVisible();
+    await expect(manager.getByText("Rules are small scripts that tag and organize your bookmarks. They can run when you save, on a schedule, or when you run them yourself.")).toBeVisible();
     await manager.goBack();
     await expect(manager).toHaveURL(/manager\.html$/);
     await expect(importButton(manager)).toBeVisible();

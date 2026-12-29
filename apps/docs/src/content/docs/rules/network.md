@@ -11,7 +11,7 @@ It can still set a bookmark's address. When you open that bookmark, the browser 
 
 Set **Network** to **On** in the rule editor. The rule then has `fetch`, and its requests can carry anything it reads: the bookmark's address, title, notes, tags, and page text. Turn it on only for rules you trust with that.
 
-Recipes, [rule files](/rules/files/), and rules in a bkmrk export all arrive without network access.
+Recipes, [rule files](/rules/files/), and rules in a bkmrk export all start without network access.
 
 ## Access to all sites
 
@@ -22,11 +22,11 @@ When you turn on a rule's network access, the browser asks you to give bkmrk acc
 
 Rules can't run in the pages you visit. The access doesn't change which addresses a rule can fetch, and rules still can't follow redirects.
 
-bkmrk gives it back once no rule has network access, **Check links** is off, and no Save all tabs is reading pages.
+bkmrk gives up the access once no rule has network access, **Check links** is off, and no Save all tabs is reading pages.
 
 ### When Check links or Save all tabs has the access
 
-[Check links](/link-health/) and [Save all tabs with page text](/saving/#with-page-text) use the same access. Rules can't use it until you allow it for them: turn on a rule's **Network** or click **Allow access to all sites**. bkmrk then asks "Let rules read every site's responses?", and **Allow** lets them.
+[Check links](/link-health/) and [Save all tabs with page text](/saving/#with-page-text) use the same access. Rules can't use it until you allow it for them: turn on a rule's **Network** or click **Allow access to all sites**. bkmrk then asks "Let rules read responses from all sites?", and **Allow** lets them.
 
 Until you do, a rule's requests get no more than they would without the access, and sometimes less:
 

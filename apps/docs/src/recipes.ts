@@ -63,7 +63,7 @@ export const RECIPE_EXAMPLES: Record<string, RecipeExample> = {
     bookmark: { title: "Weeknight lentil soup recipe", text: "Ingredients: lentils, onion, cumin." },
     changes: { addTags: ["recipe"] },
   },
-  "File into a collection": {
+  "Add to a collection by site": {
     bookmark: page("https://docs.python.org/3/library/asyncio.html"),
     changes: { addCollections: [["Reference", "Docs"]] },
   },

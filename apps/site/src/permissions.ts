@@ -17,38 +17,38 @@ const ALL_SITES = "All sites";
 
 const DESCRIPTIONS: Record<string, { when?: string; why: string }> = {
   activeTab: {
-    why: "Reads the address and title of the tab you save with the toolbar button, the shortcut, or Save page to bkmrk, and captures what the tab shows as the bookmark's thumbnail. The access covers that tab only, and ends when it navigates or closes.",
+    why: "Reads the address and title of the tab you save with the toolbar button, the shortcut, or Save page to bkmrk, and captures what the tab shows as the bookmark's thumbnail. This covers only that tab, and ends when it goes to another page or closes.",
   },
   scripting: {
-    why: "Runs bkmrk's readers of the page's text and icon in the tab you save, at the moment you save it, and in the tabs Save all tabs just saved when you turn on With page text. It gives bkmrk no access to any other page.",
+    why: "Reads the text and icon of the page you save, when you save it. If you turn on With page text, it also reads the tabs Save all tabs just saved. It doesn't give bkmrk access to any other page.",
   },
   unlimitedStorage: {
-    why: "Lets the library grow past the browser's usual storage limit, and keeps the browser from clearing it to free space.",
+    why: "Lets your library grow past the browser's usual storage limit, and keeps the browser from clearing it to free space.",
   },
   offscreen: {
-    why: "Opens a hidden bkmrk page that holds the rule sandbox and the search engine and builds backup files, which Chrome's background worker can't do.",
+    why: "Opens a hidden bkmrk page that runs your rules and the search engine and builds backup files. Chrome's background worker can't do these.",
   },
   alarms: {
-    why: "Wakes bkmrk to run scheduled rules, automatic backups, and link checks, and to give back tab access and access to all sites after the browser stopped bkmrk during Save all tabs.",
+    why: "Wakes bkmrk to run scheduled rules, automatic backups, and link checks. If the browser stops bkmrk during Save all tabs, it also wakes bkmrk to give up its access to your tabs and to all sites.",
   },
   contextMenus: {
     why: "Adds Save link to bkmrk and Save page to bkmrk to the menu you open with a right-click.",
   },
   bookmarks: {
     when: "When you import the browser's bookmarks",
-    why: "Reads the browser's own bookmarks for that import. bkmrk gives the permission back when the import ends.",
+    why: "Reads the browser's own bookmarks for that import. bkmrk gives up the permission when the import ends.",
   },
   downloads: {
     when: "When you choose Daily or Weekly backups, or click Back up now",
-    why: "Saves each backup file to the bkmrk folder in your downloads folder. bkmrk keeps the permission while backups are on, so they run with no bkmrk page open, and gives it back when you turn them off.",
+    why: "Saves each backup file to the bkmrk folder in your downloads folder. bkmrk keeps the permission while backups are on, so they can run when bkmrk isn't open, and gives it up when you turn them off.",
   },
   tabs: {
     when: "When you use Save all tabs, or turn on the saved mark",
-    why: "Save all tabs reads the address and title of every tab in the window, and bkmrk gives the permission back when the save ends. The saved mark reads the address of the tab you're looking at to compare it with your bookmarks, on this device, and sends it nowhere; bkmrk keeps the permission while the mark is on and gives it back when you turn it off.",
+    why: "Save all tabs reads the address and title of every tab in the window, and bkmrk gives up the permission when the save ends. The saved mark compares the address of the tab you're looking at with your bookmarks. That happens on this device, and the address isn't sent anywhere. bkmrk keeps the permission while the mark is on and gives it up when you turn it off.",
   },
   [ALL_SITES]: {
     when: "When you turn on a rule's network access, save all tabs with page text, or turn on Check links",
-    why: "Lets rules with network access read the responses of public sites when you allow it for rules; bkmrk gives the permission back when no rule has network access. While only Save all tabs or Check links holds it, rules' requests get only what the browser gives without it, and rules read nothing more than what Check links found: for every bookmark, an address a rule set included, its status and, with Follow redirects on, where a redirect led. Save all tabs with With page text on reads the text and icon of each tab it just saved that is loaded, as a save from the toolbar does, and bkmrk gives the permission back when those reads end. Check links visits each bookmarked page's own address, without cookies, to find the ones that are gone; bkmrk keeps the permission while Check links is on and gives it back when you turn it off.",
+    why: "Rules with network access can read responses from public sites if you allow it for rules. If you allowed it only for Save all tabs or Check links, rules get only what the browser allows without it. They can still read what Check links found for every bookmark, including one whose address a rule set: its status and, with Follow redirects on, where a redirect led. Save all tabs with page text reads the text and icon of each loaded tab it just saved, like a save from the toolbar does. Check links visits each bookmarked page's own address, without cookies, to find the ones that are gone. bkmrk gives up the permission when Check links is off, no rule has network access, and no tabs are being read.",
   },
 };
 

@@ -31,7 +31,7 @@ export const RECIPES: readonly Recipe[] = [
   {
     id: "tag-by-keyword",
     name: "Tag by keyword",
-    description: "Tags bookmarks whose title, notes, or page text mention chosen words.",
+    description: "Tags bookmarks whose title, notes, or page text mention words you choose.",
     trigger: { type: "save" },
     permissions: [],
     code: tagByKeyword,
@@ -41,23 +41,23 @@ export const RECIPES: readonly Recipe[] = [
     name: "Auto-tag from your library",
     description: "Adds the tags bkmrk suggests for a page from your own bookmarks, when it's sure of them.",
     details:
-      "Suggestions are tags you already use: on bookmarks whose text is like the page's, on the same site, or named by the page itself. You need at least 5 tagged bookmarks before bkmrk suggests any. Tags the rule adds shape later suggestions, so check them now and then. If you take one off, Update from page doesn't add it back. Test, Apply, and Run rule read suggestions for up to 200 bookmarks. Over more, the rule changes nothing, and the run says why.",
+      "Suggestions are tags you already use: on bookmarks whose text is like the page's, on the same site, or named by the page itself. You need at least 5 tagged bookmarks before bkmrk suggests any. The tags this rule adds affect later suggestions, so check them now and then. If you remove one, Update from page doesn't add it back. Test, Apply, and Run rule read suggestions for up to 200 bookmarks. With more than that, the rule changes nothing, and the run says why.",
     trigger: { type: "save" },
     permissions: [],
     code: autoTag,
   },
   {
     id: "file-into-collection",
-    name: "File into a collection",
-    description: "Files bookmarks from chosen sites into collections.",
+    name: "Add to a collection by site",
+    description: "Puts bookmarks from sites you choose into collections.",
     trigger: { type: "save" },
     permissions: [],
     code: fileIntoCollection,
   },
   {
     id: "file-by-type",
-    name: "File by type",
-    description: "Files recipes into Recipes and products into Wishlist, tags articles and papers “to-read”, and videos and movies “to-watch”.",
+    name: "Organize by type",
+    description: "Puts recipes in Recipes and products in Wishlist. Tags articles and papers “to-read”, and videos and movies “to-watch”.",
     details:
       "It matches a bookmark's `kinds`, so a paper counts as an article and a movie as a video. The type comes from the page's details, which bkmrk reads when you save the page from its tab or click Update from page. A link saved without its page open has no type, so the rule leaves it alone.",
     trigger: { type: "save" },
@@ -77,9 +77,9 @@ export const RECIPES: readonly Recipe[] = [
   {
     id: "flag-duplicates",
     name: "Flag likely duplicates",
-    description: "Tags mobile, AMP, index-page, and tracking-link addresses “duplicate?”: they often repeat a page saved under its plain address.",
+    description: "Tags addresses that are often another copy of a page “duplicate?”, such as mobile pages, AMP pages, and tracking links.",
     details:
-      "A rule sees one bookmark at a time, so it can't tell whether the plain address is saved too.",
+      "A rule sees one bookmark at a time, so it can't tell whether you saved the other copy too.",
     trigger: { type: "save" },
     permissions: [],
     code: flagDuplicates,
@@ -87,9 +87,9 @@ export const RECIPES: readonly Recipe[] = [
   {
     id: "dead-links",
     name: "Flag dead links",
-    description: "Tags pages that are gone “dead-link”: from Check links' findings when it's on, else by asking each page's server.",
+    description: "Tags pages that are gone “dead-link”. It uses what Check links found, or asks each page's server itself.",
     details:
-      "With Check links on in Settings, the rule uses what the checks found and sends nothing. It tags broken links, takes the tag off links that answer or moved, and leaves the rest as they are. For a bookmark not checked yet, or with Check links off, the rule needs Network access and asks the page's server itself. A page counts as gone only when it answers 404 or 410. Requests carry no cookies, so a page that answers 404 to visitors who aren't signed in reads as gone; `SKIP_SITES` leaves out code hosts that do that. The rule can't tell a redirect, a site that is gone entirely, and a site that doesn't share its responses apart, so it logs the error and changes nothing. Each bookmark takes one or two requests of up to 10 s each, so test it on a collection before a whole library.",
+      "With Check links on in Settings, the rule uses what the checks found and sends nothing. It tags broken links, removes the tag from links that work or moved, and leaves the rest alone. For a bookmark not checked yet, or with Check links off, the rule needs Network access and asks the page's server itself. A page counts as gone only when it returns a 404 or 410. Requests carry no cookies, so a page that returns a 404 to visitors who aren't signed in looks gone. `SKIP_SITES` lists code hosts that do that, and the rule skips them. The rule can't tell a redirect, a site that is gone entirely, and a site that doesn't share its responses apart, so it logs the error and changes nothing. Each bookmark takes one or two requests of up to 10 s each, so test it on a collection before a whole library.",
     trigger: { type: "manual" },
     permissions: ["network"],
     code: deadLinks,
@@ -124,10 +124,10 @@ export const RECIPES: readonly Recipe[] = [
   },
   {
     id: "resurface",
-    name: "Resurface something old",
-    description: "Each week, tags a few bookmarks saved over 6 months ago “resurface”.",
+    name: "Resurface old bookmarks",
+    description: "Every week, tags a few bookmarks you saved over 6 months ago “resurface”, so you see them again.",
     details:
-      "The number of picks grows with your library: about one in 50 of the bookmarks old enough, or 20 a week from 1,000. Each week's run tags the new picks and takes the tag off the last ones.",
+      "The number of picks grows with your library: about 1 in 50 of your old bookmarks, so 20 a week if you have 1,000. Each week's run tags the new picks and removes the tag from the last ones.",
     trigger: { type: "schedule", everyMinutes: WEEKLY, view: { type: "all" } },
     permissions: [],
     code: resurface,

@@ -802,7 +802,7 @@
       {...verbHint("star", row.starred ? "Unstar" : "Star")}
       onclick={(event) => verb(event, row.id, "star")}><Icon name="star" size={15} /></button
     >
-    <button type="button" class="verb" tabindex="-1" aria-label="File" title={fileHint} onclick={(event) => verb(event, row.id, "file")}><Icon name="tag" size={15} /></button>
+    <button type="button" class="verb" tabindex="-1" aria-label="Add to" title={fileHint} onclick={(event) => verb(event, row.id, "file")}><Icon name="tag" size={15} /></button>
     <button type="button" class="verb" tabindex="-1" aria-label="Copy" {...verbHint("copyMarkdown", "Copy")} onclick={(event) => verb(event, row.id, "copy")}><Icon name="copy" size={15} /></button>
     <button
       type="button"

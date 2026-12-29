@@ -18,11 +18,11 @@ New here? Start with [Getting started](/getting-started/).
 ## Write rules
 
 - [Write your first rule](/rules/introduction/)
-- [Recipes](/rules/recipes/): the rules bkmrk ships, with their code
+- [Recipes](/rules/recipes/): the rules that come with bkmrk, and their code
 - [When rules run](/rules/triggers/)
 - [Rule API reference](/rules/reference/)
 
-## Know what it does
+## Privacy and how it works
 
 - [Privacy](/privacy/): what bkmrk stores and sends
 - [Permissions](/permissions/): what it asks the browser for, and why

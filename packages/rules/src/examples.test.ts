@@ -47,7 +47,7 @@ const CASES: Record<string, [Partial<BookmarkView>, ProposedChanges, RunOptions?
     [{ title: "Weeknight Recipe", text: "Book the flight first." }, { addTags: ["recipe", "travel"] }],
     [{ title: "Nothing", text: "" }, {}],
   ],
-  "File into a collection": [
+  "Add to a collection by site": [
     [{ hostname: "docs.python.org" }, { addCollections: [["Reference", "Docs"]] }],
     [{ hostname: "example.com", pathname: "/docs/intro" }, { addCollections: [["Reference", "Docs"]] }],
     [{ hostname: "example.com", pathname: "/blog" }, {}],

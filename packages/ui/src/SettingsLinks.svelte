@@ -81,11 +81,11 @@
   const consent = $derived(summary?.consent ?? "given");
 
   const statusText = $derived.by(() => {
-    if (summary === undefined) return "Reading…";
+    if (summary === undefined) return "Loading…";
     const parts = [`Checked ${summary.checked.toLocaleString()} of ${summary.total.toLocaleString()}`, `${summary.broken.toLocaleString()} broken`];
     if (summary.running) parts.push("checking now");
-    else if (summary.next !== undefined) parts.push(`next pass ${untilText(summary.next)}`);
-    if (summary.aside?.why === "offline") parts.push("last pass discarded: looks offline");
+    else if (summary.next !== undefined) parts.push(`next check ${untilText(summary.next)}`);
+    if (summary.aside?.why === "offline") parts.push("last check didn't count: you seemed to be offline");
     return parts.join(" · ");
   });
 
@@ -96,7 +96,7 @@
     if (slow.length === 1 && first !== undefined) return `${first.site} has ${first.bookmarks.toLocaleString()} bookmarks, so bkmrk checks each of them about every ${first.days} days.`;
     const names = slow.slice(0, 3).map((each) => each.site);
     const more = slow.length > 3 ? ` and ${slow.length - 3} more` : "";
-    return `${names.join(", ")}${more} have more bookmarks than bkmrk checks in 30 days, so each of their bookmarks waits up to ${Math.max(...slow.map((each) => each.days))} days between checks.`;
+    return `${names.join(", ")}${more} have too many bookmarks to check in 30 days, so it can take up to ${Math.max(...slow.map((each) => each.days))} days before bkmrk checks one again.`;
   });
 
   const asideText = $derived.by(() => {
@@ -104,15 +104,15 @@
     if (aside === undefined || aside.why === "offline") return undefined;
     const results = aside.count === 1 ? "1 result" : `${aside.count.toLocaleString()} results`;
     return aside.why === "alike"
-      ? `${results} set aside: several sites answered with the same page or started redirecting at once, as a Wi-Fi sign-in page or a network filter does. bkmrk checks them again tomorrow.`
-      : `${results} set aside: no other site answered in the same check, so this device may have lost its connection. bkmrk checks them again tomorrow.`;
+      ? `${results} didn't count, because several sites sent the same page or started redirecting at once. A Wi-Fi sign-in page or a network filter can cause that. bkmrk will check again tomorrow.`
+      : `${results} didn't count, because no other site responded either and you may have been offline. bkmrk will check again tomorrow.`;
   });
 </script>
 
 <div class="row">
   <div class="text">
     <span class="label" id="setting-linkCheck">{SETTINGS.linkCheck.label}</span>
-    <p class="hint" id="setting-linkCheck-note">bkmrk revisits your bookmarked pages from this browser on a schedule and marks the ones that are gone. Sites see these visits.</p>
+    <p class="hint" id="setting-linkCheck-note">bkmrk visits your bookmarked pages about once a month and marks the ones that are gone. The visits come from this browser, and sites can see them.</p>
   </div>
   <div class="control">
     {#key drawn}
@@ -143,7 +143,7 @@
   <div class="row">
     <div class="text">
       <span class="label" id="setting-linkRedirects">{SETTINGS.linkRedirects.label}</span>
-      <p class="hint" id="setting-linkRedirects-note">Finds pages that moved or now lead to a home page. A site you bookmarked could then make bkmrk request a page from a device on your network.</p>
+      <p class="hint" id="setting-linkRedirects-note">Finds pages that moved or now just open a home page. The risk is that a site you bookmarked could make bkmrk send a request to a device on your network.</p>
     </div>
     <div class="control">
       {#key drawn}
@@ -167,7 +167,7 @@
       <span class="label">Status</span>
       <p class="value" role="status">{statusText}</p>
       {#if summary !== undefined && summary.last === undefined}
-        <p class="hint">First results take a few days: a link counts as broken only after checks on different days agree.</p>
+        <p class="hint">The first results take a few days. bkmrk only calls a link broken after checks on different days agree.</p>
       {:else if summary?.last !== undefined}
         <p class="hint">Last check {recentText(summary.last)}.</p>
       {/if}
@@ -186,7 +186,7 @@
     </div>
   </div>
   {#if queued}
-    <p class="hint" role="status">Every link is queued. Checks run at the usual pace, a few each minute.</p>
+    <p class="hint" role="status">bkmrk will check every link, a few each minute.</p>
   {/if}
 {/if}
 
@@ -204,24 +204,24 @@
 
 {#if on && follow}
   <p class="fact">
-    <Icon name="globe" size={16} />Each check visits the bookmark's address and wherever it redirects, with no cookies. A pass may also visit one or two bookmarks that worked before, to tell a lost connection from a broken site. Nothing else about your bookmarks leaves this device.
+    <Icon name="globe" size={16} />Each check visits the bookmark's address and anywhere it redirects, without cookies. bkmrk may also visit one or two bookmarks that worked before, to see whether the site is down or your connection is. Nothing else about your bookmarks leaves this device.
   </p>
 {:else}
   <p class="fact">
-    <Icon name="globe" size={16} />Each check visits only the bookmark's own address, or, when that redirects, up to four variants of it (https, www, a final slash), with no cookies. A pass may also visit one or two bookmarks that worked before, to tell a lost connection from a broken site. Nothing else about your bookmarks leaves this device.
+    <Icon name="globe" size={16} />Each check visits only the bookmark's own address, without cookies. If that redirects, bkmrk tries up to four versions of it (https, www, a slash at the end). It may also visit one or two bookmarks that worked before, to see whether the site is down or your connection is. Nothing else about your bookmarks leaves this device.
   </p>
 {/if}
 {#if on && summary !== undefined && summary.redirects > 0}
   <p class="fact">
-    <Icon name="info" size={16} />{summary.redirects === 1 ? "1 link redirects" : `${summary.redirects.toLocaleString()} links redirect`} elsewhere. bkmrk doesn't follow redirects, so it can't tell whether {summary.redirects === 1 ? "that page" : "those pages"} still {summary.redirects === 1 ? "exists" : "exist"}.
+    <Icon name="info" size={16} />{summary.redirects === 1 ? "1 link redirects" : `${summary.redirects.toLocaleString()} links redirect`} to another address. bkmrk doesn't follow redirects, so it can't tell whether {summary.redirects === 1 ? "that page" : "those pages"} still {summary.redirects === 1 ? "exists" : "exist"}.
   </p>
 {/if}
 {#if on && summary !== undefined && summary.unknown > 0}
   <p class="fact">
-    <Icon name="info" size={16} />{summary.unknown === 1 ? "1 link" : `${summary.unknown.toLocaleString()} links`} couldn't be checked: the site asked for sign-in, turned the check away, had a server error, or didn't answer. bkmrk tries those again later and never marks them broken.
+    <Icon name="info" size={16} />{summary.unknown === 1 ? "1 link" : `${summary.unknown.toLocaleString()} links`} couldn't be checked. The site asked for sign-in, blocked the check, had a server error, or didn't respond. bkmrk will try again later. One failed check never marks a link as broken.
   </p>
 {:else}
-  <p class="fact"><Icon name="info" size={16} />A page that asks for sign-in, turns the check away, or doesn't answer counts as “couldn't check”, never as broken. bkmrk tries it again later.</p>
+  <p class="fact"><Icon name="info" size={16} />If a page asks for sign-in, blocks the check, or doesn't respond, bkmrk tries again later. One failed check never marks a link as broken.</p>
 {/if}
 
 <style>

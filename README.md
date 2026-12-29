@@ -2,7 +2,7 @@
 
 bkmrk is a bookmark manager for Chrome and Firefox. It saves pages with their
 text, so you can search for any word you remember, and it runs rules you write
-in JavaScript to tag, file, and clean up your bookmarks.
+in JavaScript to tag, organize, and clean up your bookmarks.
 
 Your library stays in your browser. There's no account and no server.
 

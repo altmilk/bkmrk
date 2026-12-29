@@ -41,7 +41,7 @@ test("a rule exports as a file without the user's own view, and the file adds it
   await manager.getByRole("button", { name: "More for Tag: news" }).click();
   await manager.getByRole("menuitem", { name: "Export" }).click();
   const dialog = manager.getByRole("dialog", { name: "Export “Tag: news”" });
-  await expect(dialog).toContainText("It leaves out that the rule runs on “private-tag”.");
+  await expect(dialog).toContainText("It doesn’t say that the rule runs on “private-tag”.");
   await expect(dialog).toContainText("Check the code for anything private, such as an API key.");
   await dialog.getByRole("textbox", { name: "What it does (optional)" }).fill("Tags pages on example.com.");
   const downloading = manager.waitForEvent("download");
@@ -120,7 +120,7 @@ test("Settings' import sends a rule file to Rules", async ({ openManager, withSt
   const chooser = manager.waitForEvent("filechooser");
   await manager.getByRole("button", { name: "Choose a file" }).click();
   await (await chooser).setFiles({ name: "Tag news.bkmrk-rule.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(FILE, null, 2)) });
-  await expect(manager.getByRole("alert")).toContainText("This file holds one rule. Add it in Rules: choose New, then Open a rule file.");
+  await expect(manager.getByRole("alert")).toContainText("This file is a single rule. Add it in Rules: choose New, then Open a rule file.");
   expect(await liveRules(withStore)).toEqual([]);
 });
 
@@ -155,7 +155,7 @@ test("adding a rule while the open rule waits for a choice between two codes say
   await newRule(first).click();
   await openFile(first, FILE);
   await first.getByRole("button", { name: "Add rule" }).click();
-  await expect(first.getByText("Added “Tag news” to your rules, switched off")).toBeVisible();
+  await expect(first.getByText("Added “Tag news” to your rules. It’s turned off")).toBeVisible();
   await expect(first.getByRole("textbox", { name: "Rule code" })).toContainText("// mine");
   expect(await liveRules(withStore)).toHaveLength(2);
 });

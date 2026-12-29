@@ -1,7 +1,7 @@
 {
   "name": "Flag unsorted bookmarks",
-  "description": "Tags bookmarks that have no tag and no collection after 14 days “unsorted”, and takes the tag off once you sort them.",
-  "notes": "Pick the tag in the sidebar to see what's left to sort. Archived bookmarks don't count. If you already use the tag “unsorted” for something else, change `TAG` before you turn the rule on: it takes that tag off every sorted or archived bookmark, also where you added it yourself.",
+  "description": "Tags bookmarks that have no tag and no collection after 14 days “unsorted”, and removes the tag once you sort them.",
+  "notes": "Pick the tag in the sidebar to see what's left to sort. Archived bookmarks don't count. If you already use the tag “unsorted” for something else, change `TAG` before you turn the rule on: it removes that tag from every sorted or archived bookmark, even if you added it yourself.",
   "trigger": {
     "type": "schedule",
     "everyMinutes": 1440,

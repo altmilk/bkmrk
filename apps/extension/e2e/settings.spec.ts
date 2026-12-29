@@ -144,8 +144,8 @@ test("each Settings section has its own address, which a reload, a new tab, Back
   await expect(manager.getByRole("region", { name: "Backups" }).getByRole("group", { name: "Automatic backups" })).toBeVisible();
   const copied = await context.newPage();
   await copied.goto(manager.url().replace("section=backups", "section=taught-sites"));
-  await expect(copied.getByRole("region", { name: "Taught sites" }).getByText(/^None yet\./)).toBeVisible();
-  await expect(copied.getByRole("navigation", { name: "Settings sections" }).getByRole("link", { name: "Taught sites" })).toHaveAttribute("aria-current", "page");
+  await expect(copied.getByRole("region", { name: "Post sites" }).getByText(/^None yet\./)).toBeVisible();
+  await expect(copied.getByRole("navigation", { name: "Settings sections" }).getByRole("link", { name: "Post sites" })).toHaveAttribute("aria-current", "page");
 
   for (const section of ["nowhere", "general", ""]) {
     await copied.goto(manager.url().replace("section=backups", `section=${section}`));

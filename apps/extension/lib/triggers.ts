@@ -219,7 +219,7 @@ export class Triggers {
   }
 
   async #interrupted(store: IndexedDbStore, id: Id, trigger: "save" | "schedule", rule?: Rule): Promise<void> {
-    const last: LastRun = { time: this.#host.now(), trigger, outcome: "failed", changed: 0, failed: 0, message: "The browser stopped the run before it finished, twice" };
+    const last: LastRun = { time: this.#host.now(), trigger, outcome: "failed", changed: 0, failed: 0, message: "The browser stopped the run twice before it finished" };
     await updateRun(store, id, (record) => ({ ...finish(record, last, "interrupted"), running: undefined, ...(trigger === "schedule" && this.#nextDue(rule)) }));
     this.#host.recorded(id);
   }

@@ -85,6 +85,6 @@ describe("BkmrkJsonReader", () => {
 
   test("refuses an element longer than one bookmark may be, without holding more than it", () => {
     const text = JSON.stringify({ ...library, bookmarks: [{ address: "https://example.com/big", text: "x".repeat(IMPORT_LIMITS.itemLength) }] });
-    expect(() => streamed(text, 1 << 16)).toThrow(new ImportError("A bookmark in the file is larger than 8 MB, the most bkmrk imports for one."));
+    expect(() => streamed(text, 1 << 16)).toThrow(new ImportError("A bookmark in the file is larger than 8 MB, the most bkmrk can import for one."));
   });
 });

@@ -1,4 +1,4 @@
-// The lowest score, from 0 to 1, a suggested tag needs; raise it for fewer, surer tags.
+// The lowest score, from 0 to 1, a suggested tag needs. Raise it to get fewer, better tags.
 const MIN_SCORE = 0.8;
 // The most tags one run adds to a bookmark.
 const MAX_TAGS = 1;

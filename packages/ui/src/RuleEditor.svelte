@@ -167,7 +167,7 @@
   const stale = $derived.by(() => {
     if (run === undefined || run.state === "running") return undefined;
     if (run.source !== code || run.digests.length > 1 || run.ranWith.some((key) => key !== permissionsKey)) return "Code changed since this test";
-    if (run.scope !== scope) return "The bookmarks to test changed since this test";
+    if (run.scope !== scope) return "You picked different bookmarks since this test";
     if (run.refused) return "The rule or its bookmarks changed since this test";
     if (!run.applied && run.writes !== writes) return "Bookmarks changed since this test";
     return undefined;
@@ -183,7 +183,7 @@
     if (run === undefined) return "Test the rule first.";
     if (run.state === "running") return "The test is running.";
     if (applying !== undefined) return "Applying…";
-    if (pageRunning) return "A rule is running. Apply once it ends.";
+    if (pageRunning) return "Wait for the rule that's running to finish.";
     if (stale !== undefined) return `${stale}. Test again.`;
     if (run.state !== "done") return "The test didn't finish. Test again.";
     if (run.applied) return "Applied. Test again to apply again.";
@@ -211,12 +211,12 @@
     if (paused !== undefined) return { kind: "paused", text: `${paused}.${stored.run.edited ? " The code changed since." : ""}`, warn: true };
     if (network && consent !== undefined && consent !== "given") return { kind: "consent", text: consentLine(consent), warn: true };
     if (network && access !== undefined && access !== "rules") return { kind: "access", text: siteAccessLine(access), warn: false };
-    if (overSuggestLimit) return { kind: "suggest", text: `Runs over more than ${number.format(suggestLimit)} bookmarks read no suggested tags, so on ${chosenScope?.label ?? "these bookmarks"} this rule gets none.`, warn: true };
+    if (overSuggestLimit) return { kind: "suggest", text: `Suggested tags only work on up to ${number.format(suggestLimit)} bookmarks at a time, so this rule won't get any on ${chosenScope?.label ?? "these bookmarks"}.`, warn: true };
     const note = noteText(stored);
     if (note !== undefined) return { kind: "note", text: note, warn: false };
     const last = lastRunText(stored.run, now, suggestLimit);
     if (last !== undefined && (weighty(stored.run) || unsuggested(stored.run) || stored.run.last?.outcome === "failed")) return { kind: "last", text: `Last run ${last}.`, warn: true };
-    if (network) return { kind: "network", text: "Can send what it reads to any public address.", warn: true };
+    if (network) return { kind: "network", text: "This rule can send anything it reads to any public address.", warn: true };
     if (running && trigger.type === "schedule" && stored.run.next !== undefined) return { kind: "next", text: `Next run ${until(stored.run.next, now)}.`, warn: false };
     if (last !== undefined) return { kind: "last", text: `Last run ${last}.`, warn: false };
     return undefined;
@@ -234,7 +234,7 @@
     return lines;
   });
 
-  const scopeHeader = $derived(trigger.type === "schedule" ? "On · tests and scheduled runs" : trigger.type === "save" ? "On · tests only; saves run on the page saved" : "On · tests only");
+  const scopeHeader = $derived(trigger.type === "schedule" ? "On · for tests and scheduled runs" : trigger.type === "save" ? "On · for tests only; on save, it runs on the page you save" : "On · for tests only");
 
   function triggerKey(row: RuleRow): string {
     const set = row.trigger;
@@ -670,7 +670,7 @@
       } else if (result.status === "applied") {
         run = { ...tested, applied: true };
         const changed = `${number.format(result.changed)} ${result.changed === 1 ? "bookmark" : "bookmarks"}`;
-        const failed = result.failed === 0 ? "" : result.failed === 1 ? " 1 bookmark failed and stayed as it was." : ` ${number.format(result.failed)} bookmarks failed and stayed as they were.`;
+        const failed = result.failed === 0 ? "" : result.failed === 1 ? " 1 bookmark had an error and wasn't changed." : ` ${number.format(result.failed)} bookmarks had errors and weren't changed.`;
         const moved = result.moved === 0 ? "" : ` ${movedText(result.moved, "past")}.`;
         applied = result.changed === 0 ? `Nothing changed.${failed}` : `Changed ${changed}.${moved}${failed}`;
       } else if (result.status === "changed") {
@@ -840,7 +840,7 @@
         <button type="button" class="btn sm quiet icon" aria-label="More" title="More" aria-haspopup="menu" aria-expanded={moreOpen} disabled={stored === undefined} bind:this={moreButton} onclick={() => (moreOpen = !moreOpen)}><Icon name="ellipsis" size={16} /></button>
       </div>
       {#if nameProblem}
-        <p class="problem name-problem" id={`${problemId}-name`}><Icon name="circle-alert" size={14} />A rule needs a name of 1 to 200 characters.</p>
+        <p class="problem name-problem" id={`${problemId}-name`}><Icon name="circle-alert" size={14} />Enter a name of up to 200 characters.</p>
       {/if}
 
       <div class="pills" role="group" aria-label="Settings">
@@ -880,8 +880,8 @@
           <Icon name={stateLine.kind === "paused" ? "circle-pause" : stateLine.kind === "next" ? "calendar-clock" : stateLine.kind === "network" ? "globe" : stateLine.kind === "access" ? "info" : stateLine.kind === "conflict" ? "triangle-alert" : "info"} size={14} />
           <span class="state-text">{stateLine.text}</span>
           {#if stateLine.kind === "conflict"}
-            <button class="btn sm" type="button" bind:this={keepButton} onclick={keepMine}>Keep my typing</button>
-            <button class="btn sm" type="button" onclick={takeSaved}>Use the saved code</button>
+            <button class="btn sm" type="button" bind:this={keepButton} onclick={keepMine}>Keep my version</button>
+            <button class="btn sm" type="button" onclick={takeSaved}>Use the saved version</button>
           {:else if stateLine.kind === "paused"}
             <button class="btn sm" type="button" class:primary={stored?.run.edited} disabled={togglingTrigger} onclick={() => void setTrigger(trigger, true, true)}><Icon name="play" size={14} />Resume</button>
           {:else if stateLine.kind === "consent"}
@@ -906,7 +906,7 @@
       {#if copied}
         <div class="ai-note" role="status">
           <Icon name="clipboard-check" size={16} />
-          <p><strong>Prompt copied.</strong> Paste it into an AI assistant, say what the rule should do, and paste the answer here. It holds the rule API and your field names, none of your bookmarks.</p>
+          <p><strong>Prompt copied.</strong> Paste it into an AI assistant, say what the rule should do, and paste the answer here. It includes the rule API and the names of your bookmarks' fields, but none of your bookmarks.</p>
           <button type="button" class="btn sm icon" aria-label="Close the note" title="Close" onclick={() => (copied = false)}><Icon name="x" size={14} /></button>
         </div>
       {/if}
@@ -916,7 +916,7 @@
           <CodeEditor text={code} label="Rule code" describedBy={`${problemId} ${keysId}`} {marked} onchange={typedCode} onblur={() => void save()} onreference={() => (showReference = true)} />
         {/if}
       </div>
-      <p class="visually-hidden" id={keysId}>Escape goes back to the rules. Ctrl+Space opens the rule API. {tabKeys}, then Tab, leaves the code.</p>
+      <p class="visually-hidden" id={keysId}>Press Escape to go back to the rules, or Ctrl+Space to open the rule API. {tabKeys}, then Tab, moves out of the code.</p>
       <p class="problem" id={problemId} role="status">{#if diagnostic}<Icon name="circle-alert" size={14} />{errorText(diagnostic)}{/if}</p>
 
       <div class="bar">
@@ -954,7 +954,7 @@
         <div class="blank">
           <p class="blank-title"><Icon name="circle-dashed" size={16} /><strong>Not tested</strong></p>
           <p class="blank-facts">{chosenScope?.label ?? ""}{chosenScope?.count === undefined ? "" : ` · ${chosenScope.count} bookmarks`}</p>
-          <p class="blank-text">Test runs the rule on {chosenScope?.label ?? "these bookmarks"} and shows what would change. Nothing is written.</p>
+          <p class="blank-text">Test runs the rule on {chosenScope?.label ?? "these bookmarks"} and shows what would change. Nothing changes until you apply it.</p>
         </div>
       {/if}
     </aside>
@@ -974,7 +974,7 @@
 {/if}
 
 {#if confirmDelete}
-  <Dialog title={`Delete “${stored?.name ?? name}”?`} message="What it already changed stays. History keeps its runs." confirm="Delete" danger onsubmit={remove} onclose={() => (confirmDelete = false)} />
+  <Dialog title={`Delete “${stored?.name ?? name}”?`} message="Changes it already made will stay, and so will its runs in History." confirm="Delete" danger onsubmit={remove} onclose={() => (confirmDelete = false)} />
 {/if}
 
 <style>

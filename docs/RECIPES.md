@@ -1,6 +1,6 @@
 # Recipes
 
-bkmrk ships these rules. Pick one from New rule, or from the Rules view while you have no rules. It becomes your own rule to edit, and stays off and without network access until you turn them on. The settings to change are the constants at the top of the code.
+bkmrk comes with these rules. Pick one from New rule, or from the Rules view while you have no rules. It becomes your own rule to edit, and stays off and without network access until you turn them on. You can change its settings at the top of the code.
 
 `packages/rules/src/recipes.test.ts` runs every recipe and checks this page against `packages/rules/src/recipes/`; `WRITE_RECIPES=1 pnpm vitest run --project node recipes` writes it again.
 
@@ -10,7 +10,7 @@ Tags bookmarks by the site they're on.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `SITES` | The tag for each site. A site covers its subdomains too: `youtube.com` covers `www.youtube.com`. |
 
@@ -36,11 +36,11 @@ export default (bookmark) => {
 
 ## Tag by keyword
 
-Tags bookmarks whose title, notes, or page text mention chosen words.
+Tags bookmarks whose title, notes, or page text mention words you choose.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `KEYWORDS` | The tag for each list of words. A word also matches longer words it starts: "recipe" matches "recipes". A phrase matches across line breaks and extra spaces. |
 | `SEARCH_PAGE_TEXT` | Set to false to look at titles only, not notes and page text. |
@@ -72,17 +72,17 @@ function startsWord(text, word) {
 
 Adds the tags bkmrk suggests for a page from your own bookmarks, when it's sure of them.
 
-Suggestions are tags you already use: on bookmarks whose text is like the page's, on the same site, or named by the page itself. You need at least 5 tagged bookmarks before bkmrk suggests any. Tags the rule adds shape later suggestions, so check them now and then. If you take one off, Update from page doesn't add it back. Test, Apply, and Run rule read suggestions for up to 200 bookmarks. Over more, the rule changes nothing, and the run says why.
+Suggestions are tags you already use: on bookmarks whose text is like the page's, on the same site, or named by the page itself. You need at least 5 tagged bookmarks before bkmrk suggests any. The tags this rule adds affect later suggestions, so check them now and then. If you remove one, Update from page doesn't add it back. Test, Apply, and Run rule read suggestions for up to 200 bookmarks. With more than that, the rule changes nothing, and the run says why.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
-| `MIN_SCORE` | The lowest score, from 0 to 1, a suggested tag needs; raise it for fewer, surer tags. |
+| `MIN_SCORE` | The lowest score, from 0 to 1, a suggested tag needs. Raise it to get fewer, better tags. |
 | `MAX_TAGS` | The most tags one run adds to a bookmark. |
 
 ```js
-// The lowest score, from 0 to 1, a suggested tag needs; raise it for fewer, surer tags.
+// The lowest score, from 0 to 1, a suggested tag needs. Raise it to get fewer, better tags.
 const MIN_SCORE = 0.8;
 // The most tags one run adds to a bookmark.
 const MAX_TAGS = 1;
@@ -96,13 +96,13 @@ export default (bookmark) => {
 };
 ```
 
-## File into a collection
+## Add to a collection by site
 
-Files bookmarks from chosen sites into collections.
+Puts bookmarks from sites you choose into collections.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `COLLECTIONS` | The collection for each site. A collection inside another is a list of names, the top one first. A site covers its subdomains too. |
 | `ONLY_UNFILED` | Set to false to also file bookmarks that are already in a collection. |
@@ -128,23 +128,23 @@ export default (bookmark) => {
 };
 ```
 
-## File by type
+## Organize by type
 
-Files recipes into Recipes and products into Wishlist, tags articles and papers “to-read”, and videos and movies “to-watch”.
+Puts recipes in Recipes and products in Wishlist. Tags articles and papers “to-read”, and videos and movies “to-watch”.
 
 It matches a bookmark's `kinds`, so a paper counts as an article and a movie as a video. The type comes from the page's details, which bkmrk reads when you save the page from its tab or click Update from page. A link saved without its page open has no type, so the rule leaves it alone.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `COLLECTIONS` | Collections by kind; a collection inside another is a list of names, the top one first. Delete an entry to leave that kind alone. |
-| `TAGS` | Tags by kind: "article" holds articles and papers, "video" videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart. |
+| `TAGS` | Tags by kind: "article" covers articles and papers, "video" covers videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart. |
 
 ```js
 // Collections by kind; a collection inside another is a list of names, the top one first. Delete an entry to leave that kind alone.
 const COLLECTIONS = { recipe: "Recipes", product: "Wishlist" };
-// Tags by kind: "article" holds articles and papers, "video" videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart.
+// Tags by kind: "article" covers articles and papers, "video" covers videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart.
 const TAGS = { article: "to-read", video: "to-watch" };
 
 function pathOf(collection) {
@@ -176,15 +176,15 @@ When another bookmark already has the cleaned address, bkmrk leaves this one as 
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `TRACKING` | Query parameters to remove from addresses, by name. |
-| `PREFIXES` | Parameters whose names start with one of these go too. |
+| `PREFIXES` | Also removes parameters whose names start with one of these. |
 
 ```js
 // Query parameters to remove from addresses, by name.
 const TRACKING = ["fbclid", "gclid", "dclid", "gbraid", "wbraid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid", "_hsenc", "_hsmi", "mkt_tok"];
-// Parameters whose names start with one of these go too.
+// Also removes parameters whose names start with one of these.
 const PREFIXES = ["utm_"];
 
 export default (bookmark) => {
@@ -217,27 +217,27 @@ function nameOf(pair) {
 
 ## Flag likely duplicates
 
-Tags mobile, AMP, index-page, and tracking-link addresses “duplicate?”: they often repeat a page saved under its plain address.
+Tags addresses that are often another copy of a page “duplicate?”, such as mobile pages, AMP pages, and tracking links.
 
-A rule sees one bookmark at a time, so it can't tell whether the plain address is saved too.
+A rule sees one bookmark at a time, so it can't tell whether you saved the other copy too.
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
-| `TAG` | The tag for addresses that often repeat a page saved under its plain address. |
+| `TAG` | The tag for addresses that are often another copy of a page. |
 | `COPY_HOSTS` | Host prefixes of mobile and AMP copies of a site, such as `m.wikipedia.org`. A prefix counts only before a name of two labels or more, so `mobile.de` isn't a copy. |
-| `TRACKING` | Query parameters that mark a link someone shared or an ad, not a different page. |
-| `PREFIXES` | Parameters whose names start with one of these mark one too. |
+| `TRACKING` | Query parameters that come from ads and shared links, and don't change the page. |
+| `PREFIXES` | Parameters whose names start with one of these count too. |
 
 ```js
-// The tag for addresses that often repeat a page saved under its plain address.
+// The tag for addresses that are often another copy of a page.
 const TAG = "duplicate?";
 // Host prefixes of mobile and AMP copies of a site, such as "m.wikipedia.org". A prefix counts only before a name of two labels or more, so "mobile.de" isn't a copy.
 const COPY_HOSTS = ["m.", "mobile.", "amp."];
-// Query parameters that mark a link someone shared or an ad, not a different page.
+// Query parameters that come from ads and shared links, and don't change the page.
 const TRACKING = ["fbclid", "gclid", "msclkid", "igshid", "mc_eid"];
-// Parameters whose names start with one of these mark one too.
+// Parameters whose names start with one of these count too.
 const PREFIXES = ["utm_"];
 
 export default (bookmark) => {
@@ -252,26 +252,26 @@ export default (bookmark) => {
 
 ## Flag dead links
 
-Tags pages that are gone “dead-link”: from Check links' findings when it's on, else by asking each page's server.
+Tags pages that are gone “dead-link”. It uses what Check links found, or asks each page's server itself.
 
-With Check links on in Settings, the rule uses what the checks found and sends nothing. It tags broken links, takes the tag off links that answer or moved, and leaves the rest as they are. For a bookmark not checked yet, or with Check links off, the rule needs Network access and asks the page's server itself. A page counts as gone only when it answers 404 or 410. Requests carry no cookies, so a page that answers 404 to visitors who aren't signed in reads as gone; `SKIP_SITES` leaves out code hosts that do that. The rule can't tell a redirect, a site that is gone entirely, and a site that doesn't share its responses apart, so it logs the error and changes nothing. Each bookmark takes one or two requests of up to 10 s each, so test it on a collection before a whole library.
+With Check links on in Settings, the rule uses what the checks found and sends nothing. It tags broken links, removes the tag from links that work or moved, and leaves the rest alone. For a bookmark not checked yet, or with Check links off, the rule needs Network access and asks the page's server itself. A page counts as gone only when it returns a 404 or 410. Requests carry no cookies, so a page that returns a 404 to visitors who aren't signed in looks gone. `SKIP_SITES` lists code hosts that do that, and the rule skips them. The rule can't tell a redirect, a site that is gone entirely, and a site that doesn't share its responses apart, so it logs the error and changes nothing. Each bookmark takes one or two requests of up to 10 s each, so test it on a collection before a whole library.
 
 Runs only when you run it.
 
 Needs network access: set the editor's Network to On.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
-| `TAG` | The tag for pages that are gone. The rule takes it off again when the page answers. |
+| `TAG` | The tag for pages that are gone. The rule removes it when the page works again. |
 | `GONE` | Statuses that mean the page is gone, for the rule's own requests. |
-| `SKIP_SITES` | Sites that answer 404 to a visitor who isn't signed in, as they do for private pages. A site covers its subdomains too. |
+| `SKIP_SITES` | Sites that return a 404 for private pages when you aren't signed in. The rule skips them. A site covers its subdomains too. |
 
 ```js
-// The tag for pages that are gone. The rule takes it off again when the page answers.
+// The tag for pages that are gone. The rule removes it when the page works again.
 const TAG = "dead-link";
 // Statuses that mean the page is gone, for the rule's own requests.
 const GONE = [404, 410];
-// Sites that answer 404 to a visitor who isn't signed in, as they do for private pages. A site covers its subdomains too.
+// Sites that return a 404 for private pages when you aren't signed in. The rule skips them. A site covers its subdomains too.
 const SKIP_SITES = ["github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org", "codeberg.org", "gitea.com"];
 
 export default async (bookmark) => {
@@ -309,13 +309,13 @@ bkmrk doesn't know which pages you opened, so tag the ones you've read “read�
 
 Runs daily on All bookmarks once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
-| `DAYS` | Days after saving that an unread bookmark stays out of the archive. |
+| `DAYS` | How many days to wait before archiving an unread bookmark. |
 | `READ_TAG` | The tag that marks a bookmark as read. Read bookmarks stay where they are. |
 
 ```js
-// Days after saving that an unread bookmark stays out of the archive.
+// How many days to wait before archiving an unread bookmark.
 const DAYS = 30;
 // The tag that marks a bookmark as read. Read bookmarks stay where they are.
 const READ_TAG = "read";
@@ -336,7 +336,7 @@ bkmrk saves up to 10,000 words of a page, so a longer page counts as 10,000. A b
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `WORDS_PER_MINUTE` | Words a minute you read. |
 | `CHARACTERS_PER_MINUTE` | Characters a minute you read in scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, and Burmese. |
@@ -377,7 +377,7 @@ Tags GitHub repository pages “github”, with the repository's name, and with 
 
 Runs when you save a page or update it from the page once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
 | `TAG` | The tag for every page of a GitHub repository. |
 | `NAME_TAGS` | Set to false to leave out the tag with the repository's name, such as "sveltejs/svelte". |
@@ -419,22 +419,22 @@ export default (bookmark) => {
 };
 ```
 
-## Resurface something old
+## Resurface old bookmarks
 
-Each week, tags a few bookmarks saved over 6 months ago “resurface”.
+Every week, tags a few bookmarks you saved over 6 months ago “resurface”, so you see them again.
 
-The number of picks grows with your library: about one in 50 of the bookmarks old enough, or 20 a week from 1,000. Each week's run tags the new picks and takes the tag off the last ones.
+The number of picks grows with your library: about 1 in 50 of your old bookmarks, so 20 a week if you have 1,000. Each week's run tags the new picks and removes the tag from the last ones.
 
 Runs weekly on All bookmarks once you turn it on.
 
-| Constant | Sets |
+| Setting | What it does |
 |---|---|
-| `TAG` | The tag that marks this week's picks; choose it in the sidebar to see them. |
+| `TAG` | The tag for this week's picks. Click it in the sidebar to see them. |
 | `MIN_AGE_DAYS` | Only bookmarks saved at least this many days ago come back. |
 | `ONE_IN` | About one in this many old bookmarks comes back each week. |
 
 ```js
-// The tag that marks this week's picks; choose it in the sidebar to see them.
+// The tag for this week's picks. Click it in the sidebar to see them.
 const TAG = "resurface";
 // Only bookmarks saved at least this many days ago come back.
 const MIN_AGE_DAYS = 180;

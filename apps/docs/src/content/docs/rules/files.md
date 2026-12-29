@@ -1,9 +1,9 @@
 ---
 title: Rule files
-description: Save one rule as a file, add a rule from a file, and what the file holds.
+description: Save one rule as a file, add a rule from a file, and see what's in the file.
 ---
 
-A rule file holds one rule, so you can keep it or give it to someone else.
+A rule file has one rule in it, so you can keep it or give it to someone else.
 
 ## Export a rule
 
@@ -11,7 +11,7 @@ A rule file holds one rule, so you can keep it or give it to someone else.
 2. If you like, write a line about what the rule does.
 3. Choose **Download**. bkmrk names the file after the rule, ending in `.bkmrk-rule.json`.
 
-The file holds the rule's name, your description, when the rule runs, whether it has network access, and its code. It holds none of your bookmarks. If the rule runs on one of your tags, collections, or saved searches, the file leaves that out.
+The file includes the rule's name, your description, when the rule runs, whether it has network access, and its code. It doesn't include any of your bookmarks. If the rule runs on one of your tags, collections, or saved searches, the file leaves that out.
 
 The code goes in as you wrote it. Check it for anything private, such as an API key, before you give the file to anyone.
 
@@ -20,7 +20,7 @@ The code goes in as you wrote it. Check it for anything private, such as an API 
 1. In **Rules**, choose **New**, then **Open a rule file**, and pick the file.
 2. bkmrk shows the rule's name and description, when it runs, and whether it asks for network access. Choose **Add rule**.
 
-The rule opens in the editor, off and without network access, whatever the file says. Choose **Test** to see what it would change. Turn on **Network** or the **On** switch yourself if you want them.
+The rule opens in the editor, turned off and without network access, whatever the file says. Choose **Test** to see what it would change. Turn on **Network** or the **On** switch yourself if you want them.
 
 A rule can change or remove any bookmark it runs on, and one with network access can send what it reads to any public address. Add rules only from people you trust, or read the code first.
 
@@ -41,7 +41,7 @@ A rule file is JSON in UTF-8:
 }
 ```
 
-| Field | Required | Holds |
+| Field | Required | What it is |
 |---|---|---|
 | `format` | Yes | `"bkmrk-rule"` |
 | `version` | Yes | The version of this format, `1`. bkmrk refuses a file with a later version than it reads |

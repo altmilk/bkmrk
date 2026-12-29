@@ -20,7 +20,7 @@ device:
   page you save from its tab.
 - The social posts you save from a page, with their author, text, time, and
   counts.
-- What posts look like on each site where you showed bkmrk a post: the site's
+- What posts look like on each site where you picked a post: the site's
   host and the tag names, roles, and attributes of a post's block.
 - What Check links found for each bookmark, if you turn it on.
 - The history of the last 90 days of changes, so you can undo them. However old
@@ -32,8 +32,8 @@ device:
 A bookmark you remove stays in storage so you can restore it. bkmrk erases its
 page text, details, icon, and thumbnail 30 days after you remove it. You can
 also remove a bookmark's page text, details, or thumbnail in its pane at any
-time. The browser's storage files can hold the bytes of erased text until the
-browser compacts them.
+time. Erased text can stay in the browser's own storage files until
+the browser cleans them up.
 
 bkmrk doesn't run in private windows.
 
@@ -56,7 +56,7 @@ Q&A site's question page, or a Lobsters story's page.
 
 bkmrk never reads an email field, map coordinates, or a person's address or phone,
 and keeps no street or phone for a home. It keeps a description as the page
-wrote it, so it holds whatever the page put there.
+wrote it, so it can include anything the page put there.
 
 ### Social posts
 
@@ -71,14 +71,14 @@ If you turn on automatic backups, bkmrk saves a copy of your library, with page
 text, in the bkmrk folder of your downloads folder, one file for each day it runs.
 It keeps the newest 7 and deletes older ones. In Firefox, it can delete only those
 it wrote since Firefox started. The other files stay until you delete them. Old
-backups hold page text you have since removed from bkmrk.
+backups still have page text you've since removed from bkmrk.
 
 ### Mark saved pages on the toolbar button
 
 If you turn on this setting, bkmrk reads the address of the tab you're looking at
 each time it changes, compares it with your saved bookmarks on your device, and
-shows a check on its toolbar button when one matches. It stores, logs, and sends
-none of what it reads.
+shows a check on its toolbar button when one matches. It doesn't store, log, or
+send anything it reads.
 
 ### Save all tabs with page text
 
@@ -87,7 +87,7 @@ sites for that save. bkmrk then reads the text, details, icon, and preview image
 of each tab it just saved that is loaded and still shows the saved page. It takes
 no screenshot, and doesn't load, reload, or switch to any tab.
 
-That includes pages you're signed in to, so the saved text can hold what those
+That includes pages you're signed in to, so the saved text can include what those
 pages show you. bkmrk gives the access up when it finishes reading, unless a rule
 with network access or Check links still uses it.
 
@@ -114,9 +114,9 @@ only, outside History, exports, and backups.
 - bkmrk requests the page's own address, as your browser would when you open it,
   but without cookies, other credentials, or a referrer. It sends nothing else
   about your library.
-- When an address redirects, bkmrk tries up to four variants of it (https, with or
-  without `www.`, with or without a final slash). It doesn't request the address
-  the redirect names, so the site learns only that someone visited that address
+- When an address redirects, bkmrk tries up to four versions of it (https, with or
+  without `www.`, with or without a slash at the end). It doesn't request the
+  address it redirects to, so the site learns only that someone visited that address
   from your connection.
 - To tell a lost connection from a broken site, bkmrk may also visit one or two of
   your other bookmarks that worked before, and the home page of a site whose page
@@ -133,7 +133,7 @@ whether that server answered.
 
 Network access is off for every rule until you turn it on for that rule. The rule's
 requests then go from your browser straight to the addresses its code requests. They
-carry no cookies or other credentials, but they can hold anything the rule reads,
+carry no cookies or other credentials, but they can include anything the rule reads,
 such as a bookmark's address or text.
 
 A rule without network access can still change a bookmark's address. Opening that
@@ -148,7 +148,7 @@ With Check links on, bkmrk visits it too.
   Files you import are read in your browser and never uploaded.
 - **Copy** puts the bookmarks you choose on your clipboard, with their page text
   when you include it. What you paste, and where, is up to you.
-- **Write with AI** copies a prompt to your clipboard. It holds the rule API and the
+- **Write with AI** copies a prompt to your clipboard. It includes the rule API and the
   field names and value types of a few bookmarks, not their content. It goes only
   where you paste it.
 
@@ -156,9 +156,9 @@ bkmrk has no analytics, no tracking, no advertising, and no crash reporting.
 
 ### Your consent in Firefox
 
-Firefox asks for your consent before Check links or a rule can send anything. One
-prompt names whatever is missing of the consent and the access to all sites, and
-none appears when bkmrk already has both. The consent covers:
+Firefox asks for your consent before Check links or a rule can send anything. It
+asks for the consent and the access to all sites in one prompt, and doesn't ask
+for anything bkmrk already has. The consent covers:
 
 - For Check links: bookmarks information and browsing activity. These cover the
   addresses it visits.

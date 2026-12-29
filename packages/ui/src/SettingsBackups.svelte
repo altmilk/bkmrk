@@ -55,7 +55,7 @@
   <div class="text">
     <span class="label">{SETTINGS.backup.label}</span>
     <p class="hint" id="backup-note">
-      {choice === "off" ? "Turning this on asks to save files." : `One file a ${choice === "weekly" ? "week" : "day"} in Downloads/bkmrk. The newest ${BACKUPS_KEPT} are kept.`}
+      {choice === "off" ? "Your browser will ask to let bkmrk save files." : `One file a ${choice === "weekly" ? "week" : "day"} in Downloads/bkmrk. bkmrk keeps the newest ${BACKUPS_KEPT}.`}
     </p>
   </div>
   <div class="control">
@@ -81,7 +81,7 @@
         {#if backup.running}
           Backing up…
         {:else if backup.failure !== undefined && failureText !== undefined}
-          <Icon name="triangle-alert" size={14} />{`Failed ${inSentence(backup.failure.time)}. ${failureText}${backup.failure.reason === "permission" ? "" : " Trying again within the hour."}`}
+          <Icon name="triangle-alert" size={14} />{`Failed ${inSentence(backup.failure.time)}. ${failureText}${backup.failure.reason === "permission" ? "" : " bkmrk will try again within the hour."}`}
         {:else if backup.last !== undefined}
           {recentText(backup.last.time)} · <span class="file">{backup.last.file}</span> · {fileSize(backup.last.bytes)}
         {:else}
@@ -98,7 +98,7 @@
   </div>
 {/if}
 
-<p class="fact"><Icon name="lock-open" size={16} />Backup files are plain, unencrypted text. They stay if you remove bkmrk.</p>
+<p class="fact"><Icon name="lock-open" size={16} />Backup files aren't encrypted, so anyone who can open them can read them. They stay on this device if you remove bkmrk.</p>
 
 <div class="row">
   <div class="text">
@@ -113,9 +113,9 @@
 <details>
   <summary><Icon name="chevron-down" size={16} />Details</summary>
   <dl>
-    <div><dt>Holds</dt><dd>Bookmarks with page text, collections, tags, notes, stars, and archive state; saved searches; rules.</dd></div>
-    <div><dt>Leaves out</dt><dd>History, removed bookmarks, settings, thumbnails, and icons.</dd></div>
-    <div><dt>Rules</dt><dd>Come back off and without network access.</dd></div>
+    <div><dt>Includes</dt><dd>Your bookmarks with their page text, collections, tags, notes, and stars, and whether they're archived. Also your saved searches and rules.</dd></div>
+    <div><dt>Doesn't include</dt><dd>History, removed bookmarks, settings, thumbnails, and icons.</dd></div>
+    <div><dt>Rules</dt><dd>Come back turned off, without network access.</dd></div>
   </dl>
 </details>
 

@@ -244,7 +244,7 @@
                 {#if where(entry.id)}<span class="where" dir="auto">{where(entry.id)}</span>{/if}
                 <div class="chips">
                   {#each chips.adds as label, i (i)}<span class="chip add" dir="auto"><Icon name="plus" size={12} /><span class="visually-hidden">Add&#32;</span>{cleanText(label)}</span>{/each}
-                  {#each chips.removes as label, i (i)}<span class="chip removes" dir="auto"><span class="visually-hidden">Take away&#32;</span><s>{cleanText(label)}</s></span>{/each}
+                  {#each chips.removes as label, i (i)}<span class="chip removes" dir="auto"><span class="visually-hidden">Remove&#32;</span><s>{cleanText(label)}</s></span>{/each}
                   {#each chips.phrases as phrase, i (i)}<span class="phrase" dir="auto">{cleanText(phrase)}</span>{/each}
                   {#if chips.already.length > 0}<span class="note" dir="auto">already tagged {cleanText(chips.already.join(", "))}</span>{/if}
                 </div>
@@ -263,7 +263,7 @@
         <p class="foot">console.log lines, one bookmark each. Showing {number.format(Math.min(shown, total))} of {number.format(total)}.</p>
       {:else if run.state !== "running"}
         <p class="foot">
-          {#if tab === "changes" && run.unchanged > 0}{`${number.format(run.unchanged)} unchanged · `}{/if}Nothing is written until you apply.{#if run.errors.length > 0}
+          {#if tab === "changes" && run.unchanged > 0}{`${number.format(run.unchanged)} unchanged · `}{/if}Nothing changes until you apply.{#if run.errors.length > 0}
             Apply skips bookmarks with errors.{/if}
         </p>
       {/if}

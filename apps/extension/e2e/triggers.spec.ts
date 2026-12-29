@@ -550,7 +550,7 @@ test.describe("save rules", () => {
     await restartBackground(extensionPage, stopServiceWorker);
     await expect.poll(() => tagsByTitle(withStore)).toEqual({ Saved: ["late"], Twice: [] });
     await expect.poll(async () => (await runRecord(withStore, second))?.failures).toEqual(["interrupted"]);
-    expect(await runRecord(withStore, second)).toMatchObject({ last: { trigger: "save", outcome: "failed", message: "The browser stopped the run before it finished, twice" } });
+    expect(await runRecord(withStore, second)).toMatchObject({ last: { trigger: "save", outcome: "failed", message: "The browser stopped the run twice before it finished" } });
     await expect.poll(() => withStore(async (store) => (await store.db.meta.where("key").startsWith("ruleSave:").toArray()).length, null)).toBe(0);
     await restartBackground(extensionPage, stopServiceWorker);
     await settle();
@@ -785,7 +785,7 @@ test.describe("scheduled rules", () => {
     await expect.poll(async () => (await runRecord(withStore, rule))?.failures).toEqual(["interrupted"]);
     await settle();
     expect(await ruleGroups(withStore, rule)).toHaveLength(1);
-    expect(await runRecord(withStore, rule)).toMatchObject({ last: { outcome: "failed", message: "The browser stopped the run before it finished, twice" } });
+    expect(await runRecord(withStore, rule)).toMatchObject({ last: { outcome: "failed", message: "The browser stopped the run twice before it finished" } });
     expect((await runRecord(withStore, rule))?.due).toBeGreaterThan(Date.now());
   });
 
@@ -802,7 +802,7 @@ test.describe("scheduled rules", () => {
     const manager = await openManager();
     await manager.goto(`${manager.url()}?view=rules`);
     await expect(ruleRuns(manager, "Sweeper")).toHaveText("Hourly · All");
-    await expect(ruleStatus(manager, "Sweeper")).toHaveText("just now · wrote nothing: It would remove 51 bookmarks; automatic runs remove at most 50");
+    await expect(ruleStatus(manager, "Sweeper")).toHaveText("just now · changed nothing: It would remove 51 bookmarks; automatic runs remove at most 50");
   });
 
   test("a scheduled run of a rule that reads suggestedTags over more than 200 bookmarks says the suggestions weren't read, and the editor says so before a test", async ({ extensionPage, openManager, serviceWorker, withStore }) => {
@@ -815,11 +815,11 @@ test.describe("scheduled rules", () => {
     await expect.poll(async () => (await runRecord(withStore, rule))?.last).toMatchObject({ outcome: "applied", changed: 0, suggestNote: "limit" });
     const manager = await openManager();
     await manager.goto(`${manager.url()}?view=rules`);
-    await expect(ruleStatus(manager, "Auto-tag")).toHaveText("just now · 0 changed · Suggested tags weren't read: the run covers more than 200 bookmarks");
+    await expect(ruleStatus(manager, "Auto-tag")).toHaveText("just now · 0 changed · No suggested tags: the run covers more than 200 bookmarks");
     await manager.goto(manager.url().replace(/(\?.*)?$/, `?view=rules&rule=${rule}`));
-    await expect(manager.locator(".state-text")).toHaveText("Runs over more than 200 bookmarks read no suggested tags, so on All this rule gets none.");
+    await expect(manager.locator(".state-text")).toHaveText("Suggested tags only work on up to 200 bookmarks at a time, so this rule won't get any on All.");
     await manager.getByRole("button", { name: /^Test/ }).click();
-    await expect(manager.getByRole("region", { name: "Test results" }).locator(".facts")).toHaveText(/^201 checked · 201 unchanged · \d+ (ms|s) · Suggested tags weren't read: the run covers more than 200 bookmarks$/);
+    await expect(manager.getByRole("region", { name: "Test results" }).locator(".facts")).toHaveText(/^201 checked · 201 unchanged · \d+ (ms|s) · No suggested tags: the run covers more than 200 bookmarks$/);
   });
 
   test("a scheduled run leaves a bookmark whose new address is on another site as it was and says why, and Run rule… moves it", async ({ extensionPage, openManager, serviceWorker, storedBookmarks, withStore }) => {
@@ -840,7 +840,7 @@ test.describe("scheduled rules", () => {
     expect((await runRecord(withStore, rule))?.last).toMatchObject({ outcome: "applied", changed: 1, offSite: 1 });
     const manager = await openManager();
     await manager.goto(`${manager.url()}?view=rules`);
-    await expect(ruleStatus(manager, "Mover")).toContainText("1 skipped: automatic runs don't move an address to another site");
+    await expect(ruleStatus(manager, "Mover")).toContainText("1 skipped: automatic runs can't move a bookmark to another site");
 
     const svelte = (await storedBookmarks()).find((bookmark) => bookmark.title === "Svelte")?.id as string;
     expect(await send(extensionPage, { type: "ruleRun", rule, ids: [svelte], view: { type: "all" } })).toMatchObject({ status: "applied", changed: 1, moved: 1 });
@@ -1173,7 +1173,7 @@ test.describe("Run rule…", () => {
     const manager = await openManager();
     const status = manager.getByRole("status");
     await expect(status).toHaveText("3,000 bookmarks", { timeout: 60_000 });
-    await expect(manager.getByText(/Results fill in as it goes\./)).toHaveCount(0);
+    await expect(manager.getByText(/More results will show up as it goes\./)).toHaveCount(0);
     const tagged = (tag: string) => withStore(async (store, tag) => (await store.db.bookmarks.toArray()).filter((row) => row.tags.includes(tag)).length, tag);
     /** Makes the next engine build the index again: the marker a stopped engine leaves marks its files damaged. */
     const rebuild = async () => {
@@ -1183,11 +1183,11 @@ test.describe("Run rule…", () => {
 
     await rebuild();
     await manager.reload();
-    await expect(manager.getByText(/Results fill in as it goes\./)).toBeVisible();
+    await expect(manager.getByText(/More results will show up as it goes\./)).toBeVisible();
     // Holding the bookmarks store stalls the build at its next chunk, and holds back the records the heading's count reads.
     await holdWrites(extensionPage);
     await expect(status).not.toHaveText("3,000 bookmarks");
-    await expect(manager.getByText(/Results fill in as it goes\./)).toBeVisible();
+    await expect(manager.getByText(/More results will show up as it goes\./)).toBeVisible();
     await expect(manager.locator(".first-run, .list .empty, .list .empty-search")).toHaveCount(0);
     await listMenu(manager, "Run rule…");
     await releaseWrites(extensionPage);
@@ -1199,9 +1199,9 @@ test.describe("Run rule…", () => {
 
     await rebuild();
     await manager.getByRole("combobox", { name: "Search bookmarks" }).fill("deep");
-    await expect(manager.getByText(/Results fill in as it goes\./)).toBeVisible();
+    await expect(manager.getByText(/More results will show up as it goes\./)).toBeVisible();
     await holdWrites(extensionPage);
-    await expect(manager.getByText(/Results fill in as it goes\./)).toBeVisible();
+    await expect(manager.getByText(/More results will show up as it goes\./)).toBeVisible();
     await listMenu(manager, "Run rule…");
     await manager.getByRole("menu", { name: "Run rule · every match once indexing finishes" }).getByRole("menuitem", { name: "Deeper" }).click();
     await expect(bar(manager)).toContainText("Running Deeper on every match once indexing finishes…");
@@ -1337,7 +1337,7 @@ test.describe("the rules list's own controls", () => {
 
     await (await runNow("Marker")).click();
     const ask = manager.getByRole("dialog", { name: "Run “Marker” on 16 bookmarks?" });
-    await expect(ask).toContainText("It runs on All now, as one History entry with Undo.");
+    await expect(ask).toContainText("It runs on All now. You can undo the whole run.");
     await expect(ask.getByRole("button", { name: "Cancel" })).toBeFocused();
     await manager.keyboard.press("Enter");
     await expect(ask).toHaveCount(0);
@@ -1405,7 +1405,7 @@ test.describe("the rules list's own controls", () => {
     await menu.getByRole("menuitem", { name: "Delete" }).click();
     const dialog = manager.getByRole("dialog", { name: "Delete “Doomed”?" });
     await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
-    await expect(dialog).toContainText("What it already changed stays. History keeps its runs.");
+    await expect(dialog).toContainText("Changes it already made will stay, and so will its runs in History.");
     await manager.keyboard.press("Enter");
     await expect(dialog).toHaveCount(0);
     expect(await stored(withStore, doomed)).toMatchObject({ deleted: false });
@@ -1669,7 +1669,7 @@ test.describe("the rule editor's trigger", () => {
     await choose(manager, "Repeats", "Weekly");
     await expect(manager.getByText("Runs weekly on All.")).toBeVisible();
     await pill(manager, "On").click();
-    await expect(manager.getByRole("menu", { name: "On · tests and scheduled runs" })).toBeVisible();
+    await expect(manager.getByRole("menu", { name: "On · for tests and scheduled runs" })).toBeVisible();
     await manager.getByRole("menuitemradio", { name: /^web \d/ }).click();
     await expect.poll(storedRule).toMatchObject({ trigger: { type: "schedule", everyMinutes: 7 * 24 * 60, view: { type: "tag", tag: "web" } } });
     await expect(manager.getByText("Runs weekly on “web”.")).toBeVisible();
@@ -1720,8 +1720,8 @@ test.describe("the rule editor's trigger", () => {
     const groups = async () => (await withStore(async (store) => (await store.db.groups.toArray()).length, null)) as number;
     const manager = await openManager();
     for (const [id, header] of [
-      [saver, "On · tests only; saves run on the page saved"],
-      [manual, "On · tests only"],
+      [saver, "On · for tests only; on save, it runs on the page you save"],
+      [manual, "On · for tests only"],
     ] as const) {
       const before = await stored(id);
       const written = await groups();
@@ -1901,7 +1901,7 @@ test.describe("site access", () => {
       await manager.goto(`${manager.url()}?view=rules&rule=${rule}`);
       await expect(pill(manager, "Network")).toHaveAccessibleName(/^Network On/);
       await expect(pill(manager, "Network")).toHaveAccessibleDescription("Without access to all sites");
-      await expect(manager.getByText("Without it, some sites answer with an error.")).toBeVisible();
+      await expect(manager.getByText("Without access to all sites, requests to some sites will fail.")).toBeVisible();
       await expect(manager.getByRole("button", { name: "Allow access to all sites" })).toBeVisible();
       await manager.keyboard.press("Escape");
       await expect(ruleStatus(manager, "Status")).toHaveText("Needs access to all sites");
@@ -1951,7 +1951,7 @@ test.describe("site access", () => {
       await expect(pill(manager, "Network")).toHaveAccessibleName(/^Network On/);
       await expect(pill(manager, "Network")).toHaveAccessibleDescription("");
       await expect(manager.getByRole("button", { name: "Allow access to all sites" })).toHaveCount(0);
-      await expect(manager.getByText("Can send what it reads to any public address.")).toBeVisible();
+      await expect(manager.getByText("This rule can send anything it reads to any public address.")).toBeVisible();
       await choose(manager, "Network", "Off");
       await expect.poll(() => hasSiteAccess(extensionPage, SITE_ACCESS.origins)).toBe(false);
     });
@@ -2107,14 +2107,14 @@ test.describe("site access", () => {
         const manager = await openManager();
         await manager.goto(`${manager.url()}?view=rules&rule=${rule}`);
         await choose(manager, "Network", "On");
-        const dialog = manager.getByRole("dialog", { name: "Let rules read every site's responses?" });
+        const dialog = manager.getByRole("dialog", { name: "Let rules read responses from all sites?" });
         await expect(dialog).toBeVisible();
-        await expect(dialog).toContainText("Check links already has this access. This lets your rules with Network use it too.");
+        await expect(dialog).toContainText("Check links already has access to all sites. This lets rules with Network on use it too.");
         await dialog.getByRole("button", { name: "Cancel" }).click();
         await expect(dialog).toHaveCount(0);
         await expect(pill(manager, "Network")).toHaveAccessibleName(/^Network On/);
         await expect(pill(manager, "Network")).toHaveAccessibleDescription("Without access to all sites");
-        await expect(manager.getByText("Check links has this access, but your rules don't use it yet. Without it, some sites answer with an error.")).toBeVisible();
+        await expect(manager.getByText("Check links has access to all sites, but your rules don't use it yet. Without it, requests to some sites will fail.")).toBeVisible();
         expect(await siteGrant(withStore)).toEqual({ rules: false, at: 0 });
         const { bookmark } = await send<{ bookmark: { id: string } }>(extensionPage, { type: "save", address: "https://example.com/a", title: "A" });
         const gated = await send<{ results: { result: unknown }[] }>(extensionPage, { type: "ruleDryRun", rule, source: readsRule(server.url), ids: [bookmark.id] });
@@ -2138,8 +2138,8 @@ test.describe("site access", () => {
       await manager.goto(`${manager.url()}?view=rules`);
       await expect(ruleStatus(manager, "Status")).toHaveText("Needs access to all sites");
       await ruleRow(manager, "Status").getByRole("button", { name: "Allow" }).click();
-      const dialog = manager.getByRole("dialog", { name: "Let rules read every site's responses?" });
-      await expect(dialog).toContainText("Check links already has this access.");
+      const dialog = manager.getByRole("dialog", { name: "Let rules read responses from all sites?" });
+      await expect(dialog).toContainText("Check links already has access to all sites.");
       await dialog.getByRole("button", { name: "Allow" }).click();
       await expect(ruleStatus(manager, "Status")).not.toHaveText(/access to all sites/);
       await expect.poll(() => siteGrant(withStore)).toEqual({ rules: true, at: expect.any(Number) });
@@ -2155,10 +2155,10 @@ test.describe("site access", () => {
       const manager = await openManager();
       await manager.goto(`${manager.url()}?view=rules&rule=${rule}`);
       await expect(pill(manager, "Network")).toHaveAccessibleDescription("Without access to all sites");
-      await expect(manager.getByText("Saving tabs with page text has this access, but your rules don't use it yet. Without it, some sites answer with an error.")).toBeVisible();
+      await expect(manager.getByText("Saving tabs with page text has access to all sites, but your rules don't use it yet. Without it, requests to some sites will fail.")).toBeVisible();
       await manager.getByRole("button", { name: "Allow access to all sites" }).click();
-      const dialog = manager.getByRole("dialog", { name: "Let rules read every site's responses?" });
-      await expect(dialog).toContainText("Saving tabs with page text already has this access. This lets your rules with Network use it too.");
+      const dialog = manager.getByRole("dialog", { name: "Let rules read responses from all sites?" });
+      await expect(dialog).toContainText("Saving tabs with page text already has access to all sites. This lets rules with Network on use it too.");
       await dialog.getByRole("button", { name: "Cancel" }).click();
       expect(await siteGrant(withStore)).toEqual({ rules: false, at: 0 });
       await expect(pill(manager, "Network")).toHaveAccessibleDescription("Without access to all sites");

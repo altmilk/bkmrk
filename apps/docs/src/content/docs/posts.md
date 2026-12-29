@@ -7,7 +7,7 @@ Save a post from X, Bluesky, Mastodon, Threads, Reddit, Hacker News, LinkedIn, o
 
 ## What bkmrk reads
 
-| Detail | What it holds |
+| Detail | What it is |
 |---|---|
 | Author | the name and handle; for a repost, the person who wrote it, not who reposted it |
 | Text | the post's text, at most 24,000 characters |
@@ -16,7 +16,7 @@ Save a post from X, Bluesky, Mastodon, Threads, Reddit, Hacker News, LinkedIn, o
 | Quote | the author and text of the post it quotes |
 | Reply | the handle it replies to |
 | Counts | replies, reposts, likes, and views, as the page showed them |
-| Media | how many images and videos it holds, and their alt text |
+| Media | how many images and videos it has, and their alt text |
 
 bkmrk reads only what the open tab shows. It doesn't scroll, click, or load anything, and asks no site for data. It skips ads.
 
@@ -46,7 +46,7 @@ Then click "Save 14 posts". Each post becomes its own bookmark, titled with its 
 - One **Undo** removes all the new bookmarks.
 - One save takes at most 2,000 posts.
 
-Stack Exchange question pages don't offer this, unless you [showed bkmrk](#showing-bkmrk-a-post) the site's posts.
+Stack Exchange question pages don't offer this, unless you [picked a post](#picking-a-post) on that site.
 
 ## Collecting as you scroll
 
@@ -54,26 +54,26 @@ Many sites load more posts as you scroll. To save those too:
 
 1. In the **Save posts** panel, turn on **Keep collecting as I scroll** and click **Start collecting**.
 2. Scroll the page. A line at the bottom counts the posts: "bkmrk · collecting posts · 87".
-3. Click the toolbar button, then **Stop and save**. **Cancel**, or <kbd>Esc</kbd> in the page, drops the posts.
+3. Click the toolbar button, then **Stop and save**. **Cancel**, or <kbd>Esc</kbd> in the page, stops without saving them.
 
 Reloading the page, leaving the site, or closing the tab before you save loses the posts. Closing the popup doesn't.
 
-Opening a post or a profile in the same tab pauses collecting. Go back to where you started to continue. Collecting stops by itself after 30 minutes or 2,000 posts, and holds the posts until you save them.
+Opening a post or a profile in the same tab pauses collecting. Go back to where you started to continue. Collecting stops by itself after 30 minutes or 2,000 posts, and bkmrk keeps the posts until you save them.
 
 The page can tell that bkmrk is running and can read the line, which only counts the page's own posts. It learns nothing about your library.
 
-## Showing bkmrk a post
+## Picking a post
 
-When bkmrk misses the posts on a page, you can point one out:
+When bkmrk misses the posts on a page, you can show it one:
 
-1. In the popup, click **Show bkmrk a post**, or **Not these? Show bkmrk a post** in the **Save posts** panel. Then click **Pick a post**.
+1. In the popup, click **Pick a post**, or **Not these? Pick a post** in the **Save posts** panel. Then click **Start**.
 2. Click a post on the page. bkmrk outlines every post like it.
-3. Click the toolbar button. If the outline is too small or too big, use **Wider** or **Narrower**.
+3. Click the toolbar button. If the outline is too small or too big, use **Bigger** or **Smaller**.
 4. Choose a collection and tags, and click "Save 8 posts".
 
 <kbd>Esc</kbd> in the page or **Cancel** in the popup ends it without saving. bkmrk can't pick posts inside a frame, a page embedded in another page.
 
-From then on, bkmrk finds posts on that site by itself. It remembers how the site builds a post, not what any post says, and keeps that on this device. **Taught sites** in Settings lists these sites, and **Remove** forgets one. A JSON export includes them.
+From then on, bkmrk finds posts on that site by itself. It remembers how the site builds a post, not what any post says, and keeps that on this device. **Post sites** in Settings lists these sites, and **Remove** forgets one. A JSON export includes them.
 
 ## Search
 

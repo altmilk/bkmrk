@@ -1,6 +1,6 @@
 ---
 title: Safeguards
-description: "What keeps a rule from damaging your library: tests, whole runs, your edits winning, the removal limit, pausing, and Undo."
+description: "What keeps a rule from damaging your library: tests, all-or-nothing runs, your edits, the removal limit, pausing, and Undo."
 ---
 
 ## Test before you apply
@@ -9,9 +9,9 @@ description: "What keeps a rule from damaging your library: tests, whole runs, y
 
 **Apply** runs the rule again. A rule that reads the clock or `Math.random()` can make other changes than the test showed.
 
-## Whole runs
+## All or nothing
 
-A run writes all of its changes or none of them. It writes nothing if you cancel it, if the rule's code or permissions change while it runs, if the rule times out on 3 bookmarks in a row, or if the run goes past its [time budget](/rules/limits/#stopping-a-whole-run).
+A run makes all of its changes or none of them. It changes nothing if you cancel it, if the rule's code or permissions change while it runs, if the rule times out on 3 bookmarks in a row, or if the run goes past its [time budget](/rules/limits/#stopping-a-whole-run).
 
 A rule's changes never start other rules.
 
@@ -29,7 +29,7 @@ An automatic run never moves a bookmark to another site. It skips a bookmark who
 
 ## The removal limit
 
-An automatic run that would remove more than 50 bookmarks writes nothing and counts as a failure. A rule's scheduled runs together remove at most 50 bookmarks in 24 hours. A run that would pass that writes nothing and tries again next time, without counting as a failure. Archiving isn't removing.
+An automatic run that would remove more than 50 bookmarks changes nothing and counts as a failure. A rule's scheduled runs together remove at most 50 bookmarks in 24 hours. A run that would go over that changes nothing and tries again next time, without counting as a failure. Archiving isn't removing.
 
 ## Pausing after failures
 

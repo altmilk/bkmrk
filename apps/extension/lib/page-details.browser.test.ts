@@ -2303,5 +2303,6 @@ describe("a discussion never replaces a more specific reading", () => {
     }
     // Most of these also read as discussions, which the posts their addresses name replace.
     expect(threads).toBeGreaterThan(9);
-  });
+    // Reads dozens of pages.
+  }, 60_000);
 });

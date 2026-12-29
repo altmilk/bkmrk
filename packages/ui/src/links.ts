@@ -19,8 +19,8 @@ export type LinkOutcomeInfo =
 /** Why link checks that are on don't run. */
 export function pausedChecks(consent: "missing" | "unavailable"): string {
   return consent === "missing"
-    ? "Link checks are paused. They send your bookmarks' addresses to their sites, so they need your consent in Firefox."
-    : "Link checks don't run: they send your bookmarks' addresses, and this Firefox can't ask for your consent.";
+    ? "Link checks are paused. They send your bookmarks' addresses to their sites, so Firefox needs your consent first."
+    : "Link checks can't run. They send your bookmarks' addresses, and this version of Firefox can't ask for your consent.";
 }
 
 export type LinkStatus = "unchecked" | "ok" | "pending" | "broken" | "moved" | "unknown" | "redirects" | "skipped";
@@ -54,7 +54,7 @@ export interface LinkSummary {
   running: boolean;
 }
 
-export const REDIRECTS_FINDING = "Redirects elsewhere. bkmrk doesn't follow redirects.";
+export const REDIRECTS_FINDING = "Redirects to another address. bkmrk doesn't follow redirects.";
 
 export function shortAddress(address: string): string {
   try {
@@ -81,19 +81,19 @@ export function linkFinding(link: LinkInfo, now = Date.now()): string {
     case "unchecked":
       return "Not checked yet";
     case "skipped":
-      return outcome?.type === "skipped" && outcome.why === "number" ? "Not checked: address by number" : "Not checked: local address";
+      return outcome?.type === "skipped" && outcome.why === "number" ? "Not checked: numeric address" : "Not checked: local address";
     case "ok":
-      return link.variant === undefined ? "Answers" : `Answers at ${shortAddress(link.variant)}`;
+      return link.variant === undefined ? "Works" : `Works at ${shortAddress(link.variant)}`;
     case "moved":
       return `Moved to ${shortAddress(link.finalAddress ?? "")}`;
     case "redirects":
       return REDIRECTS_FINDING;
     case "pending":
-      return `${outcomeWords(outcome)} on ${rowDate(link.checkedAt ?? now, now)} · checking again on another day`;
+      return `${outcomeWords(outcome)} on ${rowDate(link.checkedAt ?? now, now)} · bkmrk will check again on another day`;
     case "broken":
       if (outcome?.type === "replaced") return outcome.why === "home" ? "Now redirects to the home page" : outcome.why === "site" ? `Now redirects to ${shortAddress(link.finalAddress ?? "")}` : `Domain parked or for sale${since}`;
-      if (outcome?.type === "unreachable") return `No longer answers${since}`;
-      if (outcome?.type === "soft404") return `Shows a not-found page${since}`;
+      if (outcome?.type === "unreachable") return `Not responding${since}`;
+      if (outcome?.type === "soft404") return `Shows a “not found” page${since}`;
       return `Gone${since}`;
     case "unknown":
       return outcomeWords(outcome);
@@ -104,7 +104,7 @@ function outcomeWords(outcome: LinkOutcomeInfo | undefined): string {
   switch (outcome?.type) {
     case undefined:
     case "ok":
-      return "Answers";
+      return "Works";
     case "gone":
       return outcome.status === 410 ? "Gone" : "Not found";
     case "moved":
@@ -112,22 +112,22 @@ function outcomeWords(outcome: LinkOutcomeInfo | undefined): string {
     case "replaced":
       return outcome.why === "parked" ? "Domain parked or for sale" : outcome.why === "home" ? "Redirects to the home page" : "Redirects to another site";
     case "soft404":
-      return "Shows a not-found page";
+      return "Shows a “not found” page";
     case "signin":
       return outcome.status === 404 ? "Not found, or private" : "Needs sign-in";
     case "blocked":
-      return "The site turned the check away";
+      return "The site blocked the check";
     case "error":
-      return outcome.status >= 500 ? `Server error ${outcome.status}` : `Unexpected answer ${outcome.status}`;
+      return outcome.status >= 500 ? `Server error ${outcome.status}` : `Unexpected response ${outcome.status}`;
     case "unreachable":
       if (outcome.barred === true) return "Your browser may not let bkmrk check this site";
-      return outcome.timeout === true ? "No answer in time" : outcome.https === true ? "No answer over https" : "No answer";
+      return outcome.timeout === true ? "The site took too long to respond" : outcome.https === true ? "No response over https" : "No response";
     case "redirect":
-      return "Redirects where bkmrk won't follow";
+      return "Redirects to an address bkmrk won't follow";
     case "redirects":
       return REDIRECTS_FINDING;
     case "skipped":
-      return outcome.why === "number" ? "Not checked: address by number" : "Not checked: local address";
+      return outcome.why === "number" ? "Not checked: numeric address" : "Not checked: local address";
   }
 }
 

@@ -98,7 +98,7 @@ export function readPinboardJson(text: string): ParsedImport {
   } catch {
     throw new ImportError("The file isn't valid JSON.");
   }
-  if (!Array.isArray(posts)) throw new ImportError("The file isn't a Pinboard export: it doesn't hold a list of bookmarks.");
+  if (!Array.isArray(posts)) throw new ImportError("The file isn't a Pinboard export: it doesn't have a list of bookmarks.");
   const items: ImportItem[] = [];
   let unreadable = 0;
   const string = (value: unknown) => (typeof value === "string" ? value : "");

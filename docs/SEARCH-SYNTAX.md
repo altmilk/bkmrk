@@ -24,7 +24,7 @@ spaces.
 | Example | Matches |
 |---|---|
 | `sourdough rye` | bookmarks with both words |
-| `"rye flour"` | a quoted word holds spaces; it matches each of its words |
+| `"rye flour"` | quotes group words into one term; it matches each of them |
 | `-soup` | bookmarks without the word `soup` |
 
 A plain word at the end of the query also matches longer words it starts: `rye`
@@ -195,7 +195,7 @@ bookmarks than the search you typed.
 A saved search stores collection names as text. After you rename a collection,
 `in:` with the old name shows the `No collection named` problem. If the
 collection a search was saved in is deleted, or no bookmark has its tag
-anymore, a note says so and offers to save it on All bookmarks.
+anymore, a note says so and offers to make it search all bookmarks.
 
 Select all and the bulk actions cover everything the saved search lists. Text you
 type on top doesn't narrow them, because ticks stay while the search changes.

@@ -31,7 +31,10 @@ export function permissionsKey(permissions: readonly string[]): string {
   return [...new Set(permissions)].sort().join(" ");
 }
 
-/** Changes with every write of the field and every delete or restore of the record. */
+/**
+ * Changes with every write of the field and every delete or restore of the record. Compared as strings, a field's
+ * versions are in the order of those writes; a field never written comes first.
+ */
 export function fieldVersion(record: { stamps: Partial<Record<string, Stamp>> }, field: string): string {
   return `${record.stamps[field] ?? ""} ${record.stamps.deleted ?? ""}`;
 }

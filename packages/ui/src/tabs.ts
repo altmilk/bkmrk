@@ -15,7 +15,7 @@ export function tabsQuestion(count: number): string {
 }
 
 export const TABS_TEXT_LABEL = "With page text";
-export const TABS_TEXT_NOTE = "Saves each tab's text, signed-in pages too. The browser asks for access to all sites for this save.";
+export const TABS_TEXT_NOTE = "Saves the text of each tab, including pages you're signed in to. Your browser will ask to give bkmrk access to all sites for this save.";
 
 export function tabsReadText({ read, unread }: TabsRead): string {
   if (unread === 0) return `Text from ${tabs(read)}`;
@@ -25,7 +25,7 @@ export function tabsReadText({ read, unread }: TabsRead): string {
 
 export const TABS_READING = "Reading page text…";
 
-export const TABS_TEXT_REFUSED = "Page text not saved without access to all sites.";
+export const TABS_TEXT_REFUSED = "Page text wasn't saved, because bkmrk didn't get access to all sites.";
 
 export function tabsSkippedText(result: TabsSaved): string {
   return [
@@ -49,7 +49,7 @@ export function tabsUnsavedText(reason: TabsUnsaved): string {
     case "denied":
       return "bkmrk needs access to your tabs to save them.";
     case "replaced":
-      return "A newer Save all tabs replaced this one.";
+      return "You started another Save all tabs, so this one stopped.";
     case "timeout":
       return "Save all tabs timed out. Try again.";
     case "interrupted":

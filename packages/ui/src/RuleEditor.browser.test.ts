@@ -90,6 +90,6 @@ test.each([["another rule", "second"], ["the list of rules", undefined]])("allow
 
 test("declining it writes nothing and says why", async () => {
   answer(false);
-  await vi.waitFor(() => expect(said).toEqual(["Couldn't turn Network on. A rule needs your consent in Firefox before it can send data."]));
+  await vi.waitFor(() => expect(said).toEqual(["Couldn't turn Network on. Firefox needs your consent before a rule can send data."]));
   expect(written).toEqual([]);
 });

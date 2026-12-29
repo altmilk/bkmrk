@@ -29,5 +29,5 @@ export function takeImportMark(): ImportMark | undefined {
 }
 
 export function importLeftText(mark: ImportMark): string {
-  return mark === "held" ? "Import canceled. Nothing was imported" : "The import was interrupted. The history shows whether it finished";
+  return mark === "held" ? "Import canceled. Nothing was imported" : "The import was interrupted. Check History to see if it finished";
 }

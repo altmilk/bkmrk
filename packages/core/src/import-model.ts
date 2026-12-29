@@ -97,15 +97,15 @@ const grouped = (count: number) => String(count).replace(/\B(?=(\d{3})+$)/g, ","
 
 export function tooMany(what: "items" | "folders" | "rules" | "searches"): ImportError {
   const noun = what === "items" ? "bookmarks" : what === "searches" ? "saved searches" : what;
-  return new ImportError(`The file holds more than ${grouped(IMPORT_LIMITS[what])} ${noun}, the most bkmrk imports at once.`);
+  return new ImportError(`The file has more than ${grouped(IMPORT_LIMITS[what])} ${noun}, the most bkmrk can import at once.`);
 }
 
 export function tooLarge(what: "file" | "content"): ImportError {
-  return new ImportError(what === "file" ? `The file is larger than ${IMPORT_LIMITS.bytes / 1024 / 1024} MB, the most bkmrk imports at once.` : "The file holds more than bkmrk imports at once.");
+  return new ImportError(what === "file" ? `The file is larger than ${IMPORT_LIMITS.bytes / 1024 / 1024} MB, the most bkmrk can import at once.` : "The file has more than bkmrk can import at once.");
 }
 
 export function itemTooLarge(): ImportError {
-  return new ImportError(`A bookmark in the file is larger than ${IMPORT_LIMITS.itemLength / 1024 / 1024} MB, the most bkmrk imports for one.`);
+  return new ImportError(`A bookmark in the file is larger than ${IMPORT_LIMITS.itemLength / 1024 / 1024} MB, the most bkmrk can import for one.`);
 }
 
 export function importLength(value: ImportItem | ImportFolder | ImportRule | ImportSearch): number {

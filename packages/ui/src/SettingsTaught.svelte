@@ -42,13 +42,13 @@
   }
 </script>
 
-<p class="intro">Sites where you showed bkmrk what a post looks like.</p>
+<p class="intro">Sites where you picked a post. bkmrk finds the posts there on its own now.</p>
 {#if failed === "read"}
-  <p class="problem">Couldn't read the taught sites.</p>
+  <p class="problem">Couldn't load your post sites.</p>
 {:else if taught === undefined}
   <p class="hint" role="status">Loading…</p>
 {:else if taught.length === 0}
-  <p class="empty">None yet. On a site bkmrk can't read, choose Show bkmrk a post in the popup.</p>
+  <p class="empty">None yet. If bkmrk misses the posts on a site, choose Pick a post in the popup.</p>
 {:else}
   <ul>
     {#each taught as site (site.host)}
@@ -56,7 +56,7 @@
         <div class="text">
           <SiteIcon src={undefined} site={site.host} />
           <span class="host">{site.host}</span>
-          <span class="when">Taught {dayText(site.taught)}</span>
+          <span class="when">Added {dayText(site.taught)}</span>
         </div>
         <div class="control">
           <button type="button" class="btn sm" aria-label={`Remove ${site.host}`} disabled={removing.has(site.host)} onclick={(event) => !repeatedClick(event) && void forget(site.host)}>Remove</button>
@@ -65,7 +65,7 @@
     {/each}
   </ul>
   {#if failed === "remove"}<p class="problem" role="status">Couldn't remove the site.</p>{/if}
-  <p class="fact"><Icon name="info" size={16} />Remove makes bkmrk forget the site. Saved posts stay.</p>
+  <p class="fact"><Icon name="info" size={16} />If you remove a site, the posts you saved from it stay.</p>
 {/if}
 
 <style>

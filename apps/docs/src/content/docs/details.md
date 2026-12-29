@@ -119,7 +119,7 @@ It keeps one answer: the one you linked to, or else the accepted one, or else th
 
 A discussion is a thread's own page: a Lobsters story, a GitHub issue, or a topic on Flarum and many other forums. Save it from its first page, since later pages don't show the opening post.
 
-The details hold the opening post, up to 10,000 characters. The replies are in the page text. For a thread about a link, the details name only the linked site.
+The details include the opening post, up to 10,000 characters. The replies are in the page text. For a thread about a link, the details name only the linked site.
 
 A Hacker News story or a post on a social site saves as a [post](/posts/).
 
@@ -142,7 +142,7 @@ bkmrk leaves out personal details:
 - A home or a vacation rental keeps its city, region, and country, with no street, postal code, or phone.
 - A job keeps no street address and no recruiter's or hiring manager's name or contact details.
 
-A description is kept as the page writes it, so it can hold anything the page put there.
+bkmrk keeps a description as the page wrote it, so it can include anything the page put there.
 
 ## Recipe exports
 
@@ -152,4 +152,4 @@ To export one recipe for [Cooklang](https://cooklang.org), choose **Cooklang** u
 
 ## Rules
 
-A rule can read a bookmark's details as `bookmark.details`, its type as `bookmark.type`, and its wider kinds as `bookmark.kinds`. It can't change them. The [File by type](/rules/recipes/#file-by-type) recipe files recipes and products into collections and tags articles, papers, videos, and movies. The [Rule API reference](/rules/reference/) lists every field.
+A rule can read a bookmark's details as `bookmark.details`, its type as `bookmark.type`, and its wider kinds as `bookmark.kinds`. It can't change them. The [Organize by type](/rules/recipes/#organize-by-type) recipe puts recipes and products into collections and tags articles, papers, videos, and movies. The [Rule API reference](/rules/reference/) lists every field.

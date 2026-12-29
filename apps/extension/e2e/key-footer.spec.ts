@@ -47,7 +47,7 @@ test("the key footer shows the keys that work where focus is: the list, a bookma
   await expect(grid(manager)).toBeFocused();
   await expect
     .poll(() => pairs(manager))
-    .toEqual(["O Open", "S Star", "T Tag", "L File", "C Copy", "E Archive", "R Read", "N Note", "X Select", "Ctrl K All", "Ctrl Z Undo", "? Keys"]);
+    .toEqual(["O Open", "S Star", "T Tag", "L Collection", "C Copy", "E Archive", "R Read", "N Note", "X Select", "Ctrl K All", "Ctrl Z Undo", "? Keys"]);
 
   await manager.getByRole("region", { name: "Bookmark" }).getByRole("textbox", { name: "Title" }).focus();
   await expect.poll(() => pairs(manager)).toEqual(["Ctrl K All"]);
@@ -56,7 +56,7 @@ test("the key footer shows the keys that work where focus is: the list, a bookma
   await manager.keyboard.press("ArrowDown");
   await manager.keyboard.press("x");
   await expect(manager.getByRole("region", { name: "Selection" })).toBeVisible();
-  await expect.poll(() => pairs(manager)).toEqual(["C Copy", "Shift C Options", "D Download", "T Tag", "L File", "S Star", "E Archive", "# Remove", "Esc Clear", "Ctrl Z Undo", "? Keys"]);
+  await expect.poll(() => pairs(manager)).toEqual(["C Copy", "Shift C Options", "D Download", "T Tag", "L Collection", "S Star", "E Archive", "# Remove", "Esc Clear", "Ctrl Z Undo", "? Keys"]);
 
   await manager.getByRole("button", { name: "New collection" }).click();
   const dialog = manager.getByRole("dialog", { name: "New collection" });

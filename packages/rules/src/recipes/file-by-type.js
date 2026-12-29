@@ -1,6 +1,6 @@
 // Collections by kind; a collection inside another is a list of names, the top one first. Delete an entry to leave that kind alone.
 const COLLECTIONS = { recipe: "Recipes", product: "Wishlist" };
-// Tags by kind: "article" holds articles and papers, "video" videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart.
+// Tags by kind: "article" covers articles and papers, "video" covers videos and movies. A bookmark gets the tag of its most specific kind listed, so an entry for "paper" tags papers apart.
 const TAGS = { article: "to-read", video: "to-watch" };
 
 function pathOf(collection) {

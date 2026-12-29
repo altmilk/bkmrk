@@ -72,7 +72,7 @@
 {/snippet}
 
 <div class="start">
-  <p class="hint">A recipe becomes your rule, switched off. Test it, then turn it on.</p>
+  <p class="hint">Pick a recipe to get your own copy. It starts turned off, so you can test it first.</p>
   <button type="button" class="btn sm" {disabled} onclick={() => fileInput?.click()}><Icon name="file-up" size={14} />Open a rule file</button>
   <input class="visually-hidden" type="file" tabindex="-1" aria-hidden="true" accept=".json,application/json" bind:this={fileInput} onchange={() => void chosen()} />
 </div>

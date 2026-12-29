@@ -600,7 +600,7 @@ test.describe("saved searches", () => {
     await expect(note).toBeVisible();
     await expect(item(manager, "Cooked soup").locator(".count")).toHaveText("0");
     await expect.poll(() => titles(manager)).toEqual([]);
-    await manager.getByRole("button", { name: "Save it on All bookmarks" }).click();
+    await manager.getByRole("button", { name: "Make it search all bookmarks" }).click();
     await expect(note).toBeHidden();
     await expect.poll(() => titles(manager)).toEqual(["Lentil soup"]);
     await expect(item(manager, "Cooked soup").locator(".count")).toHaveText("1");
@@ -610,7 +610,7 @@ test.describe("saved searches", () => {
     await item(manager, "Baked").click();
     await expect.poll(() => titles(manager)).toEqual(["Sourdough bread"]);
     await send({ type: "renameTag", from: "baking", to: "bakes" });
-    await expect(manager.getByText("No bookmark has the tag “baking” this search was saved in.")).toBeVisible();
+    await expect(manager.getByText("This search was saved in the tag “baking”, but no bookmarks have that tag now.")).toBeVisible();
     await expect(item(manager, "Baked").locator(".count")).toHaveText("0");
   });
 });

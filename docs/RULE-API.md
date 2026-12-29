@@ -25,7 +25,7 @@ behavior.
 The function's one argument is a frozen copy of the bookmark. Assigning to it,
 or to anything inside it, throws a `TypeError`.
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `id` | string | The bookmark's id |
 | `address` | string | The normalized address, such as `https://example.com:8443/a/b?q=caf%C3%A9#top` |
@@ -40,9 +40,9 @@ or to anything inside it, throws a `TypeError`.
 | `params` | `[name, value][]` | The query's pairs, decoded, in address order: `[["q", "café"]]` |
 | `title` | string | The title |
 | `notes` | string | The notes |
-| `tags` | string[] | The tags, sorted. bkmrk stores tags lowercase; another device's tags arrive as it stored them |
-| `collections` | string[][] | Each collection that holds the bookmark, as the names from a top-level collection down to it, sorted: `[["Reading", "Later"], ["Work"]]`. Collections nest at most 32 deep; one that changes merged from several devices put deeper shows beside its ancestor at the 32nd level, so a path holds at most 32 names |
-| `text` | string | The page's readable text that bkmrk saved with the bookmark, a line per paragraph, with each code block's lines, indentation, and blank lines as the page shows them, between blank lines; a snippet's is each file's name on a line, then its code; or `""` when it holds none: the page had none, its capture hadn't finished when the rule ran, or the user removed it |
+| `tags` | string[] | The tags, sorted. bkmrk stores tags lowercase; tags from another device stay as that device stored them |
+| `collections` | string[][] | Each collection the bookmark is in, as the names from a top-level collection down to it, sorted: `[["Reading", "Later"], ["Work"]]`. Collections nest at most 32 deep; one that changes merged from several devices put deeper shows beside its ancestor at the 32nd level, so a path holds at most 32 names |
+| `text` | string | The page's readable text that bkmrk saved with the bookmark, a line per paragraph, with each code block's lines, indentation, and blank lines as the page shows them, between blank lines; a snippet's is each file's name on a line, then its code; or `""` when there is none: the page had none, its capture hadn't finished when the rule ran, or the user removed it |
 | `archived` | boolean | Whether the bookmark is archived |
 | `starred` | boolean | Whether the bookmark is starred |
 | `savedAt` | number | When the bookmark was saved, in milliseconds since the Unix epoch |
@@ -51,11 +51,11 @@ or to anything inside it, throws a `TypeError`.
 | `kinds` | string[] | `type`, then each more general kind it belongs to, as under Kinds, such as `["paper", "article"]` for a paper; `[]` without details |
 | `details` | object or `null` | The typed details, as described under Details, or `null`. A rule reads them and can't change them |
 | `suggestedTags` | `{ tag, score }[]` | Tags you already use that bkmrk suggests for the bookmark from your own library, at most 5, the highest `score` (from 0 to 1) first, never one of `tags`, as under Suggested tags; `[]` when the run doesn't read them or the library gives too little to go on |
-| `link` | object or `null` | What this browser's link checks last found at the address, while Check links is on: `{ status, checkedAt, finalAddress }`. `status` is `"ok"`, `"broken"` (checks on different days agree the page is gone), `"moved"` (they agree it now redirects to `finalAddress`), `"pending"` (a check found it gone or moved, and a check on another day must agree), `"unknown"` (the last check couldn't tell: the site asked for sign-in, turned the check away, had a server error, or didn't answer), `"redirects"` (the address redirects, and the checks don't follow redirects), or `"skipped"` (a local or private address, never checked); `checkedAt` is when the last check ran, in milliseconds since the Unix epoch; `finalAddress`, where present, is where the address now leads, its origin and path. Only with Follow redirects on do checks find `"moved"` and `finalAddress`. `null` while Check links is off and before the first check. Each browser checks on its own, so another device's rule run can read another value |
+| `link` | object or `null` | What this browser's link checks last found at the address, while Check links is on: `{ status, checkedAt, finalAddress }`. `status` is `"ok"`, `"broken"` (checks on different days agree the page is gone), `"moved"` (they agree it now redirects to `finalAddress`), `"pending"` (a check found it gone or moved, and a check on another day must agree), `"unknown"` (the last check couldn't tell: the site asked for sign-in, blocked the check, had a server error, or didn't respond), `"redirects"` (the address redirects, and the checks don't follow redirects), or `"skipped"` (a local or private address, never checked); `checkedAt` is when the last check ran, in milliseconds since the Unix epoch; `finalAddress`, where present, is where the address now leads, its origin and path. Only with Follow redirects on do checks find `"moved"` and `finalAddress`. `null` while Check links is off and before the first check. Each browser checks on its own, so another device's rule run can read another value |
 
 ## Suggested tags
 
-`suggestedTags` holds tags you already use that bkmrk suggests from your own library on this device, never a new tag. They come from the bookmarks whose title, page text, and details are most like this one's, from a tag most of the tagged bookmarks on its site carry (at least 3), from the page's own keywords that are already tags, and, weakly, from bookmarks of its type. A library with fewer than 5 tagged bookmarks suggests nothing. Every save rule's run reads them. A Test, Apply, Run rule, or scheduled run reads them when it covers at most 200 bookmarks and gives every bookmark `[]` when it covers more. Only a rule whose code holds the word `suggestedTags` reads them; any other sees `[]`. When a rule that reads them gets none because its run covers too many bookmarks, the search index is building, or the read failed, the run says why.
+`suggestedTags` has tags you already use that bkmrk suggests from your own library on this device, never a new tag. They come from the bookmarks whose title, page text, and details are most like this one's, from a tag most of the tagged bookmarks on its site carry (at least 3), from the page's own keywords that are already tags, and, weakly, from bookmarks of its type. A library with fewer than 5 tagged bookmarks suggests nothing. Every save rule's run reads them. A Test, Apply, Run rule, or scheduled run reads them when it covers at most 200 bookmarks and gives every bookmark `[]` when it covers more. Only a rule whose code holds the word `suggestedTags` reads them; any other sees `[]`. When a rule that reads them gets none because its run covers too many bookmarks, the search index is building, or the read failed, the run says why.
 
 ## Kinds
 
@@ -72,7 +72,7 @@ A type's `kinds` never loses or reorders a kind. When bkmrk adds a type that nar
 
 ## Details
 
-`details` holds the fields the page stated, and only those. Every field is
+`details` has only the fields the page gave. Every field is
 optional unless its table says otherwise, and text is plain text. Only a
 post's permalinks hold an address, each on the site that showed the post.
 
@@ -89,7 +89,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Article
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `headline` | string | The headline |
 | `description` | string | The page's summary |
@@ -102,7 +102,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Product
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `name` | string | The product's name |
 | `brand` | string | The brand |
@@ -120,7 +120,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Recipe
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `name` | string | The recipe's name |
 | `description` | string | The description |
@@ -140,7 +140,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Post
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `site` | string | `"x"`, `"bluesky"`, `"mastodon"`, `"threads"`, `"reddit"`, `"hackernews"`, `"linkedin"`, or `"other"`: the site that showed the post; always present |
 | `author` | `{ name, handle }` | The name the post shows and the handle without a leading `@`; always present, with `name` optional |
@@ -151,12 +151,12 @@ page. It also reads posts when you save a page's posts. Details come from:
 | `quoted` | `{ author, text, truncated, permalink }` | The post it quotes, one level deep; every field is optional |
 | `replyTo` | `{ handle, permalink }` | The post it replies to; both fields are optional |
 | `counts` | `{ replies, reposts, likes, views, readAt }` | The counts the page showed, and when bkmrk read them; every field is optional |
-| `media` | `{ images, videos, alt }` | How many images and videos it holds, and the alt text of those that have one |
+| `media` | `{ images, videos, alt }` | How many images and videos it has, and the alt text of those that have one |
 | `lang` | string | The language the page states for the text, as a BCP 47 tag |
 
 ### Video
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `channel` | string | The name of the channel or author that published it |
 | `duration` | number | Its length in seconds |
@@ -167,7 +167,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Repository
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `owner` | string | The owner's name, or a GitLab project's groups joined by `/`; always present |
 | `name` | string | The repository's name; always present |
@@ -184,7 +184,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Snippet
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `owner` | string | The owner's name or handle, as the page shows it |
 | `description` | string | The description |
@@ -199,11 +199,11 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Paper
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `title` | string | The work's title; always present |
 | `authors` | string[] | Its authors' names in the page's order, as the page writes them, such as `"Ferro, Ana"` or `"Ana Ferro"`; at most 50 |
-| `authorCount` | number | How many authors the page lists, when that is more than `authors` holds |
+| `authorCount` | number | How many authors the page lists, when that is more than `authors` has |
 | `venue` | string | The journal, the conference or proceedings, or the preprint server, such as `"arXiv"` |
 | `date` | string | When it was published, to the precision the page states: `"2017"`, `"2017-06"`, or `"2017-06-12"` |
 | `abstract` | string | The abstract with its line breaks |
@@ -215,7 +215,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Question
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `body` | `{ text, code }[]` | The question's text in blocks: paragraphs and lists as plain text with their line breaks, and code blocks with `code: true` and their lines and indentation; the bookmark's title is the question's title |
 | `truncated` | boolean | `true` when bkmrk cut the question's text to fit |
@@ -229,7 +229,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Discussion
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `body` | `{ text, code }[]` | The opening post's text in blocks, as a question's is; the bookmark's title is the thread's title |
 | `truncated` | boolean | `true` when bkmrk cut the opening post's text to fit |
@@ -244,7 +244,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Book
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `authors` | string[] | The authors' names; at most 10 |
 | `publisher` | string | The publisher |
@@ -262,7 +262,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Movie
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `kind` | string | `"movie"`, `"series"`, or `"episode"`; always present |
 | `series` | string | For an episode, the series' name; the bookmark's title is the work's own |
@@ -280,7 +280,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Podcast
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `kind` | string | `"episode"`, or `"show"` for a podcast's own page; always present |
 | `show` | string | For an episode, the show's name |
@@ -293,7 +293,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Music
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `kind` | string | `"album"` or `"track"`; always present |
 | `artists` | string[] | The artists' names; at most 10 |
@@ -307,7 +307,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Event
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `start` | string | When it starts, to the precision and in the UTC offset the page states, never converted: `"2026-12-12"` for a day, `"2026-12-12T19:30"` without an offset, `"2026-12-12T19:30-06:00"` or `"2026-12-12T19:30Z"` with one; always present |
 | `end` | string | When it ends, as `start`; never before `start` |
@@ -325,7 +325,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Place
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `kind` | string | `"restaurant"`, `"cafe"`, `"bar"`, `"hotel"`, `"shop"`, `"attraction"`, or `"other"`; always present |
 | `street` | string | The business's street address; never a home's |
@@ -342,7 +342,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### App
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `kind` | string | `"app"` or `"game"`; always present |
 | `developer` | string | The developer's name |
@@ -362,7 +362,7 @@ page. It also reads posts when you save a page's posts. Details come from:
 
 ### Job
 
-| Field | Type | Holds |
+| Field | Type | What it is |
 |---|---|---|
 | `organization` | string | The hiring organization's name; the bookmark's title is the job's title |
 | `locations` | `{ locality, region, country }[]` | Where the job is, each part optional; never a street; at most 10 |
@@ -384,8 +384,8 @@ changes.
 
 | Field | Type | Does |
 |---|---|---|
-| `addTags` | string[] | Adds tags. Each tag is trimmed, has its runs of white space collapsed to one space, and is lowercased; it holds 1 to 100 characters |
-| `removeTags` | string[] | Removes tags, normalized the same way. A tag the bookmark holds in that form goes; when it doesn't hold that form, each tag it holds that normalizes to it goes, such as a `News` another device stored |
+| `addTags` | string[] | Adds tags. Each tag is trimmed, has its runs of white space collapsed to one space, and is lowercased; it has 1 to 100 characters |
+| `removeTags` | string[] | Removes tags, normalized the same way. If the bookmark has the tag in that form, that tag is removed. If not, every tag it has that normalizes to that form is removed, such as a `News` another device stored |
 | `title` | string | Sets the title, on one line, trimmed; at most 2,000 characters |
 | `notes` | string | Sets the notes; at most 100,000 characters |
 | `address` | string | Sets the address, which must be `http:` or `https:` and at most 8,192 characters. bkmrk normalizes it as it does a saved page's address, dropping a fragment directive such as `#:~:text=`, and skips all of the bookmark's changes when another bookmark has the normalized address |
@@ -396,7 +396,7 @@ changes.
 | `removeCollections` | collection[] | Removes the bookmark from collections |
 | `remove` | boolean | `true` removes the bookmark as the manager's Remove does, keeping its page text for 30 days; it can't be combined with other fields |
 
-A tag or collection can't be both added and removed. A result holds at most
+A tag or collection can't be both added and removed. A result can have at most
 100 tags in each tag list, 20 collections in each collection list
 (`collection` counts toward `addCollections`), and 10 names in a collection's
 path. Rules can't set page text or change rules.
@@ -436,7 +436,7 @@ An apply is one change, which Undo reverts.
 
 Run rule… in the manager offers every rule, and runs the one you pick on the
 ticked bookmarks the view lists. With nothing ticked, it runs on every bookmark
-the list holds when the run starts, including those you haven't scrolled to. A
+in the list when the run starts, including those you haven't scrolled to. A
 search typed over the view narrows that list (see `SEARCH-SYNTAX.md`), and so
 does a saved search's stored query.
 
@@ -446,7 +446,7 @@ waits for it to finish.
 ### On save
 
 The rule runs on each bookmark you save, once bkmrk has stored the page's text
-or waited 10 s for it. `bookmark.text` holds the text if the page gave it in
+or waited 10 s for it. `bookmark.text` has the text if the page gave it in
 time.
 
 The rule runs again after Update from page if the update stored page text or
@@ -459,7 +459,7 @@ bookmarks they create, right after the write. For Save all tabs with page
 text, it waits until bkmrk has read the tabs or stopped trying. That run is one
 change in History and has one time budget (see Stopping a whole run). A
 network rule that takes more than about a second per bookmark goes over it,
-writes nothing, and counts as a failure. The bookmarks stay saved, and you can
+changes nothing, and counts as a failure. The bookmarks stay saved, and you can
 use Run rule… on them.
 
 - Save rules run one after another, by name, and each sees the changes of the
@@ -509,20 +509,20 @@ or more labels after it, are one site, as for the `site:` filter:
 A rule runs on a save or a schedule only while its On switch is on. New rules
 start off.
 
-A rule imported from a bkmrk export arrives off and without network access,
+A rule imported from a bkmrk export starts turned off, without network access,
 whatever the file says. It keeps its trigger. A schedule on a collection or
 saved search from the file uses the one the import created or matched, or All
-bookmarks when the file doesn't hold it. An interval bkmrk doesn't offer
+bookmarks when it isn't in the file. An interval bkmrk doesn't offer
 becomes the next longer one, or weekly.
 
 Each run uses the code and permissions stored when it starts. If they change
-before it finishes, it writes nothing. Every run that changes something is one
+before it finishes, it changes nothing. Every run that changes something is one
 change in History under the rule's name, which Undo reverts.
 
 A save or scheduled run that the browser interrupts, by stopping bkmrk or the
 page rules run in, runs once more. A second interruption counts as a failure.
 
-A save or scheduled run writes nothing and counts as a failure when it:
+A save or scheduled run changes nothing and counts as a failure when it:
 
 - fails on every bookmark;
 - stops early (see Stopping a whole run);
@@ -530,8 +530,8 @@ A save or scheduled run writes nothing and counts as a failure when it:
 - would remove more than 50 bookmarks.
 
 A rule's scheduled runs also remove at most 50 bookmarks in 24 hours. A run
-that would pass that writes nothing, which doesn't count as a failure, and the
-next run tries again.
+that would go over that changes nothing, which doesn't count as a failure, and
+the next run tries again.
 
 After 3 failed runs in a row, bkmrk pauses the rule on that device. It then
 runs only when you run it, until you click Resume. Changing when it runs, or
@@ -611,7 +611,7 @@ network. These fail with a `permission` error:
   address parser accepts;
 - a name without a dot;
 - a name whose last label isn't a public top-level domain, such as
-  `jenkins.svc` or `kubernetes.default.svc`. bkmrk ships IANA's list, and
+  `jenkins.svc` or `kubernetes.default.svc`. bkmrk includes IANA's list, and
   checks a name in another script by its punycode form, such as `xn--p1ai` for
   `рф`;
 - a name that is or ends in `localhost`, `localdomain`, `localdomain6`,
@@ -738,7 +738,7 @@ export default (bookmark) => {
 };
 ```
 
-### File into a collection
+### Add to a collection by site
 
 ```js
 export default (bookmark) => {

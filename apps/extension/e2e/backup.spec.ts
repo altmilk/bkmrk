@@ -92,17 +92,17 @@ test.describe("automatic backups", () => {
     const manager = await openManager();
     await openSettings(manager);
     const section = backupSection(manager);
-    await expect(section.getByRole("group", { name: "Automatic backups" }).getByRole("button", { name: "Daily" })).toHaveAccessibleDescription("Turning this on asks to save files.");
+    await expect(section.getByRole("group", { name: "Automatic backups" }).getByRole("button", { name: "Daily" })).toHaveAccessibleDescription("Your browser will ask to let bkmrk save files.");
     await expect(section.getByText("Import a backup file.")).toBeVisible();
     await section.getByText("Details", { exact: true }).click();
     await expect(section.getByRole("definition")).toHaveText([
-      "Bookmarks with page text, collections, tags, notes, stars, and archive state; saved searches; rules.",
+      "Your bookmarks with their page text, collections, tags, notes, and stars, and whether they're archived. Also your saved searches and rules.",
       "History, removed bookmarks, settings, thumbnails, and icons.",
-      "Come back off and without network access.",
+      "Come back turned off, without network access.",
     ]);
     await chooseBackups(manager, "Daily");
     await expect(lastBackup(manager)).toHaveText(lastText(`bkmrk-backup-${today()}.json`));
-    await expect(section.getByRole("group", { name: "Automatic backups" }).getByRole("button", { name: "Daily" })).toHaveAccessibleDescription("One file a day in Downloads/bkmrk. The newest 7 are kept.");
+    await expect(section.getByRole("group", { name: "Automatic backups" }).getByRole("button", { name: "Daily" })).toHaveAccessibleDescription("One file a day in Downloads/bkmrk. bkmrk keeps the newest 7.");
     const first = JSON.parse(await readFile(backupFile(downloadDir), "utf8")) as { format: string; version: number; pageText: boolean; bookmarks: { address: string; text?: string }[] };
     expect(first).toMatchObject({ format: "bkmrk", version: 2, pageText: true });
     expect(first.bookmarks.find((bookmark) => bookmark.address === "https://example.com/plan")?.text).toBe("The plan's page text.");
@@ -131,7 +131,7 @@ test.describe("automatic backups", () => {
     await manager.getByRole("button", { name: "Choose a file" }).click();
     await (await chooser).setFiles(restoreFile);
     await manager.getByRole("button", { name: "Import 2 bookmarks" }).click();
-    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("status").getByRole("paragraph")).toHaveText(["Imported 2 new bookmarks", "2 collections and 1 tag created."]);
+    await expect(manager.getByRole("region", { name: "Import", exact: true }).getByRole("status").getByRole("paragraph")).toHaveText(["Imported 2 new bookmarks", "Created 2 collections and 1 tag."]);
     expect(await readLibrary(withStore)).toEqual(original);
   });
 
@@ -177,7 +177,7 @@ test.describe("automatic backups", () => {
     await openSettings(manager);
     const section = backupSection(manager);
     await section.getByRole("button", { name: "Back up now" }).click();
-    await expect(lastBackup(manager)).toHaveText(/^Failed today, .+\. The browser couldn't write the file\. Trying again within the hour\.$/);
+    await expect(lastBackup(manager)).toHaveText(/^Failed today, .+\. The browser couldn't write the file\. bkmrk will try again within the hour\.$/);
     expect((await backupRow(extensionPage))?.failure).toEqual({ time: expect.any(Number), reason: "download", detail: "FILE_FAILED" });
     const list = await openManager();
     const strip = list.getByRole("note");
@@ -454,7 +454,7 @@ test.describe("the backup reminder", () => {
 
     await seedLibrary(withStore, { bookmarks: [{ address: "https://example.com/more", title: "More" }] });
     await manager.reload();
-    await expect(line(manager)).toHaveText(/^No backup yet\. Your library lives only in this browser\./);
+    await expect(line(manager)).toHaveText(/^No backup yet\. Your library is only in this browser\./);
     await line(manager).getByRole("button", { name: "Export now" }).click();
     await expect(manager).toHaveURL(/\?view=settings&section=import-export$/);
     await expect(manager.getByRole("heading", { name: "Import and export" })).toBeFocused();
@@ -476,13 +476,13 @@ test.describe("the backup reminder", () => {
     await expect(line(manager)).toBeHidden();
     await storeRows(withStore, { exported: Date.now() - 31 * DAY });
     await manager.reload();
-    await expect(line(manager)).toHaveText(/^No backup in 30 days\. Your library lives only in this browser\./);
+    await expect(line(manager)).toHaveText(/^No backup in 30 days\. Your library is only in this browser\./);
 
     await line(manager).getByRole("button", { name: "Turn on backups" }).click();
     await expect(manager).toHaveURL(/\?view=settings&section=backups$/);
     await expect(manager.getByRole("heading", { name: "Backups" })).toBeFocused();
     await expect(backupSection(manager).getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
-    await expect(backupSection(manager).getByText("Backup files are plain, unencrypted text. They stay if you remove bkmrk.")).toBeVisible();
+    await expect(backupSection(manager).getByText("Backup files aren't encrypted, so anyone who can open them can read them. They stay on this device if you remove bkmrk.")).toBeVisible();
     expect(((await databaseRows(extensionPage)).meta as { key: string; value: unknown }[]).find((row) => row.key === "settings")?.value ?? {}).not.toMatchObject({ backup: "daily" });
     await manager.goBack();
 

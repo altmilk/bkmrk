@@ -820,10 +820,10 @@ test("the reader's verbs act on its bookmark once per double click, and Remove l
   await bar.getByRole("button", { name: "Unarchive" }).click();
   await expect.poll(async () => (await stored(airship))?.archived).toBe(false);
 
-  await bar.getByRole("button", { name: "File" }).dblclick();
+  await bar.getByRole("button", { name: "Add to" }).dblclick();
   await expect(manager.getByRole("combobox", { name: "Tag or collection" })).toBeFocused();
   await manager.keyboard.press("Escape");
-  await expect(bar.getByRole("button", { name: "File" })).toBeFocused();
+  await expect(bar.getByRole("button", { name: "Add to" })).toBeFocused();
 
   const web = await context.newPage();
   await web.goto(pageServer.url("second.html"));
@@ -856,7 +856,7 @@ test("T, L, and N work in the reader only from its text, and the key footer show
   await expect(paragraphs(manager)).toHaveCount(3);
   await expect(manager.locator(".reader .scroll")).toBeFocused();
   const pairs = () => manager.locator(".key-footer .pair").evaluateAll((elements) => elements.map((element) => (element as HTMLElement).innerText.replace(/\s+/g, " ").trim()));
-  await expect.poll(pairs).toEqual(["O Open", "S Star", "T Tag", "L File", "C Copy", "E Archive", "N Note", "Esc Back", "Ctrl Z Undo", "? Keys"]);
+  await expect.poll(pairs).toEqual(["O Open", "S Star", "T Tag", "L Collection", "C Copy", "E Archive", "N Note", "Esc Back", "Ctrl Z Undo", "? Keys"]);
 
   await manager.locator(".reader .bar").getByRole("button", { name: "Typeface" }).focus();
   for (const key of ["t", "l", "n"]) await manager.keyboard.press(key);
@@ -917,7 +917,7 @@ for (const [width, height] of [
     await manager.goto(managerUrl(extensionId, `?view=read&id=${bookmarks[0]}`));
     await expect(paragraphs(manager)).toHaveCount(3);
     const bar = manager.locator(".reader .bar");
-    for (const name of ["Star", "File", "Copy", "Archive", "More", "Typeface", "Back to All"]) await expect(bar.getByRole("button", { name, exact: true })).toBeVisible();
+    for (const name of ["Star", "Add to", "Copy", "Archive", "More", "Typeface", "Back to All"]) await expect(bar.getByRole("button", { name, exact: true })).toBeVisible();
     await expect(bar.getByRole("link", { name: "Open" })).toBeVisible();
     const boxes = await manager.evaluate(() => {
       const box = (selector: string) => (document.querySelector(selector) as Element).getBoundingClientRect();

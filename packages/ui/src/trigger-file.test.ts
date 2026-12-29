@@ -4,7 +4,7 @@ import { exportFacts, fileFacts } from "./trigger-text.ts";
 const names = { collections: [], saved: [] };
 
 test("the export says which view it leaves out", () => {
-  expect(exportFacts({ trigger: { type: "schedule", everyMinutes: 60, view: { type: "tag", tag: "work" } }, permissions: [] }, names)).toContain("It leaves out that the rule runs on “work”.");
+  expect(exportFacts({ trigger: { type: "schedule", everyMinutes: 60, view: { type: "tag", tag: "work" } }, permissions: [] }, names)).toContain("It doesn’t say that the rule runs on “work”.");
   expect(exportFacts({ trigger: { type: "schedule", everyMinutes: 60, view: { type: "starred" } }, permissions: [] }, names).join(" ")).not.toContain("leaves out");
 });
 

@@ -68,7 +68,7 @@ test.describe("the history's retention", () => {
     await expect(historyRows(manager).first()).toContainText("Stamp notes");
     await expect(historyRows(manager)).toHaveCount(3);
     await expect(manager.locator(".title-bar")).toContainText("Keeps 90 days");
-    await expect(kept(manager)).toHaveText("Older rule runs were dropped to save space.");
+    await expect(kept(manager)).toHaveText("Older rule runs were deleted to save space.");
   });
 
   test("Undo on a group the history removed since the list loaded says it's too old", async ({ withStore, extensionPage, openManager }) => {
