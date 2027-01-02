@@ -6,7 +6,7 @@ What the extension asks the browser for, and why.
 |---|---|---|
 | `activeTab` | both | The address and title of the tab the user saves, and one capture of it as the thumbnail |
 | `scripting` | both | Reads the saved tab's text and icon at the moment of saving or Update from page, and each tab's after Save all tabs with page text |
-| `unlimitedStorage` | both | No storage cap or eviction |
+| `unlimitedStorage` | both | Room past the browser's usual storage limit, and no eviction |
 | `alarms` | both | Scheduled rules, automatic backups, link checks, and giving up `tabs` and all sites after a stopped save |
 | `contextMenus` | both | "Save link to bkmrk" and "Save page to bkmrk" |
 | `offscreen` | Chrome | Hosts the rule sandbox and the search engine's worker, and makes backup files' addresses |

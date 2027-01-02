@@ -425,11 +425,20 @@ function setDefaultSuggestion(description: string): void {
     .catch((error: unknown) => console.error("setting the address bar's default suggestion failed:", error));
 }
 
+/** In Firefox, the unlimitedStorage permission alone leaves the library with a size limit and open to deletion when storage runs low. */
+async function keepStorage(): Promise<void> {
+  // The background is typed as a worker, which has no persist(). In Firefox it's a page.
+  const storage = navigator.storage as StorageManager & { persist(): Promise<boolean> };
+  if (!(await storage.persisted()) && !(await storage.persist())) console.warn("Firefox may delete the library when storage runs low");
+}
+
 export default defineBackground({
   type: { firefox: "module" },
   main() {
     maintain();
     releaseBookmarks();
+    // With the unlimitedStorage permission, Firefox grants this without asking.
+    if (import.meta.env.FIREFOX) void keepStorage().catch((error: unknown) => console.error("making the storage persistent failed:", error));
 
     // Having this listener makes the browser start the background when it starts, so missed schedules run.
     browser.runtime.onStartup.addListener(() => {

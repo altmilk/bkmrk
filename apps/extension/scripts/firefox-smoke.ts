@@ -1372,6 +1372,13 @@ async function checkRecipe(bidi: Bidi, window: string, manager: string, reader: 
   }
 }
 
+/** Storage that isn't persistent has a size limit, and Firefox may delete it when it runs low. */
+async function checkLastingStorage(bidi: Bidi, manager: string): Promise<void> {
+  const lasting = await poll(() => bidi.evaluate(manager, `navigator.storage.persisted()`, true));
+  if (lasting === true) console.log("Firefox keeps the library's storage");
+  else problems.push("expected Firefox to hold the library's storage as persistent");
+}
+
 async function checkRuleFile(bidi: Bidi, manager: string, reader: string, downloads: string): Promise<void> {
   const click = (selector: string, text: string) =>
     bidi.evaluate(manager, `(() => { const target = [...document.querySelectorAll(${JSON.stringify(selector)})].find((element) => element.textContent?.trim().startsWith(${JSON.stringify(text)})); target?.click(); return target !== undefined; })()`);
@@ -3723,6 +3730,7 @@ try {
     await checkManifest(bidi, manager);
     await checkPageText(bidi, manager, page.url);
     await checkImages(bidi, manager, page.url);
+    await checkLastingStorage(bidi, manager);
     await checkTabAccess(bidi, manager, page.url);
     await checkTypedTitle(bidi, window, manager, page.url);
     await checkOpenBookmarks(bidi, window, host, manager, page.url);

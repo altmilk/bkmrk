@@ -194,7 +194,7 @@ including its Limited Use requirements.
 |---|---|
 | `activeTab` | Lets bkmrk read the tab you save: its address, title, and page, and one capture of it as the bookmark's thumbnail |
 | `scripting` | Reads the text, details, posts, icon, and preview image of the page you save, in that tab only, and of the tabs Save all tabs just saved when you turn on With page text |
-| `unlimitedStorage` | Keeps a large library without a storage cap or eviction |
+| `unlimitedStorage` | Lets your library grow past the browser's usual storage limit, and keeps the browser from clearing it to free space |
 | `alarms` | Wakes bkmrk to run scheduled rules, automatic backups, and link checks, and to give up the tabs permission and access to all sites after Save all tabs |
 | `contextMenus` | Adds "Save link to bkmrk" and "Save page to bkmrk" to the right-click menu |
 | `offscreen` | Chrome only: runs rules in a sandbox, runs the search engine, and builds backup files |

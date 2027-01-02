@@ -78,7 +78,7 @@
     },
     {
       "source": "docs/PERMISSIONS.md",
-      "sha256": "3a28d9e449539b8507f210f0f013b2c884ded4e8e4ac0a153bd1e0c6a4651425"
+      "sha256": "85ba6bddb9097ab721e904dfa3e4b9d6273bea4d0bb07723b3ce27454efbd6b7"
     },
     {
       "source": "docs/ARCHITECTURE.md",
@@ -164,13 +164,13 @@
   "permissions.mdx": [
     {
       "source": "docs/PERMISSIONS.md",
-      "sha256": "3a28d9e449539b8507f210f0f013b2c884ded4e8e4ac0a153bd1e0c6a4651425"
+      "sha256": "85ba6bddb9097ab721e904dfa3e4b9d6273bea4d0bb07723b3ce27454efbd6b7"
     },
     {
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
+      "sha256": "1201a4eb066b48256b70a74472344fbfb3cc876e6cd006fd2d67be4f9f2d7a91"
     }
   ],
   "privacy.mdx": [
@@ -236,7 +236,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
+      "sha256": "1201a4eb066b48256b70a74472344fbfb3cc876e6cd006fd2d67be4f9f2d7a91"
     }
   ],
   "rules/safeguards.md": [
@@ -279,7 +279,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
+      "sha256": "1201a4eb066b48256b70a74472344fbfb3cc876e6cd006fd2d67be4f9f2d7a91"
     }
   ],
   "link-health.md": [
@@ -293,7 +293,7 @@
       "source": "docs/ARCHITECTURE.md",
       "section": "Background writes and permissions",
       "block": "Request the fewest permissions",
-      "sha256": "30e53764a9694ab66f8dc6c5598e80ea43ff92831a51271bf47b152c0b088232"
+      "sha256": "1201a4eb066b48256b70a74472344fbfb3cc876e6cd006fd2d67be4f9f2d7a91"
     },
     {
       "source": "docs/SEARCH-SYNTAX.md",

@@ -55,7 +55,8 @@ test.describe("in a time zone with another offset than the event's", () => {
 
     const manager = await openManager();
     const listed = manager.getByRole("row", { name: /Tide Pool Reading Series/ });
-    await expect(listed.locator(".detail")).toHaveText(/^Dec 12(, 2026)? · Austin$/);
+    // Once its year has passed, the date shows the year and leaves no room for the place.
+    await expect(listed.locator(".detail")).toHaveText(/^Dec 12( · Austin|, 2026)$/);
     await expect(listed.locator(".detail")).toHaveAttribute("title", "Event · Sat, Dec 12, 2026, 8:00 PM UTC−6 · Austin");
     expect(await listed.locator(".detail").evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     const search = manager.getByRole("combobox", { name: "Search bookmarks" });

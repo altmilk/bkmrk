@@ -447,7 +447,7 @@ test("design screenshots", async ({ extensionId, openManager, serviceWorker, wit
   await manager.goto(`${managerUrl}?q=${encodeURIComponent("type:event OR type:place OR type:app OR type:job")}&sort=newest`);
   await settled(manager);
   for (const [title, fact] of [
-    [/Tide Pool Reading Series/, /^Dec 12(, 2026)? · Austin$/],
+    [/Tide Pool Reading Series/, /^Dec 12( · Austin|, 2026)$/],
     [/Harbor Arts Winter Showcase/, /^Cancelled · Dec 19(, 2026)?$/],
     [/Tide Pantry/, /^Restaurant · Austin$/],
     [/Gull Choir on Steam/, /^Windows · \$4\.99$/],

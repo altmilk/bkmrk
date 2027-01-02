@@ -119,8 +119,9 @@ export default defineConfig({
     // activeTab: the address and title of the tab the user saves, and access to
     // that tab until it navigates or closes. scripting: runs the capture scripts
     // in tabs the extension can access; it grants no access itself.
-    // unlimitedStorage: no size cap on IndexedDB, and the browser doesn't evict it
-    // under storage pressure. offscreen (Chrome): a document for the sandboxed
+    // unlimitedStorage: room past the usual limit for a site, and no eviction
+    // under storage pressure, in Firefox once the background has asked for
+    // persistent storage. offscreen (Chrome): a document for the sandboxed
     // rule page and the search engine's worker, which the background service
     // worker can't start. alarms: wakes the background for scheduled rules,
     // backups, link checks, and giving up tab and site access; Firefox doesn't
